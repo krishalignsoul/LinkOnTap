@@ -29,12 +29,6 @@ const icons = {
       <path d="m8.6 10.5 6.8-4m-6.8 7 6.8 4" />
     </>
   ),
-  contact: (
-    <>
-      <circle cx="9" cy="7" r="4" />
-      <path d="M2 21v-1a7 7 0 0 1 11-5.75M15 18l2 2 5-6" />
-    </>
-  ),
 };
 
 export default function QuickValueStrip() {
