@@ -71,7 +71,7 @@ const sizeStyles: Record<FooterSize, { columns: string; bottom: string }> = {
   },
   md: {
     columns: "py-10 min-[561px]:pt-[62px] min-[561px]:pb-[46px] gap-y-[26px] gap-x-3 min-[561px]:gap-8",
-    bottom: "pt-6 pb-8 text-[13px]",
+    bottom: "pt-6 pb-8 text-[length:var(--font-size-text-footer-bottom,13px)]",
   },
   lg: {
     columns: "py-16 min-[561px]:py-20 gap-y-8 gap-x-4 min-[561px]:gap-10",
@@ -113,7 +113,7 @@ export function Footer({
         >
           <div className="w-fit">{brand}</div>
           {tagline && (
-            <p className="my-4 text-[15px] max-w-none min-[941px]:max-w-[28ch]">
+            <p className="my-4 text-[length:var(--font-size-text-footer-tagline,15px)] max-w-none min-[941px]:max-w-[28ch]">
               {tagline}
             </p>
           )}

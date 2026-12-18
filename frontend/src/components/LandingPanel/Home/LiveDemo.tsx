@@ -3,6 +3,7 @@
 import { QRCodeSVG } from "qrcode.react";
 import { ButtonLink } from "@/components/common/Button/Button";
 import Card from "@/components/common/Card/Card";
+import Container from "@/components/common/Container/Container";
 import { cardPreviewUrl, contact, contactDownload, liveDemo } from "@/content/LandingPanel/Home/liveDemo";
 import OfficialCard, { useSiteOrigin } from "./OfficialCard";
 
@@ -12,7 +13,8 @@ export default function LiveDemo() {
 
   return (
     <section id="live-demo" aria-labelledby="demo-title" className="live-demo-section">
-      <Card variant="ivory" size="xl" width="page" radius="xl" className="live-demo-panel">
+      <Container>
+        <Card variant="ivory" size="xl" width="full" radius="xl" className="live-demo-panel">
         <div className="live-demo-copy">
           <span className="live-demo-badge">
             <span className="live-demo-dot" />{liveDemo.badge}
@@ -63,6 +65,7 @@ export default function LiveDemo() {
           </div>
         </div>
       </Card>
+      </Container>
     </section>
   );
 }

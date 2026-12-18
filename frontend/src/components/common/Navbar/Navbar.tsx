@@ -55,7 +55,7 @@ const variantStyles: Record<
 
 const sizeStyles: Record<NavbarSize, string> = {
   sm: "gap-4 min-[961px]:gap-7 text-sm",
-  md: "gap-5 min-[961px]:gap-[clamp(22px,3vw,58px)] text-[15px]",
+  md: "gap-5 min-[961px]:gap-[clamp(22px,3vw,58px)] text-[length:var(--font-size-text-nav,15px)]",
   lg: "gap-6 min-[961px]:gap-14 text-base",
 };
 

@@ -38,16 +38,18 @@ export default function CoreFeatures() {
         </Button>
       </Container>
       {open && (
-        <Card id="features-all" variant="white" size="lg" width="page" radius="lg" className="features-groups">
-          {features.groups.map(group => (
-            <div key={group.title}>
-              <h3 className="features-group-title">{group.title}</h3>
-              <ul className="features-list">
-                {group.items.map(item => <li key={item}>{item}</li>)}
-              </ul>
-            </div>
-          ))}
-        </Card>
+        <Container>
+          <Card id="features-all" variant="white" size="lg" width="full" radius="lg" className="features-groups">
+            {features.groups.map(group => (
+              <div key={group.title}>
+                <h3 className="features-group-title">{group.title}</h3>
+                <ul className="features-list">
+                  {group.items.map(item => <li key={item}>{item}</li>)}
+                </ul>
+              </div>
+            ))}
+          </Card>
+        </Container>
       )}
       <Container className="features-grid">
         <Card as="article" id="card-scanner" variant="white" size="md" width="full" radius="lg">

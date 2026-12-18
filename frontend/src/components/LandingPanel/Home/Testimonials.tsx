@@ -46,7 +46,9 @@ export default function Testimonials() {
 
   return (
     <section id="use-cases" className="testimonials" data-playing={playing} aria-labelledby="testimonials-title" aria-roledescription="carousel">
-      <h2 id="testimonials-title">{headline}</h2>
+      <Container>
+        <h2 id="testimonials-title">{headline}</h2>
+      </Container>
       <Container
         ref={stage}
         className="testimonials-stage"

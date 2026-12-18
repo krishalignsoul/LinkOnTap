@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import "@/config/fonts";
+import { fontCssVars } from "@/lib/fonts";
 import "./globals.css";
 import Footer from "@/components/LandingPanel/layout/Footer";
 import Header from "@/components/LandingPanel/layout/Header";
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-scroll-behavior="smooth">
+    <html lang="en" data-scroll-behavior="smooth" style={fontCssVars}>
       <body>
         <Header />
         {children}
