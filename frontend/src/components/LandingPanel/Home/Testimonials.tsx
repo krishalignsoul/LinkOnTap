@@ -71,16 +71,16 @@ export default function Testimonials() {
         }}
       >
         <span className="testimonials-label" aria-hidden>
-          Testimonials
-          <span className="testimonials-track">
+          {/* Testimonials */}
+          {/* <span className="testimonials-track">
             <span style={{ "--progress": (active + 1) / reviews.length } as React.CSSProperties} />
-          </span>
+          </span> */}
         </span>
         <div className="testimonials-slides" aria-live={autoAdvance ? "off" : "polite"} aria-atomic="true">
           {reviews.map(({ topic, quote, name, role }, index) => (
             <figure key={name} aria-hidden={active !== index} aria-label={`${index + 1} of ${reviews.length}`}>
               <span className="testimonials-number" aria-hidden>{String(index + 1).padStart(2, "0")}</span>
-              <span className="testimonials-topic">{topic}</span>
+              {/* <span className="testimonials-topic">{topic}</span> */}
               <blockquote>
                 {("“" + quote + "”").split(" ").map((word, i, words) => (
                   <span key={i} style={{ "--order": i / (words.length - 1) } as React.CSSProperties}>

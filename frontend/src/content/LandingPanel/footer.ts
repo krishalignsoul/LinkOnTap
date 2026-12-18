@@ -11,6 +11,11 @@ export const download = {
 
 export const footer = {
   tagline: "Scan paper cards. Share digital cards. Save in one tap.",
+  subscribe: {
+    placeholder: "Enter your email",
+    button: "Subscribe",
+    success: "Thanks for subscribing!",
+  },
   groups: [
     {
       heading: "Product",

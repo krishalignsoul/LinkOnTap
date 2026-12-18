@@ -5,29 +5,29 @@ export type FontSize = "xs" | "sm" | "md" | "lg" | "xl";
 export interface FontConfig {
   defaultFontFamily: string;
   defaultHeadingFont: string;
+  defaultDescriptionFont: string;
+  defaultButtonFont: string;
   defaultBodyFont: string;
-  defaultHeroTitleSize: FontSize;
   defaultTitleSize: FontSize;
-  defaultCardTitleSize: FontSize;
   defaultDescriptionSize: FontSize;
+  defaultButtonSize: FontSize;
   defaultTextSize: FontSize;
-  defaultNavTextSize: FontSize;
-  defaultFooterTextSize: FontSize;
 }
+
+const baseFont = '"Montserrat Variable", sans-serif';
 
 /**
  * Global typography defaults (`"xs" | "sm" | "md" | "lg" | "xl"`).
- * `"md"` preserves the default scale across headings, descriptions, and text.
+ * Changing a size here scales that entire category across the whole website.
  */
 export const fontConfig: FontConfig = {
-  defaultFontFamily: '"Montserrat Variable", sans-serif',
-  defaultHeadingFont: '"Montserrat Variable", sans-serif',
-  defaultBodyFont: '"Montserrat Variable", sans-serif',
-  defaultHeroTitleSize: "md",
-  defaultTitleSize: "md",
-  defaultCardTitleSize: "md",
-  defaultDescriptionSize: "md",
+  defaultFontFamily: baseFont,
+  defaultHeadingFont: baseFont,
+  defaultDescriptionFont: baseFont,
+  defaultButtonFont: baseFont,
+  defaultBodyFont: baseFont,
+  defaultTitleSize: "sm",
+  defaultDescriptionSize: "xs",
+  defaultButtonSize: "lg",
   defaultTextSize: "md",
-  defaultNavTextSize: "md",
-  defaultFooterTextSize: "md",
 };

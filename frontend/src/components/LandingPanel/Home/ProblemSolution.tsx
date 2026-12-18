@@ -40,9 +40,6 @@ function ComparisonCard({ variant }: { variant: "before" | "after" }) {
 export default function ProblemSolution() {
   return (
     <section id="comparison" aria-labelledby="comparison-title" className="comparison-section">
-      <div className="comparison-eyebrow">
-        {problemSolution.eyebrow}
-      </div>
       <h2 id="comparison-title">
         {problemSolution.headline.map(line => <span className="comparison-line" key={line}>{line}</span>)}
       </h2>

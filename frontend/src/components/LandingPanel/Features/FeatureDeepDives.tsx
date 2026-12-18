@@ -58,7 +58,7 @@ export default function FeatureDeepDives() {
   return (
     <section className="dives" aria-labelledby="dives-title">
       <h2 id="dives-title">Feature deep-dives</h2>
-      {deepDives.map(({ id, title, label, description, tips }, index) => (
+      {deepDives.map(({ id, title, label, description }, index) => (
         <article key={id} id={id} className="dive" aria-labelledby={`${id}-title`}>
           <div className="dive-marker" aria-hidden>
             <span>{String(index + 1).padStart(2, "0")}</span>{label}
@@ -69,12 +69,6 @@ export default function FeatureDeepDives() {
             <div className="dive-preview" aria-hidden>
               {previews[id].map(screen => <div key={screen.key}>{screen}</div>)}
             </div>
-            {tips.map(([topic, text], i) => (
-              <details key={topic} name={id} open={i === 0}>
-                <summary><span>{topic}</span></summary>
-                <p>{text}</p>
-              </details>
-            ))}
           </div>
         </article>
       ))}

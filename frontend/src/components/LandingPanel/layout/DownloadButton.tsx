@@ -15,7 +15,7 @@ interface DownloadButtonProps {
 export default function DownloadButton({
   label,
   variant = "primary",
-  size = "lg",
+  size,
   className,
 }: DownloadButtonProps) {
   const title = useId();

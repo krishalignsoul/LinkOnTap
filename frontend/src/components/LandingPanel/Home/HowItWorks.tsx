@@ -131,7 +131,7 @@ export default function HowItWorks() {
               </li>
             ))}
           </ol>
-          <DownloadButton label={action} variant="outlined" size="md" className="how-cta" />
+          <DownloadButton label={action} variant="outlined" className="how-cta" />
         </div>
         {animated && (
           <div ref={stage} className="how-stage">

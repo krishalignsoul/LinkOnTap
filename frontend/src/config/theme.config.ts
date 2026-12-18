@@ -24,7 +24,7 @@ export interface ThemeConfig {
  * Visual colors, spacing, and typography tokens are controlled via `src/app/globals.css`.
  */
 export const themeConfig: ThemeConfig = {
-  defaultContainerSize: "lg",
+  defaultContainerSize: "full",
   defaultButtonVariant: "primary",
   defaultButtonSize: "md",
   defaultCardVariant: "white",
@@ -32,7 +32,7 @@ export const themeConfig: ThemeConfig = {
   defaultHeaderVariant: "navy",
   defaultHeaderSize: "md",
   defaultNavbarSize: "md",
-  defaultFooterVariant: "ivory",
+  defaultFooterVariant: "navy",
   defaultFooterSize: "md",
   enableAnimations: true,
 };

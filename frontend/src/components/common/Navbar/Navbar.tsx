@@ -97,7 +97,7 @@ export function Navbar({
         id={navId}
         aria-label={ariaLabel}
         className={cn(
-          "items-center font-bold",
+          "items-center font-[family-name:var(--font-body)] font-bold",
           open
             ? "flex flex-col items-start absolute inset-x-0 top-full px-[4%] pt-4 pb-7"
             : "hidden min-[961px]:flex",

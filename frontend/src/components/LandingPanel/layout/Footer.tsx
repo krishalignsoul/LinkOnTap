@@ -1,6 +1,7 @@
 "use client";
 
 import CommonFooter from "@/components/common/Footer/Footer";
+import SubscribeInput from "@/components/common/SubscribeInput/SubscribeInput";
 import { footerNavigationConfig } from "@/config/navigation.config";
 import { footer } from "@/content/LandingPanel/footer";
 import DownloadBanner from "../Home/DownloadBanner";
@@ -15,6 +16,7 @@ const sharing = [
 
 export default function Footer() {
   const origin = useSiteOrigin();
+
   const socialLinks = sharing.map(([network, url, path]) => ({
     label: `Share LinkOnTap on ${network}`,
     href: url + encodeURIComponent(origin),
@@ -30,6 +32,13 @@ export default function Footer() {
       topBanner={<DownloadBanner />}
       brand={<Brand />}
       tagline={footer.tagline}
+      afterTagline={(
+        <SubscribeInput
+          placeholder={footer.subscribe.placeholder}
+          buttonLabel={footer.subscribe.button}
+          successMessage={footer.subscribe.success}
+        />
+      )}
       socialLinks={socialLinks}
       groups={footerNavigationConfig}
       copyright={footer.copyright}

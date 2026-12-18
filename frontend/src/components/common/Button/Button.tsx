@@ -52,10 +52,10 @@ const variantStyles: Record<ButtonVariant, string> = {
 };
 
 const sizeStyles: Record<ButtonSize, string> = {
-  sm: "h-9 px-4 text-xs gap-2",
-  md: "h-11 px-6 text-sm gap-2.5",
-  lg: "h-12 px-8 text-base gap-3",
-  xl: "h-14 px-10 text-base gap-3.5",
+  sm: "h-11 w-[160px] px-3 text-[length:var(--font-size-button-sm,0.75rem)] gap-2 whitespace-nowrap shrink-0",
+  md: "h-13 w-[220px] px-4 text-[length:var(--font-size-button-md,0.875rem)] gap-2.5 whitespace-nowrap shrink-0",
+  lg: "h-14 w-[220px] px-5 text-[length:var(--font-size-button-lg,1rem)] gap-3 whitespace-nowrap shrink-0",
+  xl: "h-15 w-[240px] px-6 text-[length:var(--font-size-button-xl,1rem)] gap-3.5 whitespace-nowrap shrink-0",
 };
 
 const spinnerSizes: Record<ButtonSize, string> = {
@@ -74,13 +74,15 @@ export function getButtonClassName({
   className,
 }: ButtonStyleOptions = {}) {
   const isUnderline = variant === "underline";
+  const isGhost = variant === "ghost";
 
   return cn(
-    "inline-flex items-center justify-center font-extrabold tracking-tight transition-colors duration-200 ease-in-out cursor-pointer select-none rounded-full",
+    "inline-flex items-center justify-center font-[family-name:var(--font-button,var(--font-body))] font-extrabold tracking-tight transition-colors duration-200 ease-in-out cursor-pointer select-none rounded-full",
     "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy",
     variantStyles[variant] || variantStyles.primary,
     !isUnderline && sizeStyles[size],
-    fullWidth && "w-full",
+    isGhost && "w-auto px-2",
+    fullWidth && "w-full min-w-0",
     disabled && "opacity-50 cursor-not-allowed pointer-events-none",
     className
   );

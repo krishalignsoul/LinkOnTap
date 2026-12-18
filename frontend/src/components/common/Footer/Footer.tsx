@@ -26,6 +26,7 @@ export interface FooterProps extends React.HTMLAttributes<HTMLElement> {
   groups: readonly FooterGroup[];
   copyright: string;
   topBanner?: React.ReactNode;
+  afterTagline?: React.ReactNode;
   aboutId?: string;
   containerSize?: ContainerSize;
 }
@@ -89,6 +90,7 @@ export function Footer({
   groups,
   copyright,
   topBanner,
+  afterTagline,
   aboutId = "about",
   containerSize = themeConfig.defaultContainerSize,
   className,
@@ -103,8 +105,9 @@ export function Footer({
       <Container
         size={containerSize}
         className={cn(
-          "grid grid-cols-2 min-[561px]:grid-cols-[1fr_1fr_1.4fr] min-[941px]:grid-cols-[1.5fr_1fr_1fr_1.25fr] text-sm font-medium",
-          spacing.columns
+          "grid grid-cols-2 min-[561px]:grid-cols-[1fr_1fr_1.4fr] min-[941px]:grid-cols-[1.5fr_1fr_1fr_1.25fr] font-[family-name:var(--font-body)] text-[length:var(--font-size-text-footer,14px)] font-medium",
+          spacing.columns,
+          socialLinks.length > 0 && "pb-5 min-[561px]:pb-6"
         )}
       >
         <div
@@ -117,27 +120,9 @@ export function Footer({
               {tagline}
             </p>
           )}
-          {socialLinks.length > 0 && (
-            <div className="flex gap-1 -ml-2">
-              {socialLinks.map(({ label, href, icon }) => (
-                <a
-                  key={label}
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={label}
-                  className={cn(
-                    "grid size-[38px] place-items-center rounded-full transition-colors",
-                    styles.socialHover
-                  )}
-                >
-                  {icon}
-                </a>
-              ))}
-            </div>
-          )}
+          {afterTagline}
         </div>
-        {groups.map(group => (
+        {groups.map((group) => (
           <div
             key={group.heading}
             className="group last:col-span-2 min-[561px]:last:col-span-1"
@@ -166,6 +151,30 @@ export function Footer({
           </div>
         ))}
       </Container>
+      {socialLinks.length > 0 && (
+        <Container
+          size={containerSize}
+          className="flex justify-end pb-3"
+        >
+          <div className="flex items-center gap-1 -mr-2">
+            {socialLinks.map(({ label, href, icon }) => (
+              <a
+                key={label}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={label}
+                className={cn(
+                  "grid size-[38px] place-items-center rounded-full transition-colors",
+                  styles.socialHover
+                )}
+              >
+                {icon}
+              </a>
+            ))}
+          </div>
+        </Container>
+      )}
       <Container
         size={containerSize}
         className={cn("border-t", styles.divider, spacing.bottom)}

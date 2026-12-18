@@ -22,10 +22,9 @@ export default function LiveDemo() {
           <h2 id="demo-title" className="live-demo-title">{liveDemo.headline}</h2>
           <p className="live-demo-description">{liveDemo.description} <strong className="live-demo-save-label">{contact.save}</strong>.</p>
           <div className="live-demo-buttons">
-            <ButtonLink variant="primary" size="md" {...contactDownload(origin)}>{contact.save}</ButtonLink>
+            <ButtonLink variant="primary" {...contactDownload(origin)}>{contact.save}</ButtonLink>
             <ButtonLink
               variant="outlined"
-              size="md"
               className="live-demo-preview"
               href={url}
               target="_blank"

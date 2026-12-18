@@ -33,7 +33,7 @@ export default function DownloadBanner() {
   return (
     <section id="download" className="download-section" aria-labelledby="download-heading">
       <Container>
-        <Card variant="navy" size="none" width="full" radius="lg" className="download-banner">
+        <Card variant="paper" size="none" width="full" radius="lg" className="download-banner">
         <div className="download-art">
           <div className="download-phone" aria-hidden>
             <strong>LinkOnTap</strong>

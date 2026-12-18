@@ -1,14 +1,13 @@
-import QuickValueStrip from "@/components/LandingPanel/Home/QuickValueStrip";
-import { hero } from "@/content/LandingPanel/Home/hero";
+import AboutPainPoints from "@/components/LandingPanel/About/AboutPainPoints";
+import MissionVision from "@/components/LandingPanel/About/MissionVision";
 
-export const metadata = { title: "About LinkOnTap | LinkOnTap" };
+export const metadata = { title: "About Us | LinkOnTap" };
 
 export default function AboutUsPage() {
   return (
     <main className="landing-page">
-      <h1>About LinkOnTap</h1>
-      <p>{hero.description}</p>
-      <QuickValueStrip />
+      <AboutPainPoints />
+      <MissionVision />
     </main>
   );
 }

@@ -38,7 +38,7 @@ export default function OfficialCard() {
             {website ? new URL(website).host : "LinkOnTap"}
           </a>
         </div>
-        <ButtonLink variant="primary" size="md" fullWidth className="official-card-save" {...contactDownload(origin)}>
+        <ButtonLink variant="primary" fullWidth className="official-card-save" {...contactDownload(origin)}>
           {contact.save}
         </ButtonLink>
       </div>

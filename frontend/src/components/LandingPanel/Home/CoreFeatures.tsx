@@ -26,9 +26,8 @@ export default function CoreFeatures() {
       <Container className="features-header">
         <h2 id="features-heading">{features.heading}</h2>
         <Button
-          variant="ghost"
-          size="sm"
-          className="features-explore-btn"
+          variant="secondary"
+          className="features-explore-btn gap-2 px-3"
           aria-expanded={open}
           aria-controls="features-all"
           onClick={() => setOpen(!open)}
@@ -39,7 +38,7 @@ export default function CoreFeatures() {
       </Container>
       {open && (
         <Container>
-          <Card id="features-all" variant="white" size="lg" width="full" radius="lg" className="features-groups">
+          <Card id="features-all" variant="paper" size="lg" width="full" radius="lg" className="features-groups">
             {features.groups.map(group => (
               <div key={group.title}>
                 <h3 className="features-group-title">{group.title}</h3>
@@ -52,11 +51,11 @@ export default function CoreFeatures() {
         </Container>
       )}
       <Container className="features-grid">
-        <Card as="article" id="card-scanner" variant="white" size="md" width="full" radius="lg">
+        <Card as="article" id="card-scanner" variant="paper" size="md" width="full" radius="lg">
           <FeatureCopy {...features.scan} />
           <ScannerPreview />
         </Card>
-        <Card as="article" id="labels-notes" variant="white" size="md" width="full" radius="lg">
+        <Card as="article" id="labels-notes" variant="paper" size="md" width="full" radius="lg">
           <FeatureCopy {...features.organise} />
           <div className="features-note" aria-hidden>
             <div className="features-contact">
@@ -72,7 +71,7 @@ export default function CoreFeatures() {
             <span className="features-meeting-note">{demo.note}</span>
           </div>
         </Card>
-        <Card as="article" id="digital-cards" variant="white" size="md" width="full" radius="lg" className="features-tall pb-0">
+        <Card as="article" id="digital-cards" variant="paper" size="md" width="full" radius="lg">
           <FeatureCopy {...features.share} />
           <DigitalCardPreview />
         </Card>

@@ -14,16 +14,16 @@ export default function HeroSection() {
           <h1>{hero.headline.map(line => <span key={line}>{line} </span>)}</h1>
           <p>{hero.description}</p>
           <div className="actions">
-            <DownloadButton label={hero.primary} variant="primary" size="lg" />
-            <ButtonLink variant="outlined" size="lg" href={ROUTES.liveDemo}>{hero.secondary}</ButtonLink>
+            <DownloadButton label={hero.primary} variant="primary" />
+            <ButtonLink variant="outlined" href={ROUTES.liveDemo}>{hero.secondary}</ButtonLink>
           </div>
         </div>
       </Container>
       <Image
         src={ASSETS.images.heroScanner}
         alt="A scanned paper business card alongside a phone displaying a digital card"
-        width={573}
-        height={748}
+        width={615}
+        height={800}
         preload
         className="art"
       />
