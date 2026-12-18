@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Card from "@/components/common/Card/Card";
+import Container from "@/components/common/Container/Container";
 import { miniFAQ } from "@/constants/LandingPanel/Home/miniFAQ";
 
 export default function MiniFAQ() {
@@ -24,7 +26,7 @@ export default function MiniFAQ() {
 
   return (
     <section ref={section} id="support" className="faq" aria-labelledby="faq-title">
-      <div className="faq-inner">
+      <Container className="faq-inner">
         <div className="faq-heading">
           <h2 id="faq-title">{miniFAQ.heading}</h2>
           <p>
@@ -36,7 +38,7 @@ export default function MiniFAQ() {
           {miniFAQ.questions.map(({ id, question, answer }) => {
             const expanded = open === id;
             return (
-              <li key={id} className="faq-item">
+              <Card as="li" key={id} variant="ivory" size="none" width="full" radius="md" className="faq-item">
                 <h3>
                   <button type="button" aria-expanded={expanded} aria-controls={`faq-${id}`}
                     onClick={() => setOpen(expanded ? null : id)}>
@@ -47,11 +49,11 @@ export default function MiniFAQ() {
                 <div id={`faq-${id}`} className="faq-answer" aria-hidden={!expanded}>
                   <div><p>{answer}</p></div>
                 </div>
-              </li>
+              </Card>
             );
           })}
         </ul>
-      </div>
+      </Container>
     </section>
   );
 }

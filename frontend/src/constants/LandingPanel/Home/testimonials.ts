@@ -1,5 +1,5 @@
 export const testimonials = {
-  headline: "Trusted by professionals and everyday networkers.",
+  headline: "Testimonials",
   reviews: [
     {
       topic: "Card Scanner",

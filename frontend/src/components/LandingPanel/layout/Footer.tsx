@@ -1,5 +1,6 @@
 "use client";
 
+import CommonFooter from "@/components/common/Footer/Footer";
 import { footer } from "@/constants/LandingPanel/footer";
 import DownloadBanner from "../Home/DownloadBanner";
 import { useSiteOrigin } from "../Home/OfficialCard";
@@ -13,38 +14,24 @@ const sharing = [
 
 export default function Footer() {
   const origin = useSiteOrigin();
+  const socialLinks = sharing.map(([network, url, path]) => ({
+    label: `Share LinkOnTap on ${network}`,
+    href: url + encodeURIComponent(origin),
+    icon: (
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" fillRule="evenodd" aria-hidden>
+        <path d={path} />
+      </svg>
+    ),
+  }));
+
   return (
-    <footer className="site-footer">
-      <DownloadBanner />
-      <div className="footer-columns">
-        <div id="about">
-          <Brand />
-          <p>{footer.tagline}</p>
-          <div className="footer-social">
-            {sharing.map(([network, url, path]) => (
-              <a key={network} href={url + encodeURIComponent(origin)} target="_blank" rel="noopener noreferrer"
-                aria-label={`Share LinkOnTap on ${network}`}>
-                <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" fillRule="evenodd" aria-hidden>
-                  <path d={path} />
-                </svg>
-              </a>
-            ))}
-          </div>
-        </div>
-        {footer.groups.map(group => (
-          <div key={group.heading}>
-            <h3>{group.heading}</h3>
-            <ul>
-              {group.links.map(([label, url]) => (
-                <li key={label}>
-                  {url ? <a href={url}>{label}</a> : <span>{label} <small>Coming soon</small></span>}
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </div>
-      <div className="footer-bottom">{footer.copyright}</div>
-    </footer>
+    <CommonFooter
+      topBanner={<DownloadBanner />}
+      brand={<Brand />}
+      tagline={footer.tagline}
+      socialLinks={socialLinks}
+      groups={footer.groups}
+      copyright={footer.copyright}
+    />
   );
 }

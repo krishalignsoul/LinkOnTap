@@ -1,10 +1,11 @@
 import Image from "next/image";
+import Container from "@/components/common/Container/Container";
 import { extraFeatures } from "@/constants/LandingPanel/Features/extraFeatures";
 
 export default function ExtraFeatures() {
   return (
     <section className="extra-features" aria-labelledby="extra-features-title">
-      <div className="extra-features-grid">
+      <Container size="lg" className="extra-features-grid">
         <h2 id="extra-features-title">{extraFeatures.heading}</h2>
         {extraFeatures.tiles.map(({ label, photo, icon }) => (
           <figure key={photo}>
@@ -19,7 +20,7 @@ export default function ExtraFeatures() {
             </figcaption>
           </figure>
         ))}
-      </div>
+      </Container>
     </section>
   );
 }

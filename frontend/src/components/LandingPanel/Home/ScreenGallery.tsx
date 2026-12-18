@@ -1,3 +1,4 @@
+import Container from "@/components/common/Container/Container";
 import { demo } from "@/constants/LandingPanel/Home/hero";
 import { gallery } from "@/constants/LandingPanel/Home/screenGallery";
 
@@ -52,14 +53,14 @@ function Notes() {
 export default function ScreenGallery() {
   return (
     <section aria-labelledby="gallery-heading" className="gallery-section">
-      <div className="gallery-banner">
+      <Container className="gallery-banner">
         <div className="gallery-phone" aria-hidden><Scanner /></div>
         <div className="gallery-copy">
           <h2 id="gallery-heading">{gallery.title}</h2>
           <p>{gallery.subtitle}</p>
         </div>
         <div className="gallery-phone" aria-hidden><Notes /></div>
-      </div>
+      </Container>
     </section>
   );
 }

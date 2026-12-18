@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { QRCodeSVG } from "qrcode.react";
+import Container from "@/components/common/Container/Container";
 import { howItWorks } from "@/constants/LandingPanel/Home/howItWorks";
 import { cardPreviewUrl, contact, contactDownload, liveDemo } from "@/constants/LandingPanel/Home/liveDemo";
 import { demo } from "@/constants/LandingPanel/Home/hero";
@@ -97,7 +98,7 @@ export default function HowItWorks() {
   return (
     <section ref={section} id="how-it-works" aria-labelledby="how-title"
       className={animated ? "how-animated" : "how-static"}>
-      <div className="how-inner">
+      <Container className="how-inner">
         <div className="how-copy">
           <h2 id="how-title">{title}</h2>
           {animated && (
@@ -130,14 +131,14 @@ export default function HowItWorks() {
               </li>
             ))}
           </ol>
-          <DownloadButton label={action} />
+          <DownloadButton label={action} variant="outlined" size="md" className="how-cta" />
         </div>
         {animated && (
           <div ref={stage} className="how-stage">
             {steps.map((step, index) => <Preview key={step.title} index={index} inactive={index !== active} />)}
           </div>
         )}
-      </div>
+      </Container>
     </section>
   );
 }

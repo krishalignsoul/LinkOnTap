@@ -1,12 +1,13 @@
 import Link from "next/link";
 import Image from "next/image";
+import Container from "@/components/common/Container/Container";
 import { featuresHero } from "@/constants/LandingPanel/Features/hero";
 import DownloadButton from "../layout/DownloadButton";
 
 export default function FeaturesHero() {
   return (
     <section className="feature-hero" aria-labelledby="feature-hero-title">
-      <div className="feature-hero-inner">
+      <Container size="xl" className="feature-hero-inner">
         <div className="feature-hero-copy">
           <div className="feature-hero-label">{featuresHero.label}</div>
           <h1 id="feature-hero-title">{featuresHero.headline}</h1>
@@ -26,7 +27,7 @@ export default function FeaturesHero() {
             </svg>
           </Link>
         </div>
-      </div>
+      </Container>
     </section>
   );
 }

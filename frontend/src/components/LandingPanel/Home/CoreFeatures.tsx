@@ -1,6 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import Button from "@/components/common/Button/Button";
+import Card from "@/components/common/Card/Card";
+import Container from "@/components/common/Container/Container";
 import ScannerPreview from "./ScannerPreview";
 import { features } from "@/constants/LandingPanel/Home/coreFeatures";
 import { demo } from "@/constants/LandingPanel/Home/hero";
@@ -20,15 +23,22 @@ export default function CoreFeatures() {
 
   return (
     <section id="features" aria-labelledby="features-heading" className="features-section">
-      <div className="features-header">
+      <Container className="features-header">
         <h2 id="features-heading">{features.heading}</h2>
-        <button type="button" className="features-explore-btn" aria-expanded={open}
-          aria-controls="features-all" onClick={() => setOpen(!open)}>
-          {features.explore} <span aria-hidden>→</span>
-        </button>
-      </div>
+        <Button
+          variant="ghost"
+          size="sm"
+          className="features-explore-btn"
+          aria-expanded={open}
+          aria-controls="features-all"
+          onClick={() => setOpen(!open)}
+          rightIcon={<span aria-hidden className="features-explore-arrow">→</span>}
+        >
+          {features.explore}
+        </Button>
+      </Container>
       {open && (
-        <div id="features-all" className="features-groups">
+        <Card id="features-all" variant="white" size="lg" width="page" radius="lg" className="features-groups">
           {features.groups.map(group => (
             <div key={group.title}>
               <h3 className="features-group-title">{group.title}</h3>
@@ -37,14 +47,14 @@ export default function CoreFeatures() {
               </ul>
             </div>
           ))}
-        </div>
+        </Card>
       )}
-      <div className="features-grid">
-        <article id="card-scanner">
+      <Container className="features-grid">
+        <Card as="article" id="card-scanner" variant="white" size="md" width="full" radius="lg">
           <FeatureCopy {...features.scan} />
           <ScannerPreview />
-        </article>
-        <article id="labels-notes">
+        </Card>
+        <Card as="article" id="labels-notes" variant="white" size="md" width="full" radius="lg">
           <FeatureCopy {...features.organise} />
           <div className="features-note" aria-hidden>
             <div className="features-contact">
@@ -59,12 +69,12 @@ export default function CoreFeatures() {
             </div>
             <span className="features-meeting-note">{demo.note}</span>
           </div>
-        </article>
-        <article id="digital-cards" className="features-tall">
+        </Card>
+        <Card as="article" id="digital-cards" variant="white" size="md" width="full" radius="lg" className="features-tall pb-0">
           <FeatureCopy {...features.share} />
           <DigitalCardPreview />
-        </article>
-      </div>
+        </Card>
+      </Container>
     </section>
   );
 }

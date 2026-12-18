@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Container from "@/components/common/Container/Container";
 import { testimonials } from "@/constants/LandingPanel/Home/testimonials";
 
 const { headline, reviews } = testimonials;
@@ -46,7 +47,7 @@ export default function Testimonials() {
   return (
     <section id="use-cases" className="testimonials" data-playing={playing} aria-labelledby="testimonials-title" aria-roledescription="carousel">
       <h2 id="testimonials-title">{headline}</h2>
-      <div
+      <Container
         ref={stage}
         className="testimonials-stage"
         onMouseEnter={() => setHovered(true)}
@@ -99,14 +100,14 @@ export default function Testimonials() {
             </button>
           ))}
         </div>
-      </div>
-      <div className="testimonials-marquee" aria-hidden>
+      </Container>
+      <Container className="testimonials-marquee" aria-hidden>
         {[0, 1].map(copy => (
           <div key={copy}>
             {reviews.map(review => <span key={review.topic}>{review.topic}</span>)}
           </div>
         ))}
-      </div>
+      </Container>
     </section>
   );
 }

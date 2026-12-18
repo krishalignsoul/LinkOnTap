@@ -2,15 +2,15 @@ export const features = {
   heading: "Core Features",
   scan: {
     title: "Scan & Save Any Card",
-    description: "Turn paper cards into digital contacts. Point your camera at any business or personal card to capture and store the details cleanly in your app—ready whenever you need them.",
+    description: "Simply scan any business or personal card and save the contact details instantly. No manual typing needed.",
   },
   organise: {
     title: "Organise with Labels, Bookmarks & Notes",
-    description: "Always remember the context. Group contacts with custom labels (such as Client, Supplier, or London Expo), bookmark your favourites and jot down quick notes so you can find the right person in seconds.",
+    description: "Keep your contacts organised with custom labels, bookmarks, and notes. Find the right person whenever you need them.",
   },
   share: {
     title: "Personal & Business Digital Cards",
-    description: "Share your details without the fuss. Create separate personal and business digital cards and share them via QR code or link. Your card opens straight in the other person’s browser and tapping Save Contact auto-fills your details into their phone’s contact list.",
+    description: "Create and share your digital cards using a QR code or link. Let others save your contact details with a single tap.",
   },
   explore: "Explore All Features",
   groups: [

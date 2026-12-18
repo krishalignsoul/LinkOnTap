@@ -1,6 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { ButtonLink } from "@/components/common/Button/Button";
 import { contact, contactDownload } from "@/constants/LandingPanel/Home/liveDemo";
 
 const subscribe = () => () => {};
@@ -37,7 +38,9 @@ export default function OfficialCard() {
             {website ? new URL(website).host : "LinkOnTap"}
           </a>
         </div>
-        <a className="pill official-card-save" {...contactDownload(origin)}>{contact.save}</a>
+        <ButtonLink variant="primary" size="md" fullWidth className="official-card-save" {...contactDownload(origin)}>
+          {contact.save}
+        </ButtonLink>
       </div>
     </article>
   );

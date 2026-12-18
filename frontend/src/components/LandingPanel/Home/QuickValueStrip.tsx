@@ -1,3 +1,4 @@
+import Container from "@/components/common/Container/Container";
 import { benefits } from "@/constants/LandingPanel/Home/quickValueStrip";
 
 const icons = {
@@ -34,7 +35,7 @@ const icons = {
 export default function QuickValueStrip() {
   return (
     <section aria-label="LinkOnTap benefits" className="benefits-section">
-      <div className="benefits-inner">
+      <Container className="benefits-inner">
         <ul className="benefits-list">
           {benefits.map(({ icon, label }) => (
             <li key={icon} className="benefits-item">
@@ -49,7 +50,7 @@ export default function QuickValueStrip() {
             </li>
           ))}
         </ul>
-      </div>
+      </Container>
     </section>
   );
 }

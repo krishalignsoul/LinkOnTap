@@ -1,6 +1,7 @@
 "use client";
 
 import { QRCodeSVG } from "qrcode.react";
+import Card from "@/components/common/Card/Card";
 import { stores } from "@/constants/LandingPanel";
 import { download } from "@/constants/LandingPanel/footer";
 import { demo } from "@/constants/LandingPanel/Home/hero";
@@ -30,7 +31,7 @@ export default function DownloadBanner() {
   const origin = useSiteOrigin();
   return (
     <section id="download" className="download-section" aria-labelledby="download-heading">
-      <div className="download-banner">
+      <Card variant="navy" size="none" width="xl" radius="lg" className="download-banner">
         <div className="download-art">
           <div className="download-phone" aria-hidden>
             <strong>LinkOnTap</strong>
@@ -55,7 +56,7 @@ export default function DownloadBanner() {
             <StoreBadge platform="android" />
           </div>
         </div>
-      </div>
+      </Card>
     </section>
   );
 }

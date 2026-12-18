@@ -1,6 +1,8 @@
 "use client";
 
 import { QRCodeSVG } from "qrcode.react";
+import { ButtonLink } from "@/components/common/Button/Button";
+import Card from "@/components/common/Card/Card";
 import { cardPreviewUrl, contact, contactDownload, liveDemo } from "@/constants/LandingPanel/Home/liveDemo";
 import OfficialCard, { useSiteOrigin } from "./OfficialCard";
 
@@ -10,7 +12,7 @@ export default function LiveDemo() {
 
   return (
     <section id="live-demo" aria-labelledby="demo-title" className="live-demo-section">
-      <div className="live-demo-panel">
+      <Card variant="ivory" size="xl" width="page" radius="xl" className="live-demo-panel">
         <div className="live-demo-copy">
           <span className="live-demo-badge">
             <span className="live-demo-dot" />{liveDemo.badge}
@@ -18,13 +20,22 @@ export default function LiveDemo() {
           <h2 id="demo-title" className="live-demo-title">{liveDemo.headline}</h2>
           <p className="live-demo-description">{liveDemo.description} <strong className="live-demo-save-label">{contact.save}</strong>.</p>
           <div className="live-demo-buttons">
-            <a className="pill" {...contactDownload(origin)}>{contact.save}</a>
-            <a className="pill outline live-demo-preview" href={url} target="_blank" rel="noopener noreferrer">
+            <ButtonLink variant="primary" size="md" {...contactDownload(origin)}>{contact.save}</ButtonLink>
+            <ButtonLink
+              variant="outlined"
+              size="md"
+              className="live-demo-preview"
+              href={url}
+              target="_blank"
+              rel="noopener noreferrer"
+              rightIcon={(
+                <svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" fill="none" aria-hidden>
+                  <path d="M5 19 19 5M6 5h13v13" />
+                </svg>
+              )}
+            >
               {liveDemo.preview}
-              <svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" fill="none" aria-hidden>
-                <path d="M5 19 19 5M6 5h13v13" />
-              </svg>
-            </a>
+            </ButtonLink>
           </div>
         </div>
         <div className="live-demo-visual">
@@ -51,7 +62,7 @@ export default function LiveDemo() {
             </div>
           </div>
         </div>
-      </div>
+      </Card>
     </section>
   );
 }

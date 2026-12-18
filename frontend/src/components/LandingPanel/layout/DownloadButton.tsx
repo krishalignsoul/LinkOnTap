@@ -2,9 +2,22 @@
 
 import { useId, useRef } from "react";
 import { QRCodeSVG } from "qrcode.react";
+import Button, { type ButtonSize, type ButtonVariant } from "@/components/common/Button/Button";
 import { stores } from "@/constants/LandingPanel";
 
-export default function DownloadButton({ label }: { label: string }) {
+interface DownloadButtonProps {
+  label: string;
+  variant?: ButtonVariant;
+  size?: ButtonSize;
+  className?: string;
+}
+
+export default function DownloadButton({
+  label,
+  variant = "primary",
+  size = "lg",
+  className,
+}: DownloadButtonProps) {
   const title = useId();
   const dialog = useRef<HTMLDialogElement>(null);
   function download() {
@@ -17,7 +30,9 @@ export default function DownloadButton({ label }: { label: string }) {
 
   return (
     <>
-      <button className="pill" onClick={download}>{label}</button>
+      <Button variant={variant} size={size} className={className} onClick={download}>
+        {label}
+      </Button>
       <dialog ref={dialog} aria-labelledby={title}>
         <button className="close" aria-label="Close" onClick={() => dialog.current?.close()}>×</button>
         <h2 id={title}>Download LinkOnTap</h2>
