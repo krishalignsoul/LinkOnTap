@@ -1,5 +1,5 @@
 import { ButtonLink } from "@/components/common/Button/Button";
-import { hero } from "@/constants/LandingPanel/Home/hero";
+import { hero } from "@/context/LandingPanel/Home/hero";
 import DownloadButton from "../layout/DownloadButton";
 import CardIllustration from "./CardIllustration";
 

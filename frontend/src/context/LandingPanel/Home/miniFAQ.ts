@@ -1,4 +1,4 @@
-import { stores } from "@/constants/LandingPanel";
+import { stores } from "@/context/LandingPanel";
 
 function availability() {
   if (stores.ios && stores.android) return "Yes. LinkOnTap is available on both iOS and Android.";

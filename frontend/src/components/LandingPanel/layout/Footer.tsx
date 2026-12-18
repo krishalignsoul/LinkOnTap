@@ -1,7 +1,7 @@
 "use client";
 
 import CommonFooter from "@/components/common/Footer/Footer";
-import { footer } from "@/constants/LandingPanel/footer";
+import { footer } from "@/context/LandingPanel/footer";
 import DownloadBanner from "../Home/DownloadBanner";
 import { useSiteOrigin } from "../Home/OfficialCard";
 import Brand from "./Brand";

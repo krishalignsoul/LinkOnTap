@@ -1,6 +1,6 @@
 import { QRCodeSVG } from "qrcode.react";
-import { deepDives, meetingNote } from "@/constants/LandingPanel/Features/featureDeepDives";
-import { demo, personalCard, vCard } from "@/constants/LandingPanel/Home/hero";
+import { deepDives, meetingNote } from "@/context/LandingPanel/Features/featureDeepDives";
+import { demo, personalCard, vCard } from "@/context/LandingPanel/Home/hero";
 import ScannerPreview from "../Home/ScannerPreview";
 
 function ContactFields({ title }: { title: string }) {

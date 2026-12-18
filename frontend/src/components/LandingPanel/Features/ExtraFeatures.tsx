@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Container from "@/components/common/Container/Container";
-import { extraFeatures } from "@/constants/LandingPanel/Features/extraFeatures";
+import { extraFeatures } from "@/context/LandingPanel/Features/extraFeatures";
 
 export default function ExtraFeatures() {
   return (

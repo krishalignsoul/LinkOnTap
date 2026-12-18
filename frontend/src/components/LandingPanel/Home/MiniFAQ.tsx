@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Card from "@/components/common/Card/Card";
 import Container from "@/components/common/Container/Container";
-import { miniFAQ } from "@/constants/LandingPanel/Home/miniFAQ";
+import { miniFAQ } from "@/context/LandingPanel/Home/miniFAQ";
 
 export default function MiniFAQ() {
   const section = useRef<HTMLElement>(null);

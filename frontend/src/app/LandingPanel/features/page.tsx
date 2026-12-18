@@ -2,7 +2,7 @@ import ExtraFeatures from "@/components/LandingPanel/Features/ExtraFeatures";
 import FeatureDeepDives from "@/components/LandingPanel/Features/FeatureDeepDives";
 import FeaturesHero from "@/components/LandingPanel/Features/FeaturesHero";
 import ShareAnywhere from "@/components/LandingPanel/Features/ShareAnywhere";
-import { featuresHero } from "@/constants/LandingPanel/Features/hero";
+import { featuresHero } from "@/context/LandingPanel/Features/hero";
 
 export const metadata = {
   title: "Features | LinkOnTap",

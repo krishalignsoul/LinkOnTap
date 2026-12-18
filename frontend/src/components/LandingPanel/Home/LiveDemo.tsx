@@ -3,7 +3,7 @@
 import { QRCodeSVG } from "qrcode.react";
 import { ButtonLink } from "@/components/common/Button/Button";
 import Card from "@/components/common/Card/Card";
-import { cardPreviewUrl, contact, contactDownload, liveDemo } from "@/constants/LandingPanel/Home/liveDemo";
+import { cardPreviewUrl, contact, contactDownload, liveDemo } from "@/context/LandingPanel/Home/liveDemo";
 import OfficialCard, { useSiteOrigin } from "./OfficialCard";
 
 export default function LiveDemo() {

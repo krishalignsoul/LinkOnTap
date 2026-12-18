@@ -1,4 +1,4 @@
-import { demo } from "@/constants/LandingPanel/Home/hero";
+import { demo } from "@/context/LandingPanel/Home/hero";
 
 export default function ScannerPreview() {
   return (

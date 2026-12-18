@@ -2,7 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import { ButtonLink } from "@/components/common/Button/Button";
-import { contact, contactDownload } from "@/constants/LandingPanel/Home/liveDemo";
+import { contact, contactDownload } from "@/context/LandingPanel/Home/liveDemo";
 
 const subscribe = () => () => {};
 const browserOrigin = () => window.location.origin;

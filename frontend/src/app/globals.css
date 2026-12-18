@@ -1,5 +1,113 @@
 @import "tailwindcss";
 
+/* ==================================================
+   GLOBAL DESIGN SYSTEM & CSS VARIABLES
+   ================================================== */
+
+:root {
+  /* ==============================================
+     1. COLOR PALETTE & THEME SYSTEM
+     ============================================== */
+  --color-navy: #1F3A5F;
+  --color-sky: #7EA3C4;
+  --color-paper: #F2EFE9;
+  --color-ivory: #F8F7F4;
+  --color-white: #FFFFFF;
+  --color-ink: #041113;
+
+  --color-primary: var(--color-navy);
+  --color-secondary: var(--color-white);
+  --color-background: var(--color-paper);
+  --color-foreground: var(--color-ink);
+  --color-card: var(--color-white);
+  --color-border: color-mix(in srgb, var(--color-navy) 14%, transparent);
+  --color-muted: var(--color-ivory);
+
+  /* ==============================================
+     2. TYPOGRAPHY SYSTEM
+     ============================================== */
+  --font-family: "Montserrat Variable", sans-serif;
+  --font-heading: var(--font-family);
+  --font-body: var(--font-family);
+
+  /* Font Sizes */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --text-4xl: 2.25rem;
+  --text-5xl: 3rem;
+  --text-6xl: 3.75rem;
+  --text-7xl: 4.5rem;
+
+  /* Font Weights */
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-heading: 700;
+
+  /* Line Heights */
+  --leading-tight: 1.09;
+  --leading-normal: 1.45;
+  --leading-relaxed: 1.625;
+
+  /* ==============================================
+     3. SPACING & CONTAINER SYSTEM
+     ============================================== */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+  --space-32: 8rem;
+
+  /* Container Max Widths & Layout */
+  --container-sm: 640px;
+  --container-md: 960px;
+  --container-lg: 1220px;
+  --container-xl: 1440px;
+  --container-2xl: 1600px;
+  --page-inset: 92%;
+  --page-width: min(var(--page-inset), var(--container-xl));
+  --page-gutter: calc((100% - var(--page-width)) / 2);
+  --bar: clamp(72px, 5.6vw, 94px);
+
+  /* ==============================================
+     4. BORDER RADIUS & SHADOW SYSTEM
+     ============================================== */
+  --radius-none: 0px;
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+  --radius-full: 9999px;
+
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.08), 0 2px 4px -2px rgb(0 0 0 / 0.04);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.08), 0 4px 6px -4px rgb(0 0 0 / 0.04);
+  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.08), 0 8px 10px -6px rgb(0 0 0 / 0.04);
+
+  /* Focus Ring */
+  --focus-ring-offset: 2px;
+  --focus-ring-width: 2px;
+  --focus-ring-color: var(--color-navy);
+}
+
+/* ==============================================
+   5. TAILWIND V4 THEME MAPPING
+   ============================================== */
 @theme static {
   --font-sans: "Montserrat Variable", sans-serif;
   --font-heading: var(--font-sans);
@@ -13,26 +121,36 @@
   --color-ink: #041113;
 }
 
-:root {
-  --container-sm: 640px;
-  --container-md: 960px;
-  --container-lg: 1220px;
-  --container-xl: 1440px;
-  --container-2xl: 1600px;
-  --page-inset: 92%;
-  --page-width: min(var(--page-inset), var(--container-xl));
-  --page-gutter: calc((100% - var(--page-width)) / 2);
-  --bar: clamp(72px, 5.6vw, 94px);
+/* ==============================================
+   6. BASE STYLES & RESET
+   ============================================== */
+html {
   scroll-behavior: smooth;
   scroll-padding-top: var(--bar);
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: var(--color-paper);
-  color: var(--color-ink);
-  font-family: var(--font-sans);
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
+::selection {
+  background-color: var(--color-navy);
+  color: var(--color-white);
+}
+
+:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* ==================================================
+   7. HEADER CORNER MASK, BRAND & HERO SECTION
+   ================================================== */
 header:has(~ #home)::after {
   --corner: clamp(20px, 3vw, 60px);
   content: "";
@@ -52,8 +170,6 @@ header:has(~ #home)::after {
   align-items: center;
 }
 
-/* .brand { color: var(--color-paper); }
-.h1, h2 { color: var(--color-navy); } */
 .brand, h1, h2 { color: var(--color-navy); }
 .brand { color: var(--color-paper); }
 .brand { font-size: 28px; font-weight: 900; letter-spacing: -.065em; gap: 7px; }
@@ -97,7 +213,7 @@ p { font-size: clamp(17px, 1.35vw, 24px); line-height: 1.45; letter-spacing: -.0
 .actions { gap: 12px; }
 .art {
   position: absolute;
-  width: min(48%, calc(var(--hero-height) * 573 / 748));
+  width: min(48%, calc((var(--hero-height) - clamp(24px, 4vw, 64px)) * 573 / 748));
   height: auto;
   bottom: -1px;
   right: -2px;
@@ -194,7 +310,9 @@ dialog h2 { font-size: 30px; margin-bottom: 18px; }
   :root { scroll-behavior: auto; }
 }
 
-/* Quick Value Strip */
+/* ==================================================
+   8. QUICK VALUE STRIP
+   ================================================== */
 
 .benefits-section {
   position: relative;
@@ -209,7 +327,9 @@ dialog h2 { font-size: 30px; margin-bottom: 18px; }
   .benefits-label { @apply text-sm font-semibold text-balance lg:text-lg; }
 }
 
-/* Live Demo */
+/* ==================================================
+   9. LIVE DEMO & OFFICIAL CARD
+   ================================================== */
 .live-demo-section {
   display: grid;
   align-items: center;
@@ -342,7 +462,9 @@ dialog h2 { font-size: 30px; margin-bottom: 18px; }
   .official-card-save { @apply w-full; }
 }
 
-/* Problem Solution */
+/* ==================================================
+   10. PROBLEM SOLUTION
+   ================================================== */
 .comparison-section {
   background: var(--color-white);
   padding-block: clamp(24px, 4vw, 72px) clamp(56px, 8vw, 120px);
@@ -427,7 +549,9 @@ dialog h2 { font-size: 30px; margin-bottom: 18px; }
   .comparison-line { @apply block; }
 }
 
-/* Core Features */
+/* ==================================================
+   11. CORE FEATURES & DIGITAL CARD PREVIEW
+   ================================================== */
 .features-section {
   background: var(--color-paper);
   padding-block: clamp(40px, 4.5vw, 68px);
@@ -609,7 +733,9 @@ dialog h2 { font-size: 30px; margin-bottom: 18px; }
   .features-qr { @apply mx-auto mt-1; }
 }
 
-/* How It Works */
+/* ==================================================
+   12. HOW IT WORKS
+   ================================================== */
 .how-animated, .how-static {
   background: var(--color-white);
   --muted: color-mix(in srgb, var(--color-ink) 65%, transparent);
@@ -855,7 +981,9 @@ dialog h2 { font-size: 30px; margin-bottom: 18px; }
   .how-name { @apply text-lg; }
 }
 
-/* Screen Gallery */
+/* ==================================================
+   13. SCREEN GALLERY
+   ================================================== */
 .gallery-section { background: var(--color-paper); }
 .gallery-banner {
   position: relative;
@@ -980,7 +1108,9 @@ dialog h2 { font-size: 30px; margin-bottom: 18px; }
   .gallery-bookmark { @apply float-right text-navy; }
 }
 
-/* User Testimonials */
+/* ==================================================
+   14. USER TESTIMONIALS
+   ================================================== */
 .testimonials {
   display: grid;
   align-content: center;
@@ -1208,7 +1338,9 @@ dialog h2 { font-size: 30px; margin-bottom: 18px; }
   .testimonials-controls button { width: 44px; height: 44px; }
 }
 
-/* Mini FAQ */
+/* ==================================================
+   15. MINI FAQ
+   ================================================== */
 .faq {
   --faq-ease: cubic-bezier(.22, 1, .36, 1);
   background: var(--color-white);
@@ -1318,7 +1450,9 @@ dialog h2 { font-size: 30px; margin-bottom: 18px; }
   .faq-answer p { padding-inline: 20px 36px; }
 }
 
-/* Download banner */
+/* ==================================================
+   16. DOWNLOAD BANNER
+   ================================================== */
 .download-section {
   padding-top: 56px;
   background: linear-gradient(var(--color-white) 68%, var(--color-ivory) 68%);
@@ -1448,7 +1582,9 @@ a.store-badge:hover { background: var(--color-white); color: var(--color-ink); }
   .store-badge svg { width: 20px; }
 }
 
-/* Features page hero */
+/* ==================================================
+   17. FEATURES PAGE & DEEP DIVES
+   ================================================== */
 .feature-hero {
   background: var(--color-ivory);
   padding: clamp(40px, 5vw, 88px) 6%;

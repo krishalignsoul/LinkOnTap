@@ -1,5 +1,5 @@
 import Container from "@/components/common/Container/Container";
-import { benefits } from "@/constants/LandingPanel/Home/quickValueStrip";
+import { benefits } from "@/context/LandingPanel/Home/quickValueStrip";
 
 const icons = {
   scanner: (

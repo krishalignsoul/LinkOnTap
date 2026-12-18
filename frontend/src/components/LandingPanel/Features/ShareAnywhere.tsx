@@ -1,5 +1,5 @@
 import { MarqueeLogoScroller } from "@/components/ui/marquee-logo-scroller";
-import { sharing } from "@/constants/LandingPanel/Features/sharing";
+import { sharing } from "@/context/LandingPanel/Features/sharing";
 
 export default function ShareAnywhere() {
   return (

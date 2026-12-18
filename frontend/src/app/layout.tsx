@@ -3,7 +3,7 @@ import "@fontsource-variable/montserrat";
 import "./globals.css";
 import Footer from "@/components/LandingPanel/layout/Footer";
 import Header from "@/components/LandingPanel/layout/Header";
-import { hero } from "@/constants/LandingPanel/Home/hero";
+import { hero } from "@/context/LandingPanel/Home/hero";
 
 export const metadata: Metadata = {
   title: "LinkOnTap | Digital Business Cards",

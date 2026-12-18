@@ -1,6 +1,6 @@
 import Card from "@/components/common/Card/Card";
 import Container from "@/components/common/Container/Container";
-import { problemSolution } from "@/constants/LandingPanel/Home/problemSolution";
+import { problemSolution } from "@/context/LandingPanel/Home/problemSolution";
 
 const icons = {
   cards: "M2 13h6l2 3h4l2-3h6v8H2zM2 13l3-6h4m11 2 2 4M5 10 16 2l5 7-9 6M10 10l5-4m-3 6 4-3",

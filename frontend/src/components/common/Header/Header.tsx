@@ -33,7 +33,7 @@ const variantStyles: Record<HeaderVariant, string> = {
 const sizeStyles: Record<HeaderSize, string> = {
   sm: "h-16",
   md: "h-[var(--bar)]",
-  lg: "h-24",
+  lg: "h-20",
 };
 
 const navbarVariantMap: Record<HeaderVariant, NavbarVariant> = {

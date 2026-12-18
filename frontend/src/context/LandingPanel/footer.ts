@@ -1,4 +1,4 @@
-import { featuresPath } from "@/constants/LandingPanel";
+import { featuresPath } from "@/context/LandingPanel";
 import { contact } from "./Home/liveDemo";
 import { miniFAQ } from "./Home/miniFAQ";
 

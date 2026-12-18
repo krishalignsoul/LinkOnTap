@@ -1,5 +1,5 @@
 import QuickValueStrip from "@/components/LandingPanel/Home/QuickValueStrip";
-import { hero } from "@/constants/LandingPanel/Home/hero";
+import { hero } from "@/context/LandingPanel/Home/hero";
 
 export const metadata = { title: "About LinkOnTap | LinkOnTap" };
 

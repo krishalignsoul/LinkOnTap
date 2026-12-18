@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import Container from "@/components/common/Container/Container";
-import { featuresHero } from "@/constants/LandingPanel/Features/hero";
+import { featuresHero } from "@/context/LandingPanel/Features/hero";
 import DownloadButton from "../layout/DownloadButton";
 
 export default function FeaturesHero() {

@@ -1,7 +1,7 @@
 "use client";
 
 import CommonHeader from "@/components/common/Header/Header";
-import { navigation } from "@/constants/LandingPanel";
+import { navigation } from "@/context/LandingPanel";
 import Brand from "./Brand";
 import DownloadButton from "./DownloadButton";
 

@@ -1,6 +1,6 @@
 import Container from "@/components/common/Container/Container";
-import { demo } from "@/constants/LandingPanel/Home/hero";
-import { gallery } from "@/constants/LandingPanel/Home/screenGallery";
+import { demo } from "@/context/LandingPanel/Home/hero";
+import { gallery } from "@/context/LandingPanel/Home/screenGallery";
 
 function Profile() {
   return (

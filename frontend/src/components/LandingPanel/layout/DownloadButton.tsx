@@ -3,7 +3,7 @@
 import { useId, useRef } from "react";
 import { QRCodeSVG } from "qrcode.react";
 import Button, { type ButtonSize, type ButtonVariant } from "@/components/common/Button/Button";
-import { stores } from "@/constants/LandingPanel";
+import { stores } from "@/context/LandingPanel";
 
 interface DownloadButtonProps {
   label: string;
