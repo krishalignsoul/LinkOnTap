@@ -1,14 +1,7 @@
 .hero {
   padding-block: clamp(32px, 4vw, 56px) clamp(48px, 6vw, 80px);
-  background: var(--color-ivory);
-}
-
-.panel {
-  padding: clamp(22px, 4vw, 64px);
-  background: var(--color-navy);
-  color: var(--color-white);
-  border-radius: 28px;
-  box-shadow: var(--shadow-lg);
+  background: var(--color-paper);
+  color: var(--color-navy);
 }
 
 .intro {
@@ -28,7 +21,7 @@
 .heading .endings {
   display: grid;
   margin-top: 0.25em;
-  color: var(--color-white);
+  color: var(--color-navy);
   font-size: clamp(44px, 6.25vw, 98px);
   line-height: 0.98;
   letter-spacing: -0.055em;
@@ -47,7 +40,7 @@
   margin-top: 24px;
   max-width: 51ch;
   font-size: clamp(17px, 1.45vw, 22px);
-  color: var(--color-paper);
+  color: var(--color-navy);
 }
 
 .photo {
@@ -71,7 +64,7 @@
   padding-top: 20px;
   border-top: 1px solid color-mix(in srgb, var(--color-white) 25%, transparent);
   text-align: left;
-  color: var(--color-paper);
+  color: var(--color-navy);
   opacity: 0.7;
   font: 400 clamp(15px, 1.12vw, 18px)/1.5 var(--font-description);
 }
@@ -83,8 +76,8 @@
 
 .points button[aria-pressed="true"] {
   opacity: 1;
-  border-color: var(--color-white);
-  color: var(--color-white);
+  border-color: var(--color-navy);
+  color: var(--color-navy);
 }
 
 .points button:focus-visible {

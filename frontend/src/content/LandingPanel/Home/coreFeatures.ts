@@ -1,16 +1,16 @@
 export const features = {
   heading: "Core Features",
   scan: {
-    title: "Scan & Save Any Card",
-    description: "Simply scan any business or personal card and save the contact details instantly. No manual typing needed.",
+    title: "Scan Cards",
+    description: "Save contact details without typing.",
   },
   organise: {
-    title: "Organise with Labels, Bookmarks & Notes",
-    description: "Keep your contacts organised with custom labels, bookmarks, and notes. Find the right person whenever you need them.",
+    title: "Organise Contacts",
+    description: "Add labels, bookmarks and notes.",
   },
   share: {
-    title: "Personal & Business Digital Cards",
-    description: "Create and share your digital cards using a QR code or link. Let others save your contact details with a single tap.",
+    title: "Share Your Card",
+    description: "Let people save your details in one tap.",
   },
   explore: "Explore All Features",
   groups: [

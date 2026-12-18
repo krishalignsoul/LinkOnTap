@@ -548,7 +548,7 @@ dialog h2 { font-size: var(--font-size-title-modal, 30px); margin-bottom: 18px; 
 }
 
 /* ==================================================
-   11. CORE FEATURES & DIGITAL CARD PREVIEW
+   11. CORE FEATURES
    ================================================== */
 .features-section {
   background: var(--color-white);
@@ -576,27 +576,68 @@ dialog h2 { font-size: var(--font-size-title-modal, 30px); margin-bottom: 18px; 
 }
 
 .features-grid article {
+  position: relative;
+  container-type: inline-size;
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
-  min-height: clamp(340px, 28vw, 400px);
-  gap: 20px;
-  color: var(--color-navy);
+  min-height: clamp(230px, 17.5vw, 350px);
+  gap: 24px;
   overflow: hidden;
+  color: var(--color-navy);
+  border-color: var(--color-border);
 }
 
-.features-copy { width: 100%; }
-.features-copy h3 {
-  font-size: var(--font-size-title-card, clamp(18px, 1.45vw, 23px));
-  line-height: 1.15;
-  letter-spacing: -.04em;
+.features-copy {
+  width: 41%;
+  margin: 6cqi 0 0 6cqi;
+  text-align: left;
+  text-wrap: balance;
 }
+
+.features-copy h3 {
+  font-size: clamp(21px, 6.9cqi, 46px);
+  line-height: 1.06;
+  letter-spacing: -.05em;
+}
+
 .features-copy p {
-  margin-top: 8px;
-  font-size: var(--font-size-desc-card, clamp(13px, 0.98vw, 14.5px));
-  line-height: 1.5;
+  margin-top: clamp(8px, 2.5cqi, 14px);
+  font-size: clamp(13px, 3.55cqi, 19px);
+  font-weight: 550;
+  line-height: 1.4;
   color: var(--color-ink);
+}
+
+.features-illustration {
+  /* Match the visible height of the rotated contact artwork across all three SVGs. */
+  --art-height: 43.8cqi;
+  position: absolute;
+  top: 50%;
+  right: 0;
+  width: 100%;
+  height: var(--art-height);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.features-illustration img { object-position: right center; }
+/* The scanner drawing occupies 544 of its 596 viewBox units. */
+#card-scanner .features-illustration {
+  height: calc(var(--art-height) * 596 / 544);
+}
+/* Let the curved sleeve run past the card edge while keeping the note inside. */
+#labels-notes .features-illustration {
+  width: 60%;
+  height: auto;
+  aspect-ratio: 800 / 596;
+  transform: translate(11.5%, -52%) rotate(6deg);
+}
+#digital-cards .features-illustration {
+  top: auto;
+  bottom: 0;
+  transform: none;
 }
 
 .features-scanner {
@@ -625,97 +666,21 @@ dialog h2 { font-size: var(--font-size-title-modal, 30px); margin-bottom: 18px; 
 .features-paper strong { font-size: 15px; margin-bottom: 12px; }
 .features-paper span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-.features-note {
-  width: min(100%, 275px);
-  margin-block: auto;
-  padding: 14px 16px;
-  border-radius: 16px;
-  background: var(--color-ivory);
-  box-shadow: 6px 6px 0 color-mix(in srgb, var(--color-sky) 25%, transparent);
-}
-
-.features-cards {
-  width: min(100%, 275px);
-  margin-block: auto;
-}
-.features-mini-card {
-  overflow: hidden;
-  text-align: center;
-  border-radius: 16px;
-  background: var(--color-white);
-  border: 1px solid color-mix(in srgb, var(--color-navy) 10%, transparent);
-  box-shadow: 0 10px 24px -12px color-mix(in srgb, var(--color-navy) 22%, transparent);
-  padding-bottom: 14px;
-}
-.features-cover {
-  height: 76px;
-  background: radial-gradient(circle at 15% 140%, var(--color-navy) 47%, transparent 47.5%), var(--color-sky);
-}
-.features-cover[data-business="true"] {
-  background: radial-gradient(circle at 95% 130%, var(--color-sky) 46%, transparent 46.5%), var(--color-navy);
-}
-.features-mini-cover {
-  height: 52px;
-  display: flex;
-  align-items: flex-start;
-  justify-content: flex-start;
-  padding: 8px 10px;
-}
-.features-mini-badge {
-  border-radius: 9999px;
-  background: color-mix(in srgb, var(--color-white) 90%, transparent);
-  color: var(--color-navy);
-  font-size: 10px;
-  font-weight: 700;
-  line-height: 1;
-  padding: 3px 8px;
-}
-.features-avatar {
-  display: grid;
-  place-items: center;
-  margin: -28px auto 8px;
-  width: 56px;
-  height: 56px;
-  border: 3px solid var(--color-white);
-  border-radius: 50%;
-  background: var(--color-paper);
-  font-size: 18px;
-  font-weight: 700;
-}
-.features-mini-avatar {
-  width: 40px;
-  height: 40px;
-  margin: -20px auto 6px;
-  border-width: 2px;
-  font-size: 13px;
-}
-
 .features-explore-arrow { font-size: 18px; transition: transform .2s; }
 .features-explore-btn[aria-expanded="true"] .features-explore-arrow { transform: rotate(90deg); }
 
 @media (max-width: 960px) {
   .features-grid { grid-template-columns: 1fr; }
-  .features-grid article { min-height: 0; }
+  .features-grid article { min-height: clamp(230px, 52vw, 400px); }
 }
 
 @layer utilities {
-  .features-contact { @apply flex items-center gap-3; }
   .features-initials { @apply grid size-9 shrink-0 place-items-center rounded-full bg-navy text-xs font-bold text-white; }
-  .features-bookmark { @apply ml-auto shrink-0 fill-navy; }
   .features-tags { @apply my-3 flex flex-wrap gap-2; }
   .features-tag { @apply rounded-full bg-sky/20 px-3 py-1 text-xs font-semibold; }
-  .features-meeting-note { @apply text-sm; }
   .features-groups { @apply mb-6 grid gap-6 md:grid-cols-3; }
   .features-group-title { @apply mb-3 text-lg text-navy; }
   .features-list { @apply list-disc space-y-2 pl-5 text-sm marker:text-sky; }
-}
-
-/* Digital Card Preview */
-
-@layer utilities {
-  .features-mini-name { @apply block text-sm font-bold tracking-tight; }
-  .features-mini-detail { @apply block truncate px-3 text-[11px] text-ink/70; }
-  .features-qr { @apply mx-auto mt-2 size-16; }
 }
 
 /* ==================================================

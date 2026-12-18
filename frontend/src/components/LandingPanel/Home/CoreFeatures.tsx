@@ -1,22 +1,18 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 import Button from "@/components/common/Button/Button";
 import Card from "@/components/common/Card/Card";
 import Container from "@/components/common/Container/Container";
-import ScannerPreview from "./ScannerPreview";
+import { ASSETS } from "@/constants/assets";
 import { features } from "@/content/LandingPanel/Home/coreFeatures";
-import { demo } from "@/content/LandingPanel/Home/hero";
-import DigitalCardPreview from "./DigitalCardPreview";
 
-function FeatureCopy({ title, description }: typeof features.scan) {
-  return (
-    <div className="features-copy">
-      <h3>{title}</h3>
-      <p>{description}</p>
-    </div>
-  );
-}
+const cards = [
+  { id: "card-scanner", image: ASSETS.images.coreScan, ...features.scan },
+  { id: "labels-notes", image: ASSETS.images.coreOrganise, ...features.organise },
+  { id: "digital-cards", image: ASSETS.images.coreShare, ...features.share },
+];
 
 export default function CoreFeatures() {
   const [open, setOpen] = useState(false);
@@ -51,30 +47,17 @@ export default function CoreFeatures() {
         </Container>
       )}
       <Container className="features-grid">
-        <Card as="article" id="card-scanner" variant="paper" size="md" width="full" radius="lg">
-          <FeatureCopy {...features.scan} />
-          <ScannerPreview />
-        </Card>
-        <Card as="article" id="labels-notes" variant="paper" size="md" width="full" radius="lg">
-          <FeatureCopy {...features.organise} />
-          <div className="features-note" aria-hidden>
-            <div className="features-contact">
-              <span className="features-initials">MP</span>
-              <strong>{demo.name}</strong>
-              <svg width="18" height="22" viewBox="0 0 18 22" className="features-bookmark">
-                <path d="M1 3Q1 1 3 1H15Q17 1 17 3V21L9 16 1 21Z" />
-              </svg>
+        {cards.map(({ id, image, title, description }) => (
+          <Card key={id} as="article" id={id} variant="paper" size="none" width="full" radius="md">
+            <div className="features-copy">
+              <h3>{title}</h3>
+              <p>{description}</p>
             </div>
-            <div className="features-tags">
-              {demo.labels.map(label => <span className="features-tag" key={label}>{label}</span>)}
+            <div className="features-illustration">
+              <Image src={image} alt="" fill unoptimized className="object-contain" />
             </div>
-            <span className="features-meeting-note">{demo.note}</span>
-          </div>
-        </Card>
-        <Card as="article" id="digital-cards" variant="paper" size="md" width="full" radius="lg">
-          <FeatureCopy {...features.share} />
-          <DigitalCardPreview />
-        </Card>
+          </Card>
+        ))}
       </Container>
     </section>
   );

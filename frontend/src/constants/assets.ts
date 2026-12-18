@@ -2,6 +2,9 @@ export const ASSETS = {
   icons: {},
   images: {
     heroScanner: "/LandingPanel/images/hero-scanner-illustration-1.svg",
+    coreScan: "/LandingPanel/images/core-scan.svg",
+    coreOrganise: "/LandingPanel/images/core-organise.svg",
+    coreShare: "/LandingPanel/images/core-share.svg",
     featuresMeeting: "/LandingPanel/images/features-meeting.jpg",
     aboutVision: "/LandingPanel/images/about-vision.jpg",
     aboutMission: "/LandingPanel/images/about-mission.jpg",
