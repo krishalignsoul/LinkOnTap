@@ -2,9 +2,9 @@
 
 import { QRCodeSVG } from "qrcode.react";
 import Card from "@/components/common/Card/Card";
-import { stores } from "@/context/LandingPanel";
-import { download } from "@/context/LandingPanel/footer";
-import { demo } from "@/context/LandingPanel/Home/hero";
+import { stores } from "@/content/LandingPanel";
+import { download } from "@/content/LandingPanel/footer";
+import { demo } from "@/content/LandingPanel/Home/hero";
 import { useSiteOrigin } from "./OfficialCard";
 
 function StoreBadge({ platform }: { platform: keyof typeof stores }) {

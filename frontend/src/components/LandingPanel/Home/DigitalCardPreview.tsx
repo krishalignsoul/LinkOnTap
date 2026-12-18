@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { QRCodeSVG } from "qrcode.react";
-import { demo, personalCard, vCard } from "@/context/LandingPanel/Home/hero";
+import { demo, personalCard, vCard } from "@/content/LandingPanel/Home/hero";
 
 export default function DigitalCardPreview() {
   const [business, setBusiness] = useState(true);

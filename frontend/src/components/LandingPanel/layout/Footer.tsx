@@ -1,7 +1,8 @@
 "use client";
 
 import CommonFooter from "@/components/common/Footer/Footer";
-import { footer } from "@/context/LandingPanel/footer";
+import { footerNavigationConfig } from "@/config/navigation.config";
+import { footer } from "@/content/LandingPanel/footer";
 import DownloadBanner from "../Home/DownloadBanner";
 import { useSiteOrigin } from "../Home/OfficialCard";
 import Brand from "./Brand";
@@ -30,7 +31,7 @@ export default function Footer() {
       brand={<Brand />}
       tagline={footer.tagline}
       socialLinks={socialLinks}
-      groups={footer.groups}
+      groups={footerNavigationConfig}
       copyright={footer.copyright}
     />
   );

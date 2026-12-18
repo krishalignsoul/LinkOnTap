@@ -1,5 +1,6 @@
 import React from "react";
 import Container, { type ContainerSize } from "@/components/common/Container/Container";
+import { themeConfig } from "@/config/theme.config";
 import { cn } from "@/lib/utils";
 
 export type FooterVariant = "ivory" | "white" | "paper" | "navy";
@@ -80,8 +81,8 @@ const sizeStyles: Record<FooterSize, { columns: string; bottom: string }> = {
 
 /** Shared site footer controlled via variant, size, and containerSize props. */
 export function Footer({
-  variant = "ivory",
-  size = "md",
+  variant = themeConfig.defaultFooterVariant,
+  size = themeConfig.defaultFooterSize,
   brand,
   tagline,
   socialLinks = [],
@@ -89,7 +90,7 @@ export function Footer({
   copyright,
   topBanner,
   aboutId = "about",
-  containerSize = "lg",
+  containerSize = themeConfig.defaultContainerSize,
   className,
   ...props
 }: FooterProps) {

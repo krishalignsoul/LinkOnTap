@@ -3,9 +3,9 @@
 import { useState } from "react";
 import { QRCodeSVG } from "qrcode.react";
 import Container from "@/components/common/Container/Container";
-import { howItWorks } from "@/context/LandingPanel/Home/howItWorks";
-import { cardPreviewUrl, contact, contactDownload, liveDemo } from "@/context/LandingPanel/Home/liveDemo";
-import { demo } from "@/context/LandingPanel/Home/hero";
+import { howItWorks } from "@/content/LandingPanel/Home/howItWorks";
+import { cardPreviewUrl, contact, contactDownload, liveDemo } from "@/content/LandingPanel/Home/liveDemo";
+import { demo } from "@/content/LandingPanel/Home/hero";
 import { useStepShowcase } from "@/hooks/LandingPanel/useStepShowcase";
 import DownloadButton from "../layout/DownloadButton";
 import { useSiteOrigin } from "./OfficialCard";

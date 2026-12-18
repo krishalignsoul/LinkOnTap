@@ -2,6 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
+import { themeConfig } from "@/config/theme.config";
 import { cn } from "@/lib/utils";
 
 export type NavItem = readonly [label: string, href: string];
@@ -66,8 +67,8 @@ export function Navbar({
   onToggle,
   onNavigate,
   toggleRef,
-  variant = "navy",
-  size = "md",
+  variant = themeConfig.defaultHeaderVariant,
+  size = themeConfig.defaultNavbarSize,
   ariaLabel = "Main",
   navId = "links",
   className,

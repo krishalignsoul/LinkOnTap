@@ -1,4 +1,5 @@
-import { featuresPath } from "@/context/LandingPanel";
+import { ROUTES } from "@/constants/routes";
+import { featuresPath } from "@/content/LandingPanel";
 import { contact } from "./Home/liveDemo";
 import { miniFAQ } from "./Home/miniFAQ";
 
@@ -15,18 +16,18 @@ export const footer = {
       heading: "Product",
       links: [
         ["Features", featuresPath],
-        ["Use Cases", "/#use-cases"],
-        ["Live Demo", "/#live-demo"],
-        ["Download", "#download"],
+        ["Use Cases", ROUTES.homeUseCases],
+        ["Live Demo", ROUTES.liveDemo],
+        ["Download", ROUTES.download],
       ],
     },
     {
       heading: "Company",
       links: [
         ["About Us", process.env.NEXT_PUBLIC_ABOUT_URL || "#about"],
-        ["Contact Us", contact.email ? `mailto:${contact.email}` : "/LandingPanel/contact-us"],
+        ["Contact Us", contact.email ? `mailto:${contact.email}` : ROUTES.contact],
         ["Blog", process.env.NEXT_PUBLIC_BLOG_URL],
-        ["FAQs", "/#support"],
+        ["FAQs", ROUTES.homeSupport],
       ],
     },
     {

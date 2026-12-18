@@ -1,10 +1,13 @@
 import Link from "next/link";
+import { ROUTES } from "@/constants/routes";
+import { siteConfig } from "@/config/site.config";
+
 export default function Brand({ onClick }: { onClick?: () => void }) {
   return (
-    <Link className="brand" href="/" onClick={onClick}>
+    <Link className="brand" href={ROUTES.home} onClick={onClick}>
       <svg width="34" height="34" viewBox="0 0 36 36" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" aria-hidden>
         <path d="M13 16l-6 6a6 6 0 0 0 9 9l6-6M23 20l6-6a6 6 0 0 0-9-9l-6 6M13 23l10-10"/>
-      </svg>LinkOnTap
+      </svg>{siteConfig.name}
     </Link>
   );
 }

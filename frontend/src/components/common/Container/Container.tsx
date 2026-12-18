@@ -1,4 +1,5 @@
 import React, { forwardRef } from "react";
+import { themeConfig } from "@/config/theme.config";
 import { cn } from "@/lib/utils";
 
 export type ContainerSize = "sm" | "md" | "lg" | "xl" | "2xl" | "full";
@@ -19,7 +20,7 @@ const sizeClasses: Record<ContainerSize, string> = {
 
 /** Shared page-width container aligned with LinkOnTap's layout gutters and breakpoints. */
 export const Container = forwardRef<HTMLElement, ContainerProps>(
-  ({ size = "lg", as: Component = "div", children, className, ...props }, ref) => {
+  ({ size = themeConfig.defaultContainerSize, as: Component = "div", children, className, ...props }, ref) => {
     return (
       <Component
         ref={ref}

@@ -199,7 +199,7 @@ button { cursor: pointer; }
   align-items: center;
 }
 
-.copy { width: min(49%, 980px); margin-left: var(--page-gutter); padding: 40px 0 88px; position: relative; z-index: 1; }
+.copy { width: min(64%, 980px); padding: 40px 0 88px; position: relative; z-index: 1; }
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading);
   font-weight: var(--font-weight-heading);
@@ -237,7 +237,7 @@ dialog h2 { font-size: 30px; margin-bottom: 18px; }
 .stores { justify-content: center; gap: 18px; font-weight: 700; flex-wrap: wrap; }
 
 @media (max-width: 960px) {
-  .copy { width: 52%; }
+  .copy { width: 56%; }
   h1 { font-size: 4.35vw; }
   .copy p { max-width: 46vw; }
 }
@@ -249,7 +249,7 @@ dialog h2 { font-size: 30px; margin-bottom: 18px; }
 }
 
 @media (min-width: 961px) {
-  .hero h1 { font-size: min(4.05vw, 8.5dvh, 82px); }
+  .hero h1 { font-size: min(3.7vw, 8dvh, 74px); }
   .copy p { font-size: clamp(17px, min(1.35vw, 3dvh), 24px); }
 }
 @media (max-width: 960px) and (orientation: portrait), (max-width: 559px) {
@@ -261,7 +261,7 @@ dialog h2 { font-size: 30px; margin-bottom: 18px; }
   header:has(~ #home) .bar > .header-download { display: none; }
   .hero { align-items: flex-start; }
   .copy {
-    width: 88%;
+    width: 100%;
     padding: clamp(14px, 3.2dvh, 40px) 0 0;
   }
   .hero h1 {

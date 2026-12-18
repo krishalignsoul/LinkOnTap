@@ -1,3 +1,5 @@
+import { ROUTES } from "@/constants/routes";
+
 export const liveDemo = {
   badge: "LIVE DEMO",
   headline: "See how it works in 5 seconds.",
@@ -17,7 +19,7 @@ export const contact = {
 };
 
 export function cardPreviewUrl(origin: string) {
-  return liveDemo.cardUrl || origin + "/LandingPanel/contact-us";
+  return liveDemo.cardUrl || origin + ROUTES.contact;
 }
 
 export function contactDownload(origin: string) {

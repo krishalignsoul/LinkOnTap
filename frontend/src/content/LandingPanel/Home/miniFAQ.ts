@@ -1,4 +1,5 @@
-import { stores } from "@/context/LandingPanel";
+import { ROUTES } from "@/constants/routes";
+import { stores } from "@/content/LandingPanel";
 
 function availability() {
   if (stores.ios && stores.android) return "Yes. LinkOnTap is available on both iOS and Android.";
@@ -11,7 +12,7 @@ export const miniFAQ = {
   heading: "Before you start",
   prompt: "Have more questions?",
   link: "Visit Support",
-  supportUrl: process.env.NEXT_PUBLIC_SUPPORT_URL || "/LandingPanel/contact-us",
+  supportUrl: process.env.NEXT_PUBLIC_SUPPORT_URL || ROUTES.contact,
   questions: [
     {
       id: "receive",

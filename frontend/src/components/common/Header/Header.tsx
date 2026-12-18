@@ -8,6 +8,7 @@ import Navbar, {
   type NavbarSize,
   type NavbarVariant,
 } from "@/components/common/Navbar/Navbar";
+import { themeConfig } from "@/config/theme.config";
 import { cn } from "@/lib/utils";
 
 export type HeaderVariant = "navy" | "paper" | "ivory" | "white";
@@ -45,13 +46,13 @@ const navbarVariantMap: Record<HeaderVariant, NavbarVariant> = {
 
 /** Sticky site header controlled via variant, size, and containerSize props. */
 export function Header({
-  variant = "navy",
-  size = "md",
+  variant = themeConfig.defaultHeaderVariant,
+  size = themeConfig.defaultHeaderSize,
   brand,
   navigation = [],
-  navSize = "md",
+  navSize = themeConfig.defaultNavbarSize,
   actions,
-  containerSize = "lg",
+  containerSize = themeConfig.defaultContainerSize,
   className,
   children,
   ...props

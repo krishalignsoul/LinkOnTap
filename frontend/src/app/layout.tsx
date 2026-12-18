@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
-import "@fontsource-variable/montserrat";
+import "@/config/fonts";
 import "./globals.css";
 import Footer from "@/components/LandingPanel/layout/Footer";
 import Header from "@/components/LandingPanel/layout/Header";
-import { hero } from "@/context/LandingPanel/Home/hero";
+import { siteConfig } from "@/config/site.config";
 
 export const metadata: Metadata = {
-  title: "LinkOnTap | Digital Business Cards",
-  description: hero.description,
+  title: siteConfig.title,
+  description: siteConfig.description,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

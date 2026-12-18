@@ -1,0 +1,11 @@
+export const ASSETS = {
+  icons: {},
+  images: {
+    heroScanner: "/LandingPanel/images/hero-scanner-illustration.svg",
+    featuresMeeting: "/LandingPanel/images/features-meeting.jpg",
+    featureSearch: "/LandingPanel/images/73BtJRaBYUY.jpg",
+    featureQr: "/LandingPanel/images/gPLzw3iwXP0.jpg",
+    featureLinkCopy: "/LandingPanel/images/15YTRXKuJ14.jpg",
+    featureSavedCards: "/LandingPanel/images/r2ZVGT6FAeg.jpg",
+  },
+} as const;

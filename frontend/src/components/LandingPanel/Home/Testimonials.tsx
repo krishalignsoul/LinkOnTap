@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Container from "@/components/common/Container/Container";
-import { testimonials } from "@/context/LandingPanel/Home/testimonials";
+import { testimonials } from "@/content/LandingPanel/Home/testimonials";
 
 const { headline, reviews } = testimonials;
 

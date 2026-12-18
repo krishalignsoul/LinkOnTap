@@ -1,7 +1,7 @@
 "use client";
 
 import CommonHeader from "@/components/common/Header/Header";
-import { navigation } from "@/context/LandingPanel";
+import { headerCtaConfig, navigationConfig } from "@/config/navigation.config";
 import Brand from "./Brand";
 import DownloadButton from "./DownloadButton";
 
@@ -9,12 +9,10 @@ export default function Header() {
   return (
     <CommonHeader
       brand={<Brand />}
-      navigation={navigation}
+      navigation={navigationConfig}
       actions={
         <DownloadButton
-          label="Download App"
-          variant="secondary"
-          size="sm"
+          {...headerCtaConfig}
           className="header-download"
         />
       }

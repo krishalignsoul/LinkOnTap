@@ -1,5 +1,6 @@
 import React, { forwardRef } from "react";
 import { Loader2 } from "lucide-react";
+import { themeConfig } from "@/config/theme.config";
 import { cn } from "@/lib/utils";
 
 export type ButtonVariant = "primary" | "outlined" | "secondary" | "underline" | "ghost";
@@ -66,8 +67,8 @@ const spinnerSizes: Record<ButtonSize, string> = {
 
 /** Shared button class generator used by both Button and ButtonLink. */
 export function getButtonClassName({
-  variant = "primary",
-  size = "md",
+  variant = themeConfig.defaultButtonVariant,
+  size = themeConfig.defaultButtonSize,
   fullWidth = false,
   disabled = false,
   className,
@@ -90,8 +91,8 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
   (
     {
       children,
-      variant = "primary",
-      size = "md",
+      variant = themeConfig.defaultButtonVariant,
+      size = themeConfig.defaultButtonSize,
       isLoading = false,
       loadingText,
       leftIcon,
@@ -150,8 +151,8 @@ export const ButtonLink = forwardRef<HTMLAnchorElement, ButtonLinkProps>(
   (
     {
       children,
-      variant = "primary",
-      size = "md",
+      variant = themeConfig.defaultButtonVariant,
+      size = themeConfig.defaultButtonSize,
       leftIcon,
       rightIcon,
       fullWidth = false,

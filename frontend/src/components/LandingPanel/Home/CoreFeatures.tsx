@@ -5,8 +5,8 @@ import Button from "@/components/common/Button/Button";
 import Card from "@/components/common/Card/Card";
 import Container from "@/components/common/Container/Container";
 import ScannerPreview from "./ScannerPreview";
-import { features } from "@/context/LandingPanel/Home/coreFeatures";
-import { demo } from "@/context/LandingPanel/Home/hero";
+import { features } from "@/content/LandingPanel/Home/coreFeatures";
+import { demo } from "@/content/LandingPanel/Home/hero";
 import DigitalCardPreview from "./DigitalCardPreview";
 
 function FeatureCopy({ title, description }: typeof features.scan) {

@@ -1,4 +1,5 @@
 import React from "react";
+import { themeConfig } from "@/config/theme.config";
 import { cn } from "@/lib/utils";
 
 export type CardVariant = "ivory" | "white" | "paper" | "navy" | "dashed" | "outlined";
@@ -61,10 +62,10 @@ const radiusStyles: Record<CardRadius, string> = {
 /** Shared card container controlling surface variant, padding size, width, and corner radius. */
 export function Card({
   as: Component = "div",
-  variant = "white",
+  variant = themeConfig.defaultCardVariant,
   size = "md",
   width = "full",
-  radius = "lg",
+  radius = themeConfig.defaultCardRadius,
   className,
   children,
   ...props
