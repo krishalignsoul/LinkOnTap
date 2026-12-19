@@ -1,11 +1,15 @@
 export const ASSETS = {
-  icons: {},
+  icons: {
+    heroScanner: "/LandingPanel/icons/hero-scanner-illustration-1.svg",
+    finalCta: "/LandingPanel/icons/final-cta.svg",
+    coreScan: "/LandingPanel/icons/core-scan.svg",
+    coreOrganise: "/LandingPanel/icons/core-organise.svg",
+    coreShare: "/LandingPanel/icons/core-share.svg",
+  },
   images: {
-    heroScanner: "/LandingPanel/images/hero-scanner-illustration-1.svg",
-    coreScan: "/LandingPanel/images/core-scan.svg",
-    coreOrganise: "/LandingPanel/images/core-organise.svg",
-    coreShare: "/LandingPanel/images/core-share.svg",
+    problemSolutionBanner: "/LandingPanel/images/problem-solution-banner.png",
     featuresMeeting: "/LandingPanel/images/features-meeting.jpg",
+    screenGallery: "/LandingPanel/images/screen-gallery.png",
     aboutVision: "/LandingPanel/images/about-vision.jpg",
     aboutMission: "/LandingPanel/images/about-mission.jpg",
     featureSearch: "/LandingPanel/images/73BtJRaBYUY.jpg",

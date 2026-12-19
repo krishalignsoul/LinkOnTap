@@ -1,5 +1,7 @@
+import Image from "next/image";
 import Card from "@/components/common/Card/Card";
 import Container from "@/components/common/Container/Container";
+import { ASSETS } from "@/constants/assets";
 import { problemSolution } from "@/content/LandingPanel/Home/problemSolution";
 
 const icons = {
@@ -64,30 +66,40 @@ export default function ProblemSolution() {
     <section
       id="comparison"
       aria-labelledby="comparison-title"
-      className="bg-paper pt-[clamp(56px,7vw,112px)] pb-[clamp(56px,8vw,120px)]"
+      className="relative overflow-hidden bg-paper pt-[clamp(56px,7vw,112px)] pb-[clamp(56px,8vw,120px)]"
     >
-      <h2
-        id="comparison-title"
-        className="mx-auto mt-4 mb-[clamp(32px,4vw,60px)] text-center text-[length:var(--font-size-title-comparison,clamp(24px,3vw,44px))] leading-[1.15] tracking-[-0.035em] text-balance"
-      >
-        {problemSolution.headline.map(line => (
-          <span className="block" key={line}>{line}</span>
-        ))}
-      </h2>
-      <Container className="grid grid-cols-[1fr_clamp(68px,7vw,104px)_1fr] max-[760px]:grid-cols-1 max-[760px]:gap-[14px]">
-        <ComparisonCard variant="before" />
-        <svg
-          className="w-[42px] place-self-center rounded-full border border-sky/50 p-[9px] text-navy max-[760px]:rotate-90"
-          viewBox="0 0 24 24"
-          stroke="currentColor"
-          strokeWidth="2"
-          fill="none"
-          aria-hidden
+      <Image
+        src={ASSETS.images.problemSolutionBanner}
+        alt=""
+        fill
+        aria-hidden
+        sizes="100vw"
+        className="pointer-events-none object-cover object-center"
+      />
+      <div className="relative z-10">
+        <h2
+          id="comparison-title"
+          className="mx-auto mt-4 mb-[clamp(32px,4vw,60px)] text-center text-[length:var(--font-size-title-comparison,clamp(24px,3vw,44px))] leading-[1.15] tracking-[-0.035em] text-balance"
         >
-          <path d="M3 12h18m-8-8 8 8-8 8" />
-        </svg>
-        <ComparisonCard variant="after" />
-      </Container>
+          {problemSolution.headline.map(line => (
+            <span className="block" key={line}>{line}</span>
+          ))}
+        </h2>
+        <Container className="grid grid-cols-[1fr_clamp(68px,7vw,104px)_1fr] max-[760px]:grid-cols-1 max-[760px]:gap-[14px]">
+          <ComparisonCard variant="before" />
+          <svg
+            className="w-[42px] place-self-center rounded-full border border-sky/50 bg-white/80 p-[9px] text-navy max-[760px]:rotate-90"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            strokeWidth="2"
+            fill="none"
+            aria-hidden
+          >
+            <path d="M3 12h18m-8-8 8 8-8 8" />
+          </svg>
+          <ComparisonCard variant="after" />
+        </Container>
+      </div>
     </section>
   );
 }

@@ -38,21 +38,6 @@ export interface FigmaBrandHeroProps {
   className?: string;
 }
 
-const defaultCursors: readonly FigmaHeroCursor[] = [
-  {
-    name: "Sarah",
-    action: "Editing copy",
-    position: "top-right",
-    color: "navy",
-  },
-  {
-    name: "Alex",
-    action: "Targeted Ads",
-    position: "bottom-left",
-    color: "sky",
-  },
-];
-
 const cornerHandlePositions = [
   "-top-1 -left-1",
   "-top-1 -right-1",
@@ -61,17 +46,17 @@ const cornerHandlePositions = [
 ] as const;
 
 export function FigmaBrandHero({
-  badge = "Websites + Branding Studio",
+  badge,
   accessibleHeadline,
-  topLines = ["YOUR BRAND", "DESERVES A"],
-  highlightedText = "WORLD-CLASS",
-  bottomLines = ["DIGITAL", "PRESENCE."],
+  topLines = [],
+  highlightedText = "",
+  bottomLines = [],
   filterPills,
   activeFilter,
   onFilterChange,
   actions,
-  replayLabel = "DESIGN. BUILD. GROW. ⟳",
-  cursors = defaultCursors,
+  replayLabel = null,
+  cursors = [],
   className,
 }: FigmaBrandHeroProps) {
   // State to trigger an instant re-render/replay of all animations on click
@@ -106,15 +91,17 @@ export function FigmaBrandHero({
       ) : null}
 
       {/* Top Pill */}
-      <motion.div
-        initial={{ y: -20, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-        className="mb-4 flex items-center gap-2 px-3.5 py-1 rounded-full border border-[var(--color-border)] bg-[var(--color-muted)]/90 backdrop-blur-md text-[11px] font-semibold text-[var(--color-navy)] shadow-xs"
-      >
-        <span className="w-2 h-2 rounded-full bg-[var(--color-sky)] animate-pulse" />
-        <span>{badge}</span>
-      </motion.div>
+      {badge ? (
+        <motion.div
+          initial={{ y: -20, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+          className="mb-4 flex items-center gap-2 px-3.5 py-1 rounded-full border border-[var(--color-border)] bg-[var(--color-muted)]/90 backdrop-blur-md text-[11px] font-semibold text-[var(--color-navy)] shadow-xs"
+        >
+          <span className="w-2 h-2 rounded-full bg-[var(--color-sky)] animate-pulse" />
+          <span>{badge}</span>
+        </motion.div>
+      ) : null}
 
       {/* Main Bold Stack */}
       <div

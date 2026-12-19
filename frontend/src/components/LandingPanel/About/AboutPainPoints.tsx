@@ -4,16 +4,16 @@ import Image from "next/image";
 import { useState } from "react";
 import Container from "@/components/common/Container/Container";
 import { ASSETS } from "@/constants/assets";
-import { aboutPainPoints } from "@/content/LandingPanel/About/about";
+import { aboutPainPoints } from "@/content/LandingPanel/About/painPoints";
 
 export default function AboutPainPoints() {
   const [activeIndex, setActiveIndex] = useState(0);
-  const { eyebrow, items, subtitle } = aboutPainPoints;
+  const { eyebrow, items } = aboutPainPoints;
 
   return (
     <section
       aria-labelledby="about-pain-points-heading"
-      className="bg-paper pt-[clamp(32px,4vw,56px)] pb-[clamp(48px,6vw,80px)] text-navy"
+      className="flex min-h-[calc(100svh-clamp(72px,5.6vw,94px))] flex-col justify-center bg-paper py-[clamp(28px,4svh,56px)] text-navy"
     >
       <Container>
         <div className="grid grid-cols-[2fr_1fr] items-center gap-[5%] max-[760px]:grid-cols-1 max-[760px]:gap-6">
@@ -39,9 +39,17 @@ export default function AboutPainPoints() {
                 ))}
               </span>
             </h1>
-            <p className="mt-6 max-w-[51ch] text-[clamp(17px,1.45vw,22px)] text-navy">
-              {subtitle}
-            </p>
+            <div className="mt-6 grid max-w-[51ch]" aria-live="polite">
+              {items.map((item, index) => (
+                <p
+                  key={item.title}
+                  aria-hidden={index !== activeIndex}
+                  className="col-start-1 row-start-1 text-[clamp(17px,1.45vw,22px)] text-navy aria-hidden:invisible aria-hidden:opacity-0 motion-safe:transition-opacity motion-safe:duration-200 motion-safe:ease-in-out"
+                >
+                  {item.subtitle}
+                </p>
+              ))}
+            </div>
           </div>
           <div className="relative self-stretch overflow-hidden rounded-[18px] max-[760px]:h-[clamp(155px,45vw,260px)]">
             <Image
@@ -54,7 +62,7 @@ export default function AboutPainPoints() {
             />
           </div>
         </div>
-        <div className="mt-[clamp(42px,5vw,80px)] grid grid-cols-4 gap-[clamp(22px,3vw,48px)] max-[1023px]:grid-cols-2 max-[760px]:mt-8 max-[540px]:grid-cols-1">
+        <div className="mt-[clamp(32px,5svh,72px)] grid grid-cols-4 gap-[clamp(22px,3vw,48px)] max-[1023px]:grid-cols-2 max-[760px]:mt-8 max-[540px]:grid-cols-1">
           {items.map((item, index) => (
             <button
               key={item.title}

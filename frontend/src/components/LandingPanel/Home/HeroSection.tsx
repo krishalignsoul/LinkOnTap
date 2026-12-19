@@ -24,7 +24,7 @@ export default function HeroSection() {
         </div>
       </Container>
       <Image
-        src={ASSETS.images.heroScanner}
+        src={ASSETS.icons.heroScanner}
         alt="A scanned paper business card alongside a phone displaying a digital card"
         width={615}
         height={800}

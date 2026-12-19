@@ -1,11 +1,12 @@
+import { ASSETS } from "@/constants/assets";
+
 export interface DayTimelineStep {
   id: string;
   time: string;
   title: string;
   description: string;
-  badge: string;
-  previewLabel: string;
-  previewMeta: string;
+  imageUrl: string;
+  imageAlt: string;
 }
 
 export const dayTimelineContent = {
@@ -13,6 +14,8 @@ export const dayTimelineContent = {
   subheadline:
     "From client meetings to everyday introductions, see how LinkOnTap saves time throughout your day.",
   rangeLabel: "9:30 AM — 7:15 PM",
+  imageUrl: ASSETS.images.featuresMeeting,
+  imageAlt: "Networking and digital business card sharing throughout the day",
   steps: [
     {
       id: "morning-coffee",
@@ -20,9 +23,9 @@ export const dayTimelineContent = {
       title: "Client Coffee Meeting",
       description:
         "Someone hands you a paper business card. You scan it in seconds, add the label New Client, and jot down a quick note about the project.",
-      badge: "New Client",
-      previewLabel: "Card Scanned & Tagged",
-      previewMeta: "Note added: Project kickoff next week",
+      imageUrl: ASSETS.images.featureSavedCards,
+      imageAlt:
+        "Client business card saved with quick notes during a coffee meeting",
     },
     {
       id: "afternoon-event",
@@ -30,9 +33,9 @@ export const dayTimelineContent = {
       title: "Networking Event",
       description:
         "Instead of carrying paper cards, you show your Business Digital Card QR. New contacts scan it, view it in their browser, and save your number in one tap.",
-      badge: "Business Card QR",
-      previewLabel: "1-Tap Browser Save",
-      previewMeta: "Instant QR scan · No app required",
+      imageUrl: ASSETS.images.featureQr,
+      imageAlt:
+        "Scanning a Business Digital Card QR code at a networking event",
     },
     {
       id: "evening-personal",
@@ -40,9 +43,9 @@ export const dayTimelineContent = {
       title: "Everyday Personal Use",
       description:
         "You meet a local electrician or new neighbour. You share your separate Personal Card link on WhatsApp and bookmark their card so it’s easy to find later.",
-      badge: "Personal Card",
-      previewLabel: "Shared on WhatsApp",
-      previewMeta: "Bookmarked neatly away from work contacts",
+      imageUrl: ASSETS.images.featureLinkCopy,
+      imageAlt:
+        "Sharing a Personal Card link on WhatsApp and bookmarking contacts",
     },
   ] as readonly DayTimelineStep[],
 } as const;

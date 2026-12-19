@@ -1,6 +1,6 @@
 import { Contact, NotebookPen, QrCode, ScanLine, Share2, Tags } from "lucide-react";
 import CommunityOrbit, { type OrbitItem } from "@/components/ui/builders-community-hero";
-import { aboutOriginStory } from "@/content/LandingPanel/About/about";
+import { aboutOriginStory } from "@/content/LandingPanel/About/originStory";
 
 const items: OrbitItem[] = [
   { kind: "card", ring: "outer", angle: 154, emoji: <Contact />, desktopOnly: true },

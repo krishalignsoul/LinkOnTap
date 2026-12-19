@@ -11,21 +11,21 @@ import { features } from "@/content/LandingPanel/Home/coreFeatures";
 const cards = [
   {
     id: "card-scanner",
-    image: ASSETS.images.coreScan,
+    image: ASSETS.icons.coreScan,
     artClass:
       "top-1/2 h-[calc(43.8cqi*600/544)] w-full -translate-y-1/2",
     ...features.scan,
   },
   {
     id: "labels-notes",
-    image: ASSETS.images.coreOrganise,
+    image: ASSETS.icons.coreOrganise,
     artClass:
       "top-1/2 aspect-[800/596] w-[63%] translate-x-[11.5%] -translate-y-[52%] rotate-6",
     ...features.organise,
   },
   {
     id: "digital-cards",
-    image: ASSETS.images.coreShare,
+    image: ASSETS.icons.coreShare,
     artClass: "bottom-0 h-[43.8cqi] w-full",
     ...features.share,
   },

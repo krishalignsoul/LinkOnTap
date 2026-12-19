@@ -63,6 +63,8 @@ export type TimelineMilestone = {
   heading: string;
   subheading?: string;
   content: string;
+  imageUrl?: string;
+  imageAlt?: string;
   order: number;
 };
 
@@ -114,66 +116,18 @@ function usePrefersReducedMotion() {
   );
 }
 
-const defaultTopJourneyData: readonly TimelineMilestone[] = [
-  {
-    id: "2020-march",
-    heading: "2020 March",
-    content: "Signal research turns scattered notes into a clear product thesis",
-    order: 1,
-  },
-  {
-    id: "2021-july",
-    heading: "2021 July",
-    content: "Founding release ships with the first live customer journeys",
-    order: 3,
-  },
-  {
-    id: "2023-april",
-    heading: "2023 April",
-    content: "Automation layer connects insight, publishing, and sales motion",
-    order: 5,
-  },
-  {
-    id: "2026-may",
-    heading: "2026 May",
-    content: "New markets open with localized launches and faster onboarding",
-    order: 7,
-  },
-];
-
-const defaultBottomJourneyData: readonly TimelineMilestone[] = [
-  {
-    id: "2020-november",
-    heading: "2020 November",
-    content: "Prototype sprint validates the experience with real operators",
-    order: 2,
-  },
-  {
-    id: "2022-october",
-    heading: "2022 October",
-    content: "Community feedback reshapes the roadmap into sharper releases",
-    order: 4,
-  },
-  {
-    id: "2025-september",
-    heading: "2025 September",
-    content: "Companion mobile workflows make the timeline travel-ready",
-    order: 6,
-  },
-];
-
 export default function Timeline({
-  title = "Product Storyline",
+  title = "",
   subtitle,
-  periodLabel = "2020 — 2026",
+  periodLabel = "",
   textColor = "var(--color-foreground, #041113)",
   mutedTextColor = "var(--color-muted-foreground, #1F3A5F)",
   activeColor = "var(--color-navy, #1F3A5F)",
   backgroundColor = "var(--color-background, #F8F7F4)",
-  imageUrl = "/LandingPanel/images/features-meeting.jpg",
-  imageAlt = "Workspace preview",
-  topItems = defaultTopJourneyData,
-  bottomItems = defaultBottomJourneyData,
+  imageUrl = "",
+  imageAlt = "",
+  topItems = [],
+  bottomItems = [],
   duration,
   scrollDuration = 1.2,
 }: TimelineProps) {
@@ -204,17 +158,11 @@ export default function Timeline({
   useGSAP(
     () => {
       const section = sectionRef.current;
-      if (!section) return;
+      const slider = wholeSliderRef.current;
+      if (!section || !slider) return;
 
       const isMobile = window.innerWidth < 600;
-      const slidePercent = isCompactTrack
-        ? isMobile
-          ? -62
-          : -46
-        : isMobile
-          ? -57
-          : -65;
-      const lineWidth = isMobile ? "72%" : "98%";
+      const lineWidth = isMobile ? "92%" : "98%";
       const lineStart = isMobile ? "top 30%" : "top 25%";
       const slideEnd = isMobile ? "82% 50%" : "92% bottom";
       const lineEnd = isMobile ? "80% 50%" : "92% bottom";
@@ -225,6 +173,7 @@ export default function Timeline({
           start: "top top",
           end: slideEnd,
           scrub: true,
+          invalidateOnRefresh: true,
         },
         defaults: {
           ease: "none",
@@ -232,9 +181,11 @@ export default function Timeline({
       });
 
       tl.fromTo(
-        wholeSliderRef.current,
-        { xPercent: 0 },
-        { xPercent: slidePercent }
+        slider,
+        { x: 0 },
+        {
+          x: () => -Math.max(0, slider.scrollWidth - window.innerWidth),
+        }
       );
 
       if (reducedMotion) {
@@ -278,11 +229,19 @@ export default function Timeline({
             opacity: 1,
             clearProps: "transform",
           });
+          if (item.imageUrl) {
+            gsap.set(`.image-${item.id}`, {
+              opacity: 1,
+              scale: 1,
+              y: 0,
+            });
+          }
         });
         return;
       }
 
       items.forEach((item) => {
+        const isTop = topItems.some((topItem) => topItem.id === item.id);
         gsap.set(`.jl-${item.id}`, {
           scaleY: 0,
           transformOrigin: "bottom bottom",
@@ -293,6 +252,13 @@ export default function Timeline({
           gsap.set(`.subheading-${item.id}`, { opacity: 0.85 });
         }
         gsap.set(`.description-${item.id}`, { opacity: 1 });
+        if (item.imageUrl) {
+          gsap.set(`.image-${item.id}`, {
+            opacity: 0,
+            scale: 0.92,
+            y: isTop ? 18 : -18,
+          });
+        }
       });
 
       const titleSplits: Partial<Record<string, SplitTextInstance>> = {};
@@ -395,6 +361,20 @@ export default function Timeline({
           "<"
         );
 
+        if (item.imageUrl) {
+          timeline.to(
+            `.image-${item.id}`,
+            {
+              opacity: 1,
+              scale: 1,
+              y: 0,
+              duration: normalizedDuration * 0.9,
+              ease: "power2.out",
+            },
+            "<"
+          );
+        }
+
         return timeline;
       };
 
@@ -442,32 +422,29 @@ export default function Timeline({
       }
       style={sectionStyle}
     >
-      <div className="h-screen w-full sticky top-0 pt-[calc(var(--bar,76px)+5vh)] overflow-hidden">
+      <div className="h-screen w-full sticky top-0 flex items-center pt-[clamp(72px,5.6vw,94px)] max-[760px]:pt-[66px] overflow-hidden">
         <div
           ref={wholeSliderRef}
-          className={
-            isCompactTrack
-              ? "mr-[2vw] flex h-[32vw] min-h-[380px] w-[175vw] items-center gap-[4vw] px-[5vw] max-[600px]:h-[74vh] max-[600px]:w-[420vw] max-[600px]:px-[7vw]"
-              : "mr-[2vw] flex h-[30vw] min-h-[380px] w-[240vw] items-center gap-[5vw] px-[5vw] max-[600px]:h-[80vh] max-[600px]:w-[800vw] max-[600px]:px-[7vw]"
-          }
+          className="flex w-max items-stretch gap-[clamp(36px,4vw,64px)] px-[5vw] py-4 max-[600px]:px-[7vw]"
         >
           {/* Left showcase image */}
-          <div className="relative h-full w-[28vw] shrink-0 overflow-hidden rounded-[1.25vw] max-[600px]:h-[62vw] max-[600px]:w-[82vw] max-[600px]:rounded-[5vw] border border-[var(--color-border)] shadow-md">
+          <div className="relative w-[clamp(240px,26vw,380px)] shrink-0 self-center aspect-[4/5] overflow-hidden rounded-2xl border border-[var(--color-border)] shadow-md max-[600px]:w-[74vw] max-[600px]:aspect-[4/3]">
             <Image
               src={imageUrl}
               alt={imageAlt}
               fill
               draggable={false}
-              sizes="(max-width: 600px) 82vw, 28vw"
+              sizes="(max-width: 600px) 74vw, 26vw"
               className="object-cover"
             />
           </div>
 
-          <div className="relative h-full w-full">
-            {/* Horizontal progress line with endpoint dots */}
-            <div className="w-full absolute left-0 top-[49%] -translate-y-1/2 flex items-center h-fit">
+          {/* Single auto-spaced horizontal storyline track (no overlap at any text size) */}
+          <div className="relative flex w-max items-stretch gap-x-[clamp(48px,5.5vw,92px)] pr-[8vw]">
+            {/* Center horizontal progress line with endpoint dots */}
+            <div className="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 flex items-center h-fit">
               <div
-                className="h-[.8vw] max-[600px]:h-[2vw] max-[600px]:w-[2vw] w-[.8vw] shrink-0 rounded-full"
+                className="size-3 shrink-0 rounded-full"
                 style={activeStyle}
               />
               <div
@@ -475,117 +452,131 @@ export default function Timeline({
                 style={activeStyle}
               />
               <div
-                className="h-[.8vw] max-[600px]:h-[2vw] max-[600px]:w-[2vw] w-[.8vw] shrink-0 rounded-full"
+                className="size-3 shrink-0 rounded-full"
                 style={activeStyle}
               />
             </div>
 
-            {/* Top half: Title + top milestones */}
-            <div className="flex h-1/2 w-full items-center justify-start gap-[2vw]">
-              <div className="h-full w-[22%] shrink-0 pt-[1vw] max-[600px]:h-fit max-[600px]:pt-[4vw]">
-                <h2 className="font-[family-name:var(--font-heading)] font-bold !text-[clamp(24px,2.8vw,44px)] !leading-[0.98] !tracking-[-0.03em]">
+            {/* Intro column: Title + subtitle above line, period label below line */}
+            <div className="grid shrink-0 grid-rows-2 w-[clamp(220px,20vw,320px)] max-[600px]:w-[68vw]">
+              <div className="flex flex-col justify-end pb-7">
+                <h2 className="font-[family-name:var(--font-heading)] font-bold !text-[clamp(24px,2.6vw,42px)] !leading-[0.98] !tracking-[-0.03em]">
                   {title}
                 </h2>
                 {subtitle ? (
                   <p
-                    className="mt-3 font-[family-name:var(--font-description)] !text-[clamp(13px,1.05vw,16px)] !leading-[1.45] max-w-[30ch]"
+                    className="mt-3 font-[family-name:var(--font-description)] !text-[clamp(13px,1.05vw,16px)] !leading-[1.45]"
                     style={mutedTextStyle}
                   >
                     {subtitle}
                   </p>
                 ) : null}
               </div>
-
-              <div className="w-full flex h-full gap-x-[16vw] max-[600px]:gap-x-[32vw]">
-                {topItems.map((item) => (
-                  <div
-                    key={`top-${item.id}`}
-                    className="relative h-full w-[30vw] px-[2.5vw] max-[600px]:flex max-[600px]:w-[72vw] max-[600px]:flex-col max-[600px]:px-[6vw]"
-                  >
-                    <div className="w-full absolute left-0 bottom-0 top-0 h-full">
-                      <div
-                        className={`size-[1vw] max-[600px]:size-[2.5vw] -translate-x-1/2 relative aspect-square rounded-full jd-${item.id}`}
-                        style={activeStyle}
-                      />
-                      <div
-                        className={`h-[94%] w-px origin-bottom rounded-full jl-${item.id}`}
-                        style={activeStyle}
-                      />
-                    </div>
-
-                    <div className="mt-[-0.5vw] space-y-[0.65vw] max-[600px]:mt-[-2vw]">
-                      <h4
-                        className={`title-${item.id} font-[family-name:var(--font-heading)] font-bold !text-[clamp(18px,2vw,30px)] !leading-[1.08]`}
-                      >
-                        {item.heading}
-                      </h4>
-                      {item.subheading ? (
-                        <div className={`subheading-${item.id} opacity-0 text-xs sm:text-sm font-bold tracking-wide`}>
-                          {item.subheading}
-                        </div>
-                      ) : null}
-                      <p
-                        className={`description-${item.id} w-[92%] font-[family-name:var(--font-description)] !text-[clamp(13px,1.15vw,17px)] !leading-[1.4] max-[600px]:w-[92%] max-[600px]:!text-[15px]`}
-                        style={mutedTextStyle}
-                      >
-                        {item.content}
-                      </p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Bottom half: Period label + bottom milestones */}
-            <div className="h-1/2 flex items-center justify-start w-full">
-              <div className="w-[22%] pt-[2vw] max-[600px]:pt-[5vw] h-full shrink-0">
+              <div className="pt-7">
                 <p
-                  className="font-[family-name:var(--font-heading)] font-bold !text-[clamp(14px,1.4vw,22px)] !leading-none max-[600px]:!text-[16px]"
+                  className="font-[family-name:var(--font-heading)] font-bold !text-[clamp(14px,1.3vw,20px)] !leading-none"
                   style={mutedTextStyle}
                 >
                   {periodLabel}
                 </p>
               </div>
-
-              <div className="w-full flex h-full gap-x-[16vw] ml-[15vw] max-[600px]:gap-x-[32vw] max-[600px]:ml-[24vw]">
-                {bottomItems.map((item) => (
-                  <div
-                    key={`bottom-${item.id}`}
-                    className="relative h-full w-[30vw] px-[2.5vw] max-[600px]:w-[72vw] max-[600px]:px-[6vw]"
-                  >
-                    <div className="w-full absolute left-0 bottom-[-1%] h-full">
-                      <div
-                        className={`h-[94%] origin-top w-px rounded-full max-[600px]:h-full jl-${item.id}`}
-                        style={activeStyle}
-                      />
-                      <div
-                        className={`size-[1vw] max-[600px]:size-[2.5vw] -translate-x-1/2 relative w-auto aspect-square rounded-full jd-${item.id}`}
-                        style={activeStyle}
-                      />
-                    </div>
-
-                    <div className="flex h-full w-full flex-col justify-end pb-[0.5vw] space-y-[0.65vw]">
-                      <h4
-                        className={`title-${item.id} font-[family-name:var(--font-heading)] font-bold !text-[clamp(18px,2vw,30px)] !leading-[1.08]`}
-                      >
-                        {item.heading}
-                      </h4>
-                      {item.subheading ? (
-                        <div className={`subheading-${item.id} opacity-0 text-xs sm:text-sm font-bold tracking-wide`}>
-                          {item.subheading}
-                        </div>
-                      ) : null}
-                      <p
-                        className={`description-${item.id} w-[92%] font-[family-name:var(--font-description)] !text-[clamp(13px,1.15vw,17px)] !leading-[1.4] max-[600px]:w-[92%] max-[600px]:!text-[15px]`}
-                        style={mutedTextStyle}
-                      >
-                        {item.content}
-                      </p>
-                    </div>
-                  </div>
-                ))}
-              </div>
             </div>
+
+            {/* Alternating milestones in one normal flex row so spacing automatically adapts */}
+            {orderedItems.map((item) => {
+              const isTop = topItems.some((topItem) => topItem.id === item.id);
+              const contentBlock = (
+                <div className="relative pl-6 sm:pl-7">
+                  <div className="pointer-events-none absolute left-0 inset-y-0 flex flex-col items-center">
+                    {isTop ? (
+                      <>
+                        <div
+                          className={`size-3 shrink-0 -translate-x-1/2 relative left-[0.5px] rounded-full jd-${item.id}`}
+                          style={activeStyle}
+                        />
+                        <div
+                          className={`w-px flex-1 origin-bottom rounded-full jl-${item.id}`}
+                          style={activeStyle}
+                        />
+                      </>
+                    ) : (
+                      <>
+                        <div
+                          className={`w-px flex-1 origin-top rounded-full jl-${item.id}`}
+                          style={activeStyle}
+                        />
+                        <div
+                          className={`size-3 shrink-0 -translate-x-1/2 relative left-[0.5px] rounded-full jd-${item.id}`}
+                          style={activeStyle}
+                        />
+                      </>
+                    )}
+                  </div>
+
+                  <div className="space-y-2">
+                    <h4
+                      className={`title-${item.id} font-[family-name:var(--font-heading)] font-bold !text-[clamp(18px,2vw,30px)] !leading-[1.08]`}
+                    >
+                      {item.heading}
+                    </h4>
+                    {item.subheading ? (
+                      <div
+                        className={`subheading-${item.id} opacity-0 text-xs sm:text-sm font-bold tracking-wide`}
+                      >
+                        {item.subheading}
+                      </div>
+                    ) : null}
+                    <p
+                      className={`description-${item.id} font-[family-name:var(--font-description)] !text-[clamp(13px,1.05vw,16px)] !leading-[1.45]`}
+                      style={mutedTextStyle}
+                    >
+                      {item.content}
+                    </p>
+                  </div>
+                </div>
+              );
+
+              const imageBlock = item.imageUrl ? (
+                <div
+                  className={`image-${item.id} opacity-0 relative w-[clamp(200px,20vw,300px)] aspect-[16/10] overflow-hidden rounded-2xl border border-[var(--color-border)] shadow-md max-[600px]:w-[62vw]`}
+                >
+                  <Image
+                    src={item.imageUrl}
+                    alt={item.imageAlt ?? item.subheading ?? item.heading}
+                    fill
+                    sizes="(max-width: 600px) 62vw, 20vw"
+                    className="object-cover"
+                  />
+                </div>
+              ) : null;
+
+              return (
+                <div
+                  key={item.id}
+                  className="grid shrink-0 grid-rows-2 min-w-[clamp(250px,24vw,380px)] max-w-[clamp(280px,28vw,420px)] max-[600px]:min-w-[68vw] max-[600px]:max-w-[76vw]"
+                >
+                  {isTop ? (
+                    <>
+                      <div className="flex items-stretch pb-5">
+                        {contentBlock}
+                      </div>
+                      <div className="flex items-start pt-4">
+                        {imageBlock}
+                      </div>
+                    </>
+                  ) : (
+                    <>
+                      <div className="flex items-end pb-4">
+                        {imageBlock}
+                      </div>
+                      <div className="flex items-stretch pt-5">
+                        {contentBlock}
+                      </div>
+                    </>
+                  )}
+                </div>
+              );
+            })}
           </div>
         </div>
       </div>

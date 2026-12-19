@@ -1,4 +1,6 @@
+import Image from "next/image";
 import Container from "@/components/common/Container/Container";
+import { ASSETS } from "@/constants/assets";
 import { demo } from "@/content/LandingPanel/Home/hero";
 import { gallery } from "@/content/LandingPanel/Home/screenGallery";
 
@@ -69,8 +71,19 @@ function Notes() {
 
 export default function ScreenGallery() {
   return (
-    <section aria-labelledby="gallery-heading" className="bg-paper">
-      <Container className="relative grid min-h-[clamp(320px,28vw,520px)] place-items-center overflow-hidden py-[52px] text-center max-[640px]:min-h-[300px]">
+    <section
+      aria-labelledby="gallery-heading"
+      className="relative overflow-hidden bg-navy"
+    >
+      <Image
+        src={ASSETS.images.screenGallery}
+        alt=""
+        fill
+        aria-hidden
+        sizes="100vw"
+        className="pointer-events-none object-cover object-center"
+      />
+      <Container className="relative z-10 grid min-h-[clamp(320px,28vw,520px)] place-items-center overflow-hidden py-[52px] text-center max-[640px]:min-h-[300px]">
         <div
           className={`${phoneFrameClass} top-[42%] left-[2%] -rotate-7 max-[900px]:left-[2%] max-[640px]:top-[66%] max-[640px]:left-[-85px]`}
           aria-hidden
@@ -80,11 +93,11 @@ export default function ScreenGallery() {
         <div className="w-[min(56%,850px)] max-[640px]:w-[72%]">
           <h2
             id="gallery-heading"
-            className="text-[length:var(--font-size-title-gallery,clamp(32px,3.65vw,64px))] text-balance"
+            className="text-[length:var(--font-size-title-gallery,clamp(32px,3.65vw,64px))] text-paper text-balance"
           >
             {gallery.title}
           </h2>
-          <p className="mx-auto mt-5 max-w-[52ch] text-balance max-[640px]:text-[15px]">
+          <p className="mx-auto mt-5 max-w-[52ch] text-paper text-balance max-[640px]:text-[15px]">
             {gallery.subtitle}
           </p>
         </div>

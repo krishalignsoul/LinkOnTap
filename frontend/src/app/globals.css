@@ -603,9 +603,6 @@ header:has(~ #home)::after {
     --height: calc(100svh - clamp(72px, 5.6vw, 94px) - 2 * var(--inset));
     --line: calc(var(--height) * 0.42);
     overflow: hidden;
-    border-radius: var(--radius);
-    background: var(--color-navy);
-    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.08), 0 4px 6px -4px rgb(0 0 0 / 0.04);
   }
   .mv-slide {
     grid-area: 1 / 1;
@@ -613,10 +610,8 @@ header:has(~ #home)::after {
     align-content: start;
     padding-block: calc(var(--line) + 24px) 0;
   }
-  .mv-backdrop { transition: opacity 700ms ease; }
-  .mv-slide:nth-child(2)[data-active="false"] .mv-backdrop { opacity: 0; }
   .mv-title {
-    background: linear-gradient(90deg, white 45%, rgb(255 255 255 / 40%) 55%);
+    background: linear-gradient(90deg, var(--color-navy) 45%, color-mix(in srgb, var(--color-navy) 32%, transparent) 55%);
     background-size: 225% 100%;
     background-clip: text;
     color: transparent;
@@ -646,7 +641,7 @@ header:has(~ #home)::after {
     position: absolute;
     inset: var(--line) 0 auto;
     height: 1px;
-    background: rgb(255 255 255 / 24%);
+    background: color-mix(in srgb, var(--color-navy) 20%, transparent);
   }
   @media (max-width: 760px) {
     .mv-panel { --line: calc(var(--height) * 0.32); }

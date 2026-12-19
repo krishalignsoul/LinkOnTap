@@ -1,12 +1,9 @@
-"use client";
-
-import { QRCodeSVG } from "qrcode.react";
+import Image from "next/image";
 import Card from "@/components/common/Card/Card";
 import Container from "@/components/common/Container/Container";
+import { ASSETS } from "@/constants/assets";
 import { stores } from "@/content/LandingPanel";
 import { download } from "@/content/LandingPanel/footer";
-import { demo } from "@/content/LandingPanel/Home/hero";
-import { useSiteOrigin } from "./OfficialCard";
 
 function StoreBadge({ platform }: { platform: keyof typeof stores }) {
   const apple = platform === "ios";
@@ -37,7 +34,6 @@ function StoreBadge({ platform }: { platform: keyof typeof stores }) {
 }
 
 export default function DownloadBanner() {
-  const origin = useSiteOrigin();
   return (
     <section
       id="download"
@@ -52,36 +48,14 @@ export default function DownloadBanner() {
           radius="lg"
           className="grid grid-cols-[46%_1fr] items-center max-[780px]:grid-cols-1"
         >
-          <div className="relative h-[330px] w-[min(90%,400px)] self-end justify-self-center max-[780px]:h-[264px] max-[780px]:max-w-[330px]">
-            <div
-              className="absolute bottom-[34px] left-[6%] h-[348px] w-[200px] -rotate-10 rounded-[32px] border-[6px] border-ink bg-ivory px-[12px] pt-[38px] pb-[15px] text-center text-navy shadow-[0_18px_28px_-10px_color-mix(in_srgb,var(--color-navy)_28%,transparent)] before:absolute before:inset-[10px_34%_auto] before:h-[12px] before:rounded-[20px] before:bg-ink before:content-[''] min-[781px]:max-[1000px]:bottom-[18px] min-[781px]:max-[1000px]:left-[3%] min-[781px]:max-[1000px]:origin-left min-[781px]:max-[1000px]:scale-[0.82] max-[780px]:bottom-[8px] max-[780px]:left-[12%] max-[780px]:origin-bottom-left max-[780px]:scale-[0.78]"
-              aria-hidden
-            >
-              <strong>LinkOnTap</strong>
-              <div className="my-[12px] grid justify-items-center rounded-[16px] px-0 pt-[30px] pb-[24px] [background:linear-gradient(var(--color-sky)_32%,var(--color-white)_32%)]">
-                <span className="mb-[8px] grid h-[60px] w-[60px] place-items-center rounded-full border-[3px] border-white bg-navy font-bold text-white">
-                  MP
-                </span>
-                <strong>{demo.name}</strong>
-                <small className="text-[11px]">{demo.role}</small>
-                <small className="text-[11px]">{demo.company}</small>
-              </div>
-              <span className="block rounded-[22px] bg-navy p-[10px] text-[12px] font-semibold text-white">
-                Share my card
-              </span>
-            </div>
-            <div className="absolute right-[5%] bottom-[14%] aspect-square w-[min(48%,166px)] rounded-[18px] bg-white p-[5px] shadow-[0_12px_32px_-12px_color-mix(in_srgb,var(--color-navy)_28%,transparent)] [&_svg]:h-auto [&_svg]:w-full min-[781px]:max-[1000px]:right-[1%] min-[781px]:max-[1000px]:w-[42%] max-[780px]:bottom-[8%] max-[780px]:w-[42%]">
-              {origin && (
-                <QRCodeSVG
-                  value={origin + "/#download"}
-                  size={156}
-                  marginSize={4}
-                  title="LinkOnTap download options"
-                  bgColor="var(--color-white)"
-                  fgColor="var(--color-ink)"
-                />
-              )}
-            </div>
+          <div className="relative flex w-full items-end justify-center self-end justify-self-center px-4 pt-6 sm:px-6 max-[780px]:max-w-[380px]">
+            <Image
+              src={ASSETS.icons.finalCta}
+              alt="LinkOnTap mobile app digital business card and QR code preview"
+              width={2246}
+              height={1434}
+              className="h-auto w-full object-contain object-bottom"
+            />
           </div>
           <div className="py-[48px] pr-[10%] pl-0 max-[780px]:px-[6%] max-[780px]:pt-[18px] max-[780px]:pb-[36px] max-[780px]:text-center">
             <h2
