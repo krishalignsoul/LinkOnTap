@@ -6,7 +6,7 @@ export const metadata = { title: "Use Cases | LinkOnTap" };
 
 export default function UseCasesPage() {
   return (
-    <main className="landing-page">
+    <main className="bg-ivory">
       <UseCasesHero />
       <PersonaBreakdowns />
       <DayTimeline />

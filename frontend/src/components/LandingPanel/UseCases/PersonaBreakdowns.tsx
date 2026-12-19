@@ -48,7 +48,7 @@ function StickyPersonaCard({
     <div
       id={`persona-${persona.id}`}
       style={stepVars}
-      className="persona-how-step scroll-mt-[var(--bar)]"
+      className="persona-how-step scroll-mt-[clamp(72px,5.6vw,94px)] max-[760px]:scroll-mt-[66px]"
     >
       {index === 0 ? (
         <div className="persona-how-heading">
@@ -172,7 +172,7 @@ function StickyPersonaCard({
 
               {/* Foreground floating scenario card + note popover */}
               <div className="relative z-10 -mt-24 sm:-mt-28 flex flex-col gap-3">
-                <div className="ml-auto w-full sm:w-[90%] rounded-2xl border border-[var(--color-border)] bg-[var(--color-card)] p-4 sm:p-5 shadow-[var(--shadow-md)]">
+                <div className="ml-auto w-full sm:w-[90%] rounded-2xl border border-[var(--color-border)] bg-[var(--color-card)] p-4 sm:p-5 shadow-md">
                   <div className="flex items-start justify-between gap-3">
                     <div>
                       <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[var(--color-sky)]">
@@ -215,7 +215,7 @@ function StickyPersonaCard({
                     aria-hidden
                     className="size-4 fill-[var(--color-navy)] text-[var(--color-navy)] -rotate-12 mr-1 -mt-5"
                   />
-                  <div className="inline-flex items-center gap-2 rounded-xl bg-[var(--color-navy)] px-4 py-2 text-xs font-bold text-[var(--color-white)] shadow-[var(--shadow-md)]">
+                  <div className="inline-flex items-center gap-2 rounded-xl bg-[var(--color-navy)] px-4 py-2 text-xs font-bold text-[var(--color-white)] shadow-md">
                     <CheckCircle2 className="size-3.5 text-[var(--color-sky)]" />
                     <span>{persona.visual.actionPill}</span>
                   </div>

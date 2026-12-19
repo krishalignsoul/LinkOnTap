@@ -452,7 +452,7 @@ export default function Timeline({
           }
         >
           {/* Left showcase image */}
-          <div className="relative h-full w-[28vw] shrink-0 overflow-hidden rounded-[1.25vw] max-[600px]:h-[62vw] max-[600px]:w-[82vw] max-[600px]:rounded-[5vw] border border-[var(--color-border)] shadow-[var(--shadow-md)]">
+          <div className="relative h-full w-[28vw] shrink-0 overflow-hidden rounded-[1.25vw] max-[600px]:h-[62vw] max-[600px]:w-[82vw] max-[600px]:rounded-[5vw] border border-[var(--color-border)] shadow-md">
             <Image
               src={imageUrl}
               alt={imageAlt}

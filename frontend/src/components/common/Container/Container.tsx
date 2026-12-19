@@ -10,11 +10,11 @@ export interface ContainerProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 const sizeClasses: Record<ContainerSize, string> = {
-  sm: "max-w-[var(--container-sm)]",
-  md: "max-w-[var(--container-md)]",
-  lg: "max-w-[var(--container-lg)]",
-  xl: "max-w-[var(--container-xl)]",
-  "2xl": "max-w-[var(--container-2xl)]",
+  sm: "max-w-[640px]",
+  md: "max-w-[960px]",
+  lg: "max-w-[1220px]",
+  xl: "max-w-[1440px]",
+  "2xl": "max-w-[1600px]",
   full: "max-w-full",
 };
 
@@ -25,7 +25,7 @@ export const Container = forwardRef<HTMLElement, ContainerProps>(
       <Component
         ref={ref}
         className={cn(
-          "w-[var(--page-inset,92%)] mx-auto",
+          "w-[92%] max-[960px]:portrait:w-[88%] max-[559px]:w-[88%] lg:w-[87%] mx-auto",
           sizeClasses[size],
           className
         )}

@@ -34,19 +34,22 @@ const icons = {
 
 export default function QuickValueStrip() {
   return (
-    <section aria-label="LinkOnTap benefits" className="benefits-section">
-      <Container className="benefits-inner">
-        <ul className="benefits-list">
+    <section
+      aria-label="LinkOnTap benefits"
+      className="relative rounded-t-[var(--panel-radius)] bg-white py-12 lg:py-20"
+    >
+      <Container>
+        <ul className="grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-4">
           {benefits.map(({ icon, label }) => (
-            <li key={icon} className="benefits-item">
-              <span className="benefits-icon">
+            <li key={icon} className="flex flex-col items-center gap-4 text-center">
+              <span className="grid size-15 place-items-center rounded-full bg-ivory text-navy">
                 <svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24"
                   fill="none" stroke="currentColor" strokeWidth="1.7"
                   strokeLinecap="round" strokeLinejoin="round">
                   {icons[icon]}
                 </svg>
               </span>
-              <span className="benefits-label">{label}</span>
+              <span className="text-sm font-semibold text-balance lg:text-lg">{label}</span>
             </li>
           ))}
         </ul>

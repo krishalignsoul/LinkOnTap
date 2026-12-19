@@ -7,7 +7,7 @@ export const metadata = { title: "About Us | LinkOnTap" };
 
 export default function AboutUsPage() {
   return (
-    <main className="landing-page">
+    <main className="bg-ivory">
       <AboutPainPoints />
       <MissionVision />
       <OriginStory />

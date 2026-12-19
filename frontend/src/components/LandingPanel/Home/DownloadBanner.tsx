@@ -25,40 +25,80 @@ function StoreBadge({ platform }: { platform: keyof typeof stores }) {
       </span>
     </>
   );
-  return url ? <a className="store-badge" href={url}>{badge}</a> : <span className="store-badge">{badge}</span>;
+  const cls =
+    "flex items-center justify-center gap-[9px] max-[560px]:gap-[5px] rounded-[11px] border border-sky bg-ink px-[14px] py-[10px] max-[560px]:px-[7px] max-[560px]:py-[9px] text-[18px] max-[560px]:text-[14px] font-semibold leading-[1.15] tracking-[-0.035em] text-white [&_small]:block [&_small]:text-[10px] max-[560px]:[&_small]:text-[9px] [&_small]:font-medium [&_small]:tracking-normal [&_svg]:max-[560px]:w-[20px]";
+  return url ? (
+    <a className={`${cls} transition-colors hover:bg-white hover:text-ink`} href={url}>
+      {badge}
+    </a>
+  ) : (
+    <span className={cls}>{badge}</span>
+  );
 }
 
 export default function DownloadBanner() {
   const origin = useSiteOrigin();
   return (
-    <section id="download" className="download-section" aria-labelledby="download-heading">
+    <section
+      id="download"
+      className="pt-[56px] [background:linear-gradient(var(--color-white)_68%,var(--color-navy)_68%)]"
+      aria-labelledby="download-heading"
+    >
       <Container>
-        <Card variant="paper" size="none" width="full" radius="lg" className="download-banner">
-        <div className="download-art">
-          <div className="download-phone" aria-hidden>
-            <strong>LinkOnTap</strong>
-            <div className="download-profile">
-              <span>MP</span>
-              <strong>{demo.name}</strong>
-              <small>{demo.role}</small>
-              <small>{demo.company}</small>
+        <Card
+          variant="paper"
+          size="none"
+          width="full"
+          radius="lg"
+          className="grid grid-cols-[46%_1fr] items-center max-[780px]:grid-cols-1"
+        >
+          <div className="relative h-[330px] w-[min(90%,400px)] self-end justify-self-center max-[780px]:h-[264px] max-[780px]:max-w-[330px]">
+            <div
+              className="absolute bottom-[34px] left-[6%] h-[348px] w-[200px] -rotate-10 rounded-[32px] border-[6px] border-ink bg-ivory px-[12px] pt-[38px] pb-[15px] text-center text-navy shadow-[0_18px_28px_-10px_color-mix(in_srgb,var(--color-navy)_28%,transparent)] before:absolute before:inset-[10px_34%_auto] before:h-[12px] before:rounded-[20px] before:bg-ink before:content-[''] min-[781px]:max-[1000px]:bottom-[18px] min-[781px]:max-[1000px]:left-[3%] min-[781px]:max-[1000px]:origin-left min-[781px]:max-[1000px]:scale-[0.82] max-[780px]:bottom-[8px] max-[780px]:left-[12%] max-[780px]:origin-bottom-left max-[780px]:scale-[0.78]"
+              aria-hidden
+            >
+              <strong>LinkOnTap</strong>
+              <div className="my-[12px] grid justify-items-center rounded-[16px] px-0 pt-[30px] pb-[24px] [background:linear-gradient(var(--color-sky)_32%,var(--color-white)_32%)]">
+                <span className="mb-[8px] grid h-[60px] w-[60px] place-items-center rounded-full border-[3px] border-white bg-navy font-bold text-white">
+                  MP
+                </span>
+                <strong>{demo.name}</strong>
+                <small className="text-[11px]">{demo.role}</small>
+                <small className="text-[11px]">{demo.company}</small>
+              </div>
+              <span className="block rounded-[22px] bg-navy p-[10px] text-[12px] font-semibold text-white">
+                Share my card
+              </span>
             </div>
-            <span>Share my card</span>
+            <div className="absolute right-[5%] bottom-[14%] aspect-square w-[min(48%,166px)] rounded-[18px] bg-white p-[5px] shadow-[0_12px_32px_-12px_color-mix(in_srgb,var(--color-navy)_28%,transparent)] [&_svg]:h-auto [&_svg]:w-full min-[781px]:max-[1000px]:right-[1%] min-[781px]:max-[1000px]:w-[42%] max-[780px]:bottom-[8%] max-[780px]:w-[42%]">
+              {origin && (
+                <QRCodeSVG
+                  value={origin + "/#download"}
+                  size={156}
+                  marginSize={4}
+                  title="LinkOnTap download options"
+                  bgColor="var(--color-white)"
+                  fgColor="var(--color-ink)"
+                />
+              )}
+            </div>
           </div>
-          <div className="download-qr">
-            {origin && <QRCodeSVG value={origin + "/#download"} size={156} marginSize={4}
-              title="LinkOnTap download options" bgColor="var(--color-white)" fgColor="var(--color-ink)" />}
+          <div className="py-[48px] pr-[10%] pl-0 max-[780px]:px-[6%] max-[780px]:pt-[18px] max-[780px]:pb-[36px] max-[780px]:text-center">
+            <h2
+              id="download-heading"
+              className="text-[length:var(--font-size-title-download,clamp(30px,3vw,44px))] leading-[1.12] text-inherit text-balance"
+            >
+              {download.heading}
+            </h2>
+            <p className="mt-[20px] mb-[26px] text-[length:var(--font-size-desc-download,16px)] text-ink max-[780px]:text-balance">
+              {stores.ios || stores.android ? download.description : download.pending}
+            </p>
+            <div className="flex flex-wrap gap-[12px] max-[780px]:justify-center max-[560px]:gap-[7px]">
+              <StoreBadge platform="ios" />
+              <StoreBadge platform="android" />
+            </div>
           </div>
-        </div>
-        <div className="download-content">
-          <h2 id="download-heading">{download.heading}</h2>
-          <p>{stores.ios || stores.android ? download.description : download.pending}</p>
-          <div className="download-stores">
-            <StoreBadge platform="ios" />
-            <StoreBadge platform="android" />
-          </div>
-        </div>
-      </Card>
+        </Card>
       </Container>
     </section>
   );

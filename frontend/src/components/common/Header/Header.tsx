@@ -33,7 +33,7 @@ const variantStyles: Record<HeaderVariant, string> = {
 
 const sizeStyles: Record<HeaderSize, string> = {
   sm: "h-16",
-  md: "h-[var(--bar)]",
+  md: "h-[clamp(72px,5.6vw,94px)] max-[760px]:h-[66px]",
   lg: "h-20",
 };
 

@@ -26,10 +26,20 @@ export default function MiniFAQ() {
   }, []);
 
   return (
-    <section ref={section} id="support" className="faq" aria-labelledby="faq-title">
-      <Container className="faq-inner">
-        <div className="faq-heading flex flex-nowrap items-center justify-between gap-3 sm:gap-6">
-          <h2 id="faq-title">{miniFAQ.heading}</h2>
+    <section
+      ref={section}
+      id="support"
+      className="bg-white pt-[clamp(48px,5vw,80px)] pb-[clamp(56px,6vw,96px)]"
+      aria-labelledby="faq-title"
+    >
+      <Container>
+        <div className="faq-heading flex flex-nowrap items-center justify-between gap-3 sm:gap-6 max-[1023px]:gap-4">
+          <h2
+            id="faq-title"
+            className="text-[length:var(--font-size-title-faq,clamp(32px,3.8vw,52px))] leading-[1.08] tracking-[-0.035em]"
+          >
+            {miniFAQ.heading}
+          </h2>
           <ButtonLink
             variant="secondary"
             href={miniFAQ.supportUrl}
@@ -38,20 +48,37 @@ export default function MiniFAQ() {
             {miniFAQ.link}
           </ButtonLink>
         </div>
-        <ul className="faq-list">
+        <ul className="mt-16 grid gap-2 max-[639px]:mt-10">
           {miniFAQ.questions.map(({ id, question, answer }) => {
             const expanded = open === id;
             return (
-              <Card as="li" key={id} variant="ivory" size="none" width="full" radius="md" className="faq-item shadow-none">
+              <Card
+                as="li"
+                key={id}
+                variant="ivory"
+                size="none"
+                width="full"
+                radius="md"
+                className="faq-item border border-navy/14 shadow-none transition-[border-color] duration-200 hover:border-sky [&:has([aria-expanded='true'])]:border-sky"
+              >
                 <h3>
-                  <button type="button" aria-expanded={expanded} aria-controls={`faq-${id}`}
-                    onClick={() => setOpen(expanded ? null : id)}>
+                  <button
+                    type="button"
+                    aria-expanded={expanded}
+                    aria-controls={`faq-${id}`}
+                    onClick={() => setOpen(expanded ? null : id)}
+                    className="flex w-full cursor-pointer items-center justify-between gap-6 px-[28px] py-[26px] text-left text-[length:var(--font-size-title-faq-question,clamp(18px,1.8vw,22px))] leading-[1.3] font-semibold text-navy max-[639px]:gap-4 max-[639px]:px-5"
+                  >
                     {question}
-                    <span className="faq-icon" aria-hidden />
+                    <span className="faq-icon relative size-4 shrink-0 text-navy" aria-hidden />
                   </button>
                 </h3>
                 <div id={`faq-${id}`} className="faq-answer" aria-hidden={!expanded}>
-                  <div><p>{answer}</p></div>
+                  <div className="overflow-hidden">
+                    <p className="px-[28px] pb-[28px] text-[length:var(--font-size-desc-faq,16px)] leading-[1.6] font-normal text-ink/75 max-[639px]:pr-[36px] max-[639px]:pl-5">
+                      {answer}
+                    </p>
+                  </div>
                 </div>
               </Card>
             );

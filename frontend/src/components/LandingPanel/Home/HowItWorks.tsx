@@ -49,7 +49,7 @@ function Share() {
   return (
     <>
       <a href={url} target="_blank" rel="noopener noreferrer" className="how-field">
-        <b className="how-url">{url}</b><span>↗</span>
+        <b className="truncate font-medium">{url}</b><span>↗</span>
       </a>
       <div className="how-canvas">
         {(origin || liveDemo.cardUrl) && <QRCodeSVG value={url} size={180} marginSize={4}
@@ -68,9 +68,9 @@ function Save() {
     <>
       <div className="how-field">{contact.name}<span>✓</span></div>
       <div className="how-canvas">
-        <div className="how-contact">
-          <span className="how-initials">LT</span>
-          <strong className="how-name">{contact.name}</strong>
+        <div className="grid justify-items-center gap-2 text-center">
+          <span className="grid size-16 place-items-center rounded-full bg-navy text-xl font-bold text-white">LT</span>
+          <strong className="text-lg">{contact.name}</strong>
           <span>{contact.role}</span>
           <span>{contact.website || origin}</span>
         </div>

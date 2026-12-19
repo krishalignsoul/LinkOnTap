@@ -309,7 +309,7 @@ export default function CommunityOrbit({
         </div>
       )}
 
-      <div className={`relative mx-auto w-[var(--page-inset)] text-center ${stats.length ? "" : "-mt-[clamp(48px,10vw,128px)]"}`}>
+      <div className={`relative mx-auto w-[92%] max-[960px]:portrait:w-[88%] max-[559px]:w-[88%] lg:w-[87%] text-center ${stats.length ? "" : "-mt-[clamp(48px,10vw,128px)]"}`}>
         <motion.h2
           id={headingId}
           initial={false}

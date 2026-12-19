@@ -33,11 +33,26 @@ export default function DownloadButton({
       <Button variant={variant} size={size} className={className} onClick={download}>
         {label}
       </Button>
-      <dialog ref={dialog} aria-labelledby={title}>
-        <button className="close" aria-label="Close" onClick={() => dialog.current?.close()}>×</button>
-        <h2 id={title}>Download LinkOnTap</h2>
+      <dialog
+        ref={dialog}
+        aria-labelledby={title}
+        className="m-auto w-[min(460px,94vw)] rounded-[26px] bg-white px-[28px] pt-[50px] pb-[38px] text-center text-inherit backdrop:bg-ink/55"
+      >
+        <button
+          className="absolute top-1 right-4 cursor-pointer text-[30px]"
+          aria-label="Close"
+          onClick={() => dialog.current?.close()}
+        >
+          ×
+        </button>
+        <h2
+          id={title}
+          className="mb-[18px] text-[length:var(--font-size-title-modal,30px)] text-navy"
+        >
+          Download LinkOnTap
+        </h2>
         {stores.ios || stores.android ? (
-          <div className="stores">
+          <div className="flex flex-wrap items-center justify-center gap-[18px] font-bold [&_a:hover]:underline [&_a:hover]:underline-offset-[5px]">
             {Object.entries(stores).map(([key, url]) => url && (
               <a href={url} key={key}>
                 <QRCodeSVG fgColor="var(--color-ink)" bgColor="var(--color-white)" value={url} size={152} marginSize={4}/>

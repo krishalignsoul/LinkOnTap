@@ -49,7 +49,7 @@ const widthStyles: Record<CardWidth, string> = {
   md: "w-full max-w-2xl mx-auto",
   lg: "w-full max-w-5xl mx-auto",
   xl: "w-full max-w-7xl mx-auto",
-  page: "w-[var(--page-width)] mx-auto",
+  page: "w-[min(92%,1440px)] max-[960px]:portrait:w-[88%] max-[559px]:w-[88%] lg:w-[min(87%,1440px)] mx-auto",
   full: "w-full",
 };
 
