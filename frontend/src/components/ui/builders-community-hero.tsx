@@ -295,15 +295,17 @@ export default function CommunityOrbit({
       </div>
 
       {stats.length > 0 && (
-        <div className="relative mx-auto -mt-20 flex justify-center gap-7 pb-8">
+        <div className="relative mx-auto -mt-4 grid max-w-[780px] grid-cols-2 gap-x-6 gap-y-6 px-4 pb-10 sm:-mt-[clamp(48px,7vw,96px)] sm:grid-cols-4 sm:gap-x-6">
           {stats.map((stat, index) => (
-            <div key={stat.label} className="grid gap-2 text-center">
-              <span className="text-3xl font-semibold tabular-nums sm:text-5xl">
+            <div key={stat.label} className="grid content-start gap-2 text-center">
+              <span className="text-3xl font-semibold tracking-tight tabular-nums text-navy sm:text-5xl">
                 {inView && !reducedMotion
                   ? <CountUp value={stat.value} delay={0.9 + index * 0.12} />
                   : stat.value}
               </span>
-              <span className="text-sm">{stat.label}</span>
+              <span className="mx-auto max-w-[18ch] text-xs leading-snug text-ink sm:text-sm">
+                {stat.label}
+              </span>
             </div>
           ))}
         </div>
@@ -323,7 +325,7 @@ export default function CommunityOrbit({
       </div>
 
       {tags.length > 0 && (
-        <div className="mx-auto mt-[35px] flex max-w-[760px] flex-wrap justify-center gap-3">
+        <div className="mx-auto mt-[35px] flex max-w-[1040px] flex-wrap justify-center gap-3 px-4">
           {tags.map((t, i) => {
             const Tag = (t.href ? motion.a : motion.button) as typeof motion.a;
             return (

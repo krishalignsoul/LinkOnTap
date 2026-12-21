@@ -1,7 +1,31 @@
 export const aboutOriginStory = {
-  headline: "How LinkOnTap started",
-  paragraphs: [
-    "After countless meetings and networking events, we noticed the same problem every time. We’d come home with pockets full of paper business cards we never typed into our phones, and digital card apps forced the other person to download an app just to view a number.",
-    "We built LinkOnTap to fix both sides—a fast scanner with labels and notes for the cards you receive, and a browser-first digital card anyone can save in one tap.",
+  headline: "How We Build",
+  stats: [
+    { value: "1 Tap", label: "To save any digital card to phone contacts" },
+    { value: "0 Apps", label: "Required for the person receiving your card" },
+    { value: "2-in-1", label: "Separate Personal & Business digital cards" },
+    { value: "100%", label: "Privacy-first contact management" },
+  ],
+  principles: [
+    {
+      title: "Zero Friction for Everyone",
+      description:
+        "Sharing a contact should work instantly on any phone, without forcing the other person to sign up or install an app.",
+    },
+    {
+      title: "Organised, Not Cluttered",
+      description:
+        "Simple labels, bookmarks, and notes mean you spend less time searching and more time connecting.",
+    },
+    {
+      title: "Privacy by Design",
+      description:
+        "Your contacts belong to you. We never sell, share, or spam your saved data.",
+    },
+    {
+      title: "Built for Real Life",
+      description:
+        "We respect both worlds—paper cards aren’t disappearing overnight, so we make scanning them just as smooth as sharing digitally.",
+    },
   ],
 } as const;

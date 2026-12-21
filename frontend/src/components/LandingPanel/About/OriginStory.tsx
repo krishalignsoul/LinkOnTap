@@ -1,5 +1,21 @@
-import { Contact, NotebookPen, QrCode, ScanLine, Share2, Tags } from "lucide-react";
-import CommunityOrbit, { type OrbitItem } from "@/components/ui/builders-community-hero";
+"use client";
+
+import { useState } from "react";
+import {
+  Contact,
+  NotebookPen,
+  QrCode,
+  ScanLine,
+  Share2,
+  ShieldCheck,
+  Smartphone,
+  Tags,
+  Zap,
+} from "lucide-react";
+import CommunityOrbit, {
+  type OrbitItem,
+  type OrbitTag,
+} from "@/components/ui/builders-community-hero";
 import { aboutOriginStory } from "@/content/LandingPanel/About/originStory";
 
 const items: OrbitItem[] = [
@@ -15,16 +31,37 @@ const items: OrbitItem[] = [
   { kind: "card", ring: "inner", angle: 59, emoji: <QrCode /> },
 ];
 
+const principleIcons = [
+  <Zap key="zap" size={16} />,
+  <Tags key="tags" size={16} />,
+  <ShieldCheck key="shield" size={16} />,
+  <Smartphone key="smartphone" size={16} />,
+];
+
 export default function OriginStory() {
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  const tags: OrbitTag[] = aboutOriginStory.principles.map((principle, index) => ({
+    icon: principleIcons[index],
+    label: principle.title,
+    onClick: () => setActiveIndex(index),
+  }));
+
+  const activePrinciple = aboutOriginStory.principles[activeIndex];
+
   return (
-    <CommunityOrbit items={items} headline={aboutOriginStory.headline}>
-      <div className="mx-auto mt-6 max-w-[68ch] space-y-5 text-pretty text-left sm:text-center">
-        {aboutOriginStory.paragraphs.map((paragraph) => (
-          <p key={paragraph} className="!text-[max(1rem,var(--font-size-desc-section))] !leading-relaxed">
-            {paragraph}
-          </p>
-        ))}
-      </div>
+    <CommunityOrbit
+      items={items}
+      stats={[...aboutOriginStory.stats]}
+      headline={aboutOriginStory.headline}
+      tags={tags}
+    >
+      <p
+        aria-live="polite"
+        className="mx-auto mt-4 min-h-[3em] max-w-[56ch] text-balance text-center !text-[max(0.95rem,var(--font-size-desc-lead))] !leading-relaxed text-ink"
+      >
+        {activePrinciple.description}
+      </p>
     </CommunityOrbit>
   );
 }

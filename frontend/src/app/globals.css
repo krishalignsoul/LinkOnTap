@@ -587,9 +587,9 @@ header:has(~ #home)::after {
   }
 }
 
-/* About Us: Mission & Vision scroll-driven transition animation */
+/* About Us: Mission, Vision & Origin Story scroll-driven transition animation */
 @media (prefers-reduced-motion: no-preference) and (min-height: 560px) and (scripting: enabled) {
-  .mv-section { height: 200svh; }
+  .mv-section { height: 300svh; }
   .mv-stage {
     --inset: clamp(24px, 4svh, 56px);
     position: sticky;
@@ -611,31 +611,15 @@ header:has(~ #home)::after {
     padding-block: calc(var(--line) + 24px) 0;
   }
   .mv-title {
-    background: linear-gradient(90deg, var(--color-navy) 45%, color-mix(in srgb, var(--color-navy) 32%, transparent) 55%);
-    background-size: 225% 100%;
-    background-clip: text;
-    color: transparent;
+    color: var(--color-navy);
     transition: transform 720ms cubic-bezier(.22, 1, .36, 1),
-                background-position 750ms ease 140ms, opacity 450ms ease;
-  }
-  .mv-slide[data-active="false"] .mv-title {
-    transform: translateY(calc(-100% - 48px));
-    background-position: 100% 0;
-    transition-delay: 0s;
-  }
-  .mv-slide:nth-child(2)[data-active="false"] .mv-title {
-    transform: translateY(calc(100% + 48px));
-    opacity: 0;
+                opacity 450ms ease;
   }
   .mv-copy { transition: opacity 440ms ease 260ms, transform 600ms ease 220ms; }
-  .mv-slide[data-active="false"] .mv-copy {
-    transform: translateY(-20px);
-    opacity: 0;
-    pointer-events: none;
+  .mv-slide:not([data-state="active"]) .mv-copy {
     transition-duration: 240ms;
     transition-delay: 0s;
   }
-  .mv-slide:nth-child(2)[data-active="false"] .mv-copy { transform: translateY(20px); }
   .mv-track {
     display: block;
     position: absolute;
