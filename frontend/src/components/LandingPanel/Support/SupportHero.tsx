@@ -1,5 +1,6 @@
 "use client";
 
+import { Input } from "@/components/common/FloatingInput/FloatingInput";
 import { useMemo, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import {
@@ -134,14 +135,14 @@ export default function SupportHero() {
               aria-hidden="true"
               className="shrink-0 text-ink/55"
             />
-            <input
+            <Input
               ref={inputRef}
               type="search"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder={searchPlaceholder}
               aria-label={searchPlaceholder}
-              className="w-full min-w-0 bg-transparent font-[family-name:var(--font-body)] text-[13px] text-ink placeholder:truncate placeholder:text-ink/50 focus:outline-none sm:text-sm [&::-webkit-search-cancel-button]:hidden"
+              variant="search"
             />
             {query && (
               <button

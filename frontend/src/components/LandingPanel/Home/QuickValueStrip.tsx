@@ -32,6 +32,27 @@ const icons = {
   ),
 };
 
+export function QuickValueIcon({ icon, size = 30 }: {
+  icon: keyof typeof icons;
+  size?: number;
+}) {
+  return (
+    <svg
+      aria-hidden="true"
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.7"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      {icons[icon]}
+    </svg>
+  );
+}
+
 export default function QuickValueStrip() {
   return (
     <section
@@ -43,11 +64,7 @@ export default function QuickValueStrip() {
           {benefits.map(({ icon, label }) => (
             <li key={icon} className="flex flex-col items-center gap-4 text-center">
               <span className="grid size-15 place-items-center rounded-full bg-ivory text-navy">
-                <svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24"
-                  fill="none" stroke="currentColor" strokeWidth="1.7"
-                  strokeLinecap="round" strokeLinejoin="round">
-                  {icons[icon]}
-                </svg>
+                <QuickValueIcon icon={icon} />
               </span>
               <span className="text-sm font-semibold text-balance lg:text-lg">{label}</span>
             </li>

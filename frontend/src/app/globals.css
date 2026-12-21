@@ -649,7 +649,7 @@ header:not(.crm-header)::after {
   border-bottom: 2px solid color-mix(in srgb, var(--color-navy) 22%, transparent);
   padding: 6px 0 10px;
   background-color: transparent;
-  color: var(--color-ink);
+  color: var(--field-text);
   font-family: var(--font-body);
   font-size: 16px;
   outline: none;
@@ -659,7 +659,7 @@ header:not(.crm-header)::after {
   position: absolute;
   top: 6px;
   left: 0;
-  color: color-mix(in srgb, var(--color-ink) 50%, transparent);
+  color: var(--field-label);
   font-family: var(--font-body);
   font-size: 16px;
   font-weight: 500;
@@ -677,14 +677,14 @@ header:not(.crm-header)::after {
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--color-navy);
+  color: var(--field-active-label);
 }
 
 .lot-float-control:-webkit-autofill,
 .lot-float-control:-webkit-autofill:hover,
 .lot-float-control:-webkit-autofill:focus,
 .lot-float-control:autofill {
-  -webkit-text-fill-color: var(--color-ink);
+  -webkit-text-fill-color: var(--field-text);
   transition: background-color 9999s ease-in-out 0s;
 }
 

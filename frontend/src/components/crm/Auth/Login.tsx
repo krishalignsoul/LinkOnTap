@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Eye, EyeOff, Lock } from "lucide-react";
 import Button from "@/components/common/Button/Button";
-import FloatingInput from "@/components/common/FloatingInput/FloatingInput";
+import FloatingInput, { Input } from "@/components/common/FloatingInput/FloatingInput";
 import { CRM_ROUTES } from "@/constants/routes";
 import { crmLoginContent } from "@/content/crm/Auth/login";
 
@@ -128,11 +128,11 @@ export default function CrmLoginPage() {
 
               <div className="flex items-center justify-between gap-3 text-sm">
                 <label className="inline-flex cursor-pointer items-center gap-2 text-ink/80">
-                  <input
+                  <Input
                     type="checkbox"
                     checked={rememberMe}
                     onChange={(event) => setRememberMe(event.target.checked)}
-                    className="size-4 cursor-pointer accent-navy"
+                    variant="checkbox"
                   />
                   <span>{rememberMeLabel}</span>
                 </label>

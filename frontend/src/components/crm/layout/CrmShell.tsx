@@ -7,7 +7,7 @@ import Sidebar from "./Sidebar";
 export interface CrmShellProps {
   title: string;
   subtitle?: string;
-  children: React.ReactNode;
+  children?: React.ReactNode;
 }
 
 export default function CrmShell({

@@ -1,5 +1,6 @@
 "use client";
 
+import { Input } from "@/components/common/FloatingInput/FloatingInput";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -183,7 +184,7 @@ export default function VerifyOtp() {
                 className="grid grid-cols-6 gap-2.5 sm:gap-3"
               >
                 {digits.map((digit, index) => (
-                  <input
+                  <Input
                     key={index}
                     ref={(el) => {
                       inputRefs.current[index] = el;
@@ -197,7 +198,7 @@ export default function VerifyOtp() {
                     onChange={(event) => handleChange(index, event.target.value)}
                     onKeyDown={(event) => handleKeyDown(index, event)}
                     onPaste={handlePaste}
-                    className="aspect-square w-full rounded-xl border border-navy/20 bg-paper/40 text-center font-[family-name:var(--font-heading)] text-xl font-bold text-navy transition-colors focus:border-navy focus:bg-white focus:outline-none focus:ring-2 focus:ring-navy/15"
+                    variant="otp"
                   />
                 ))}
               </div>

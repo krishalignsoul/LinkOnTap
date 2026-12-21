@@ -4,6 +4,7 @@
  */
 "use client";
 
+import { Input } from "@/components/common/FloatingInput/FloatingInput";
 import React, { useId, useState } from "react";
 import { cn } from "@/lib/utils";
 
@@ -54,7 +55,7 @@ export function SubscribeInput({
             </g>
           </g>
         </svg>
-        <input
+        <Input
           id={inputId}
           type="email"
           name="email"
@@ -65,7 +66,7 @@ export function SubscribeInput({
             if (subscribed) setSubscribed(false);
           }}
           placeholder={placeholder}
-          className="subscribe-input-field h-full min-w-0 max-w-[170px] border-0 bg-paper pl-[15px] text-[1em] text-ink outline-none placeholder:text-navy/60"
+          variant="subscribe"
         />
         <button
           type="submit"

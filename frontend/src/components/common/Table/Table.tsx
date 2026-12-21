@@ -12,6 +12,7 @@ export interface TableColumn<T> {
 export interface TableProps<T> {
   title?: string;
   subtitle?: string;
+  headerAction?: React.ReactNode;
   columns: readonly TableColumn<T>[];
   data: readonly T[];
   rowKey: (row: T, index: number) => string;
@@ -30,6 +31,7 @@ const alignStyles: Record<NonNullable<TableColumn<unknown>["align"]>, string> = 
 export function Table<T>({
   title,
   subtitle,
+  headerAction,
   columns,
   data,
   rowKey,
@@ -44,16 +46,19 @@ export function Table<T>({
         className
       )}
     >
-      {(title || subtitle) && (
-        <div className="border-b border-navy/10 px-5 py-4 sm:px-6">
-          {title && (
-            <h2 className="font-[family-name:var(--font-heading)] text-lg font-bold tracking-[-0.02em] text-navy">
-              {title}
-            </h2>
-          )}
-          {subtitle && (
-            <p className="mt-0.5 text-xs text-ink/70">{subtitle}</p>
-          )}
+      {(title || subtitle || headerAction) && (
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-navy/10 px-5 py-4 sm:px-6">
+          <div>
+            {title && (
+              <h2 className="font-[family-name:var(--font-heading)] text-lg font-bold tracking-[-0.02em] text-navy">
+                {title}
+              </h2>
+            )}
+            {subtitle && (
+              <p className="mt-0.5 text-xs text-ink/70">{subtitle}</p>
+            )}
+          </div>
+          {headerAction}
         </div>
       )}
 
