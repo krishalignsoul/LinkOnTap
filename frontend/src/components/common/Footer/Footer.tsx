@@ -1,6 +1,6 @@
 import React from "react";
 import Container, { type ContainerSize } from "@/components/common/Container/Container";
-import { themeConfig } from "@/config/theme.config";
+import { themeConfig } from "@/config/landingpanel/theme.config";
 import { cn } from "@/lib/utils";
 
 export type FooterVariant = "ivory" | "white" | "paper" | "navy";

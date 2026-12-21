@@ -1,4 +1,4 @@
-export const ROUTES = {
+export const LANDING_ROUTES = {
   home: "/",
   features: "/LandingPanel/features",
   useCases: "/LandingPanel/use-cases",
@@ -10,3 +10,13 @@ export const ROUTES = {
   homeSupport: "/#support",
   download: "#download",
 } as const;
+
+export const CRM_ROUTES = {
+  root: "/crm",
+  login: "/crm/login",
+  verifyOtp: "/crm/verify-otp",
+  dashboard: "/crm/dashboard",
+} as const;
+
+/** Backwards-compatible alias for existing LandingPanel imports. */
+export const ROUTES = LANDING_ROUTES;

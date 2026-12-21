@@ -1,5 +1,5 @@
 import React from "react";
-import { themeConfig } from "@/config/theme.config";
+import { themeConfig } from "@/config/landingpanel/theme.config";
 import { cn } from "@/lib/utils";
 
 export type CardVariant = "ivory" | "white" | "paper" | "navy" | "dashed" | "outlined";

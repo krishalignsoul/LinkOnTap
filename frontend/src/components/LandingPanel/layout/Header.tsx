@@ -1,7 +1,7 @@
 "use client";
 
 import CommonHeader from "@/components/common/Header/Header";
-import { headerCtaConfig, navigationConfig } from "@/config/navigation.config";
+import { headerCtaConfig, navigationConfig } from "@/config/landingpanel/navigation.config";
 import Brand from "./Brand";
 import DownloadButton from "./DownloadButton";
 

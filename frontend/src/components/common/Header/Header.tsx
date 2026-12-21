@@ -4,7 +4,7 @@ import React, { useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Container, { type ContainerSize } from "@/components/common/Container/Container";
-import { themeConfig } from "@/config/theme.config";
+import { themeConfig } from "@/config/landingpanel/theme.config";
 import { cn } from "@/lib/utils";
 
 export type NavItem = readonly [label: string, href: string];

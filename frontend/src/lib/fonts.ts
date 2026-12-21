@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { fontConfig, type FontSize } from "@/config/fonts";
+import { fontConfig, type FontSize } from "@/config/landingpanel/fonts";
 
 const sizeScale: Record<FontSize, number> = {
   xs: 0.85,

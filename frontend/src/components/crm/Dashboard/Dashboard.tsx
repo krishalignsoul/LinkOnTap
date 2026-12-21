@@ -1,0 +1,27 @@
+import CrmShell from "@/components/crm/layout/CrmShell";
+import { crmOverviewContent } from "@/content/crm/Dashboard/dashboard";
+import ContactSources from "./ContactSources";
+import RecentActivity from "./RecentActivity";
+import RecentEnquiries from "./RecentEnquiries";
+import StatsCards from "./StatsCards";
+
+export default function Dashboard() {
+  const { pageTitle, greeting, subtitle } = crmOverviewContent;
+
+  return (
+    <CrmShell title={pageTitle} subtitle={`${greeting} — ${subtitle}`}>
+      <p className="text-sm text-ink/75 sm:hidden">
+        {greeting} — {subtitle}
+      </p>
+
+      <StatsCards />
+
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-[1.45fr_0.95fr]">
+        <RecentActivity />
+        <ContactSources />
+      </div>
+
+      <RecentEnquiries />
+    </CrmShell>
+  );
+}

@@ -107,8 +107,8 @@
    ANIMATIONS & SCROLL MECHANICS
    ================================================== */
 
-/* Header curved corner mask across all pages */
-header::after {
+/* Header curved corner mask across LandingPanel pages (excluded on CRM header) */
+header:not(.crm-header)::after {
   --corner: clamp(20px, 3vw, 60px);
   content: "";
   position: absolute;
@@ -669,6 +669,8 @@ header::after {
 
 .lot-float-control:focus ~ .lot-float-label,
 .lot-float-control:valid ~ .lot-float-label,
+.lot-float-control:-webkit-autofill ~ .lot-float-label,
+.lot-float-control:autofill ~ .lot-float-label,
 .lot-float-control[data-filled="true"] ~ .lot-float-label {
   top: -18px;
   font-size: 12px;
@@ -676,6 +678,14 @@ header::after {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--color-navy);
+}
+
+.lot-float-control:-webkit-autofill,
+.lot-float-control:-webkit-autofill:hover,
+.lot-float-control:-webkit-autofill:focus,
+.lot-float-control:autofill {
+  -webkit-text-fill-color: var(--color-ink);
+  transition: background-color 9999s ease-in-out 0s;
 }
 
 .lot-float-underline {
@@ -692,6 +702,8 @@ header::after {
 
 .lot-float-control:focus ~ .lot-float-underline,
 .lot-float-control:valid ~ .lot-float-underline,
+.lot-float-control:-webkit-autofill ~ .lot-float-underline,
+.lot-float-control:autofill ~ .lot-float-underline,
 .lot-float-control[data-filled="true"] ~ .lot-float-underline {
   transform: scaleX(1);
 }

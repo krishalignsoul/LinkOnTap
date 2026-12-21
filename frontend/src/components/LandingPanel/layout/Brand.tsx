@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ROUTES } from "@/constants/routes";
-import { siteConfig } from "@/config/site.config";
+import { siteConfig } from "@/config/landingpanel/site.config";
 
 export default function Brand({ onClick }: { onClick?: () => void }) {
   return (

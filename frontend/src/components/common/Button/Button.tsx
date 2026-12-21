@@ -1,6 +1,6 @@
 import React, { forwardRef } from "react";
 import { Loader2 } from "lucide-react";
-import { themeConfig } from "@/config/theme.config";
+import { themeConfig } from "@/config/landingpanel/theme.config";
 import { cn } from "@/lib/utils";
 
 export type ButtonVariant = "primary" | "outlined" | "secondary" | "underline" | "ghost";

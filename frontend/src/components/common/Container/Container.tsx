@@ -1,5 +1,5 @@
 import React, { forwardRef } from "react";
-import { themeConfig } from "@/config/theme.config";
+import { themeConfig } from "@/config/landingpanel/theme.config";
 import { cn } from "@/lib/utils";
 
 export type ContainerSize = "sm" | "md" | "lg" | "xl" | "2xl" | "full";

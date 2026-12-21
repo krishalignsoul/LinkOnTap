@@ -2,7 +2,7 @@
 
 import CommonFooter from "@/components/common/Footer/Footer";
 import SubscribeInput from "@/components/common/SubscribeInput/SubscribeInput";
-import { footerNavigationConfig } from "@/config/navigation.config";
+import { footerNavigationConfig } from "@/config/landingpanel/navigation.config";
 import { footer } from "@/content/LandingPanel/footer";
 import DownloadBanner from "../Home/DownloadBanner";
 import { useSiteOrigin } from "../Home/OfficialCard";
