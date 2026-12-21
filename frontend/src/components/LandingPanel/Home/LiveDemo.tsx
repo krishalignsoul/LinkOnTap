@@ -26,9 +26,9 @@ export default function LiveDemo() {
           className="grid grid-cols-[1fr_min(44vw,520px)] items-center gap-[min(3vw,56px)] max-[960px]:grid-cols-1 max-[960px]:gap-[40px]"
         >
           <div className="max-w-[560px] max-[960px]:m-auto max-[960px]:text-center">
-            <span className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-xs font-bold tracking-widest text-navy">
+            {/* <span className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-xs font-bold tracking-widest text-navy">
               <span className="size-2 rounded-full bg-sky" />{liveDemo.badge}
-            </span>
+            </span> */}
             <h2 id="demo-title" className="mt-5 text-balance">{liveDemo.headline}</h2>
             <p className="my-7 max-[580px]:text-[length:var(--font-size-desc-faq,16px)]">
               {liveDemo.description} <strong className="whitespace-nowrap">{contact.save}</strong>.

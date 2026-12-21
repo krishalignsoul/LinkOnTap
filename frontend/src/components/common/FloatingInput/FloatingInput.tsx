@@ -13,6 +13,11 @@ const floatingColors = {
 } as React.CSSProperties;
 
 const inputStyles = {
+  file: cn(
+    "block w-full min-w-0 cursor-pointer truncate rounded-[10px] border border-navy/20 bg-white p-0.5 pr-3 text-sm font-normal text-ink outline-none",
+    "file:mr-3 file:cursor-pointer file:rounded-[10px] file:border-0 file:bg-navy file:px-4 file:py-2 file:text-sm file:font-normal file:text-white file:transition-colors sm:file:mr-5 sm:file:px-5",
+    "hover:file:bg-navy/90 focus-visible:border-navy focus-visible:ring-2 focus-visible:ring-navy/15"
+  ),
   floating: "lot-float-control font-bold",
   outlined: "block w-full rounded-lg border border-[#d4d0d0] bg-transparent px-4 py-3 text-base leading-5 font-normal text-[#2d2d2d] outline-none transition-colors focus:border-[#008fc8] sm:text-sm",
   checkbox: "size-4 cursor-pointer accent-navy",
@@ -148,7 +153,7 @@ function OutlinedField({
 export function OutlinedInput({ id, label, className, ...props }: FloatingInputProps) {
   return (
     <OutlinedField id={id} label={label} className={className}>
-      <Input id={id} variant="outlined" {...props} />
+      <Input id={id} variant={props.type === "file" ? "file" : "outlined"} {...props} />
     </OutlinedField>
   );
 }

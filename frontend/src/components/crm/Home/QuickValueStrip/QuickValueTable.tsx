@@ -1,8 +1,10 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { Bookmark, CreditCard, EllipsisVertical, Pencil, Plus, ScanLine, Share2, Trash2 } from "lucide-react";
-import DeleteConfirmationDialog from "@/components/common/DeleteConfirmationDialog";
+import { Bookmark, CreditCard, Plus, ScanLine, Share2 } from "lucide-react";
+import DeleteConfirmationDialog from "@/components/common/DeleteConfirmationDialog/DeleteConfirmationDialog";
+import ViewDataDialog from "@/components/common/ViewDataDialog/ViewDataDialog";
+import TableActionMenu from "@/components/common/TableActionMenu/TableActionMenu";
 import Table, { type TableColumn } from "@/components/common/Table/Table";
 import { benefits } from "@/content/LandingPanel/Home/quickValueStrip";
 import QuickValueFormDialog, { type Benefit } from "./QuickValueFormDialog";
@@ -62,6 +64,7 @@ export default function QuickValueTable() {
   );
   const nextId = useRef(1);
   const [editing, setEditing] = useState<Row | "new" | null>(null);
+  const [viewing, setViewing] = useState<Row | null>(null);
   const [pendingDelete, setPendingDelete] = useState<Row | null>(null);
 
   const actions: TableColumn<Row> = {
@@ -70,46 +73,12 @@ export default function QuickValueTable() {
     align: "center",
     className: "w-24",
     render: (row) => (
-      <>
-        <button
-          type="button"
-          aria-label={`Actions for ${row.label}`}
-          popoverTarget={`actions-${row.id}`}
-          className="inline-grid size-9 cursor-pointer place-items-center rounded-lg text-navy hover:bg-paper focus-visible:outline-2"
-        >
-          <EllipsisVertical size={19} aria-hidden="true" />
-        </button>
-        <div
-          id={`actions-${row.id}`}
-          popover="auto"
-          className="fixed inset-auto m-0 w-36 rounded-xl border border-navy/10 bg-white p-1.5 text-left text-sm text-navy shadow-lg [position-area:bottom_span-left] [position-try-fallbacks:flip-block]"
-        >
-          <button
-            type="button"
-            aria-haspopup="dialog"
-            onClick={(event) => {
-              event.currentTarget.parentElement?.hidePopover();
-              setEditing(row);
-            }}
-            className="flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-3 py-2 hover:bg-paper"
-          >
-            <Pencil size={15} aria-hidden="true" />
-            Edit
-          </button>
-          <button
-            type="button"
-            aria-haspopup="dialog"
-            onClick={(event) => {
-              event.currentTarget.parentElement?.hidePopover();
-              setPendingDelete(row);
-            }}
-            className="flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-3 py-2 text-red-600 hover:bg-red-50"
-          >
-            <Trash2 size={15} aria-hidden="true" />
-            Delete
-          </button>
-        </div>
-      </>
+      <TableActionMenu
+        label={row.label}
+        onView={() => setViewing(row)}
+        onEdit={() => setEditing(row)}
+        onDelete={() => setPendingDelete(row)}
+      />
     ),
   };
 
@@ -123,6 +92,23 @@ export default function QuickValueTable() {
         rowKey={(row) => row.id}
         minWidthClass="min-w-full"
       />
+      {viewing && (
+        <ViewDataDialog
+          title="Benefit details"
+          fields={{
+            "#": rows.indexOf(viewing) + 1,
+            Label: viewing.label,
+            Icon: (
+              <span className="inline-flex items-center gap-2">
+                <viewing.icon.Icon size={24} aria-hidden="true" />
+                {viewing.icon.name}
+              </span>
+            ),
+          }}
+          onAdd={() => setEditing("new")}
+          onClose={() => setViewing(null)}
+        />
+      )}
       {pendingDelete && (
         <DeleteConfirmationDialog
           title="Delete benefit?"

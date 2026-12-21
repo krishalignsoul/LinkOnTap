@@ -1,11 +1,9 @@
-"use client";
-
 import Image from "next/image";
-import { useState } from "react";
-import Button from "@/components/common/Button/Button";
+import { ButtonLink } from "@/components/common/Button/Button";
 import Card from "@/components/common/Card/Card";
 import Container from "@/components/common/Container/Container";
 import { ASSETS } from "@/constants/assets";
+import { LANDING_ROUTES } from "@/constants/routes";
 import { features } from "@/content/LandingPanel/Home/coreFeatures";
 
 const cards = [
@@ -32,8 +30,6 @@ const cards = [
 ];
 
 export default function CoreFeatures() {
-  const [open, setOpen] = useState(false);
-
   return (
     <section
       id="features"
@@ -42,38 +38,15 @@ export default function CoreFeatures() {
     >
       <Container className="mb-[clamp(20px,2.5vw,32px)] flex flex-wrap items-center justify-between gap-3">
         <h2 id="features-heading" className="mb-0 text-left">{features.heading}</h2>
-        <Button
+        <ButtonLink
+          href={LANDING_ROUTES.features}
           variant="secondary"
-          className="group gap-2 px-3"
-          aria-expanded={open}
-          aria-controls="features-all"
-          onClick={() => setOpen(!open)}
-          rightIcon={
-            <span
-              aria-hidden
-              className="text-[18px] transition-transform duration-200 group-aria-expanded:rotate-90"
-            >
-              →
-            </span>
-          }
+          className="gap-2 px-3"
+          rightIcon={<span aria-hidden className="text-[18px]">→</span>}
         >
           {features.explore}
-        </Button>
+        </ButtonLink>
       </Container>
-      {open && (
-        <Container>
-          <Card id="features-all" variant="paper" size="lg" width="full" radius="lg" className="mb-6 grid gap-6 md:grid-cols-3">
-            {features.groups.map(group => (
-              <div key={group.title}>
-                <h3 className="mb-3 text-lg text-navy">{group.title}</h3>
-                <ul className="list-disc space-y-2 pl-5 text-sm marker:text-sky">
-                  {group.items.map(item => <li key={item}>{item}</li>)}
-                </ul>
-              </div>
-            ))}
-          </Card>
-        </Container>
-      )}
       <Container className="grid grid-cols-3 gap-[clamp(4px,1.5vw,16px)] max-[960px]:grid-cols-1">
         {cards.map(({ id, image, artClass, title, description }) => (
           <Card

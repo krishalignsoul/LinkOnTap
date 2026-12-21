@@ -13,9 +13,4 @@ export const features = {
     description: "Let people save your details in one tap.",
   },
   explore: "Explore All Features",
-  groups: [
-    { title: "Capture", items: ["Paper card scanning", "Digital contact storage"] },
-    { title: "Organise", items: ["Custom labels", "Bookmarks", "Contact notes"] },
-    { title: "Share", items: ["Personal and business profiles", "QR codes and links", "Browser preview", "One-tap contact saving"] },
-  ],
 };
