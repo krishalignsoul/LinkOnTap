@@ -16,6 +16,7 @@ export const CRM_ROUTES = {
   login: "/crm/login",
   verifyOtp: "/crm/verify-otp",
   dashboard: "/crm/dashboard",
+  home: "/crm/home",
 } as const;
 
 /** Backwards-compatible alias for existing LandingPanel imports. */

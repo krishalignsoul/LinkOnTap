@@ -2,12 +2,13 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LayoutDashboard, LogOut, X } from "lucide-react";
+import { Home, LayoutDashboard, LogOut, X } from "lucide-react";
 import { CRM_ROUTES } from "@/constants/routes";
 import { crmLayoutContent } from "@/content/crm/layout";
 
 const navIcons = {
   overview: LayoutDashboard,
+  home: Home,
 } as const;
 
 export interface CrmSidebarProps {

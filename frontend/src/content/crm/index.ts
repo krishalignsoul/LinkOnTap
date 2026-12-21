@@ -11,6 +11,11 @@ export const crmNavigation = [
     label: "Overview",
     href: CRM_ROUTES.dashboard,
   },
+  {
+    id: "home",
+    label: "Home",
+    href: CRM_ROUTES.home,
+  },
 ] as const;
 
 export const crmDefaultUser = {
