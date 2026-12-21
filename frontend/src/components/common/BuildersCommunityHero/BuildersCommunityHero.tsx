@@ -325,7 +325,7 @@ export default function CommunityOrbit({
       </div>
 
       {tags.length > 0 && (
-        <div className="mx-auto mt-[35px] flex max-w-[1040px] flex-wrap justify-center gap-3 px-4">
+        <div className="mx-auto mt-[35px] grid max-w-[1040px] grid-cols-2 gap-2.5 px-4 sm:flex sm:flex-wrap sm:justify-center sm:gap-3">
           {tags.map((t, i) => {
             const Tag = (t.href ? motion.a : motion.button) as typeof motion.a;
             return (
@@ -339,12 +339,12 @@ export default function CommunityOrbit({
                 transition={{ duration: 0.5, delay: 1.6 + i * 0.08, ease: [0.22, 1, 0.36, 1] }}
                 whileHover={{ y: -2 }}
                 whileTap={{ y: 0 }}
-                className="group flex h-10 items-center gap-2.5 rounded-full border border-navy/10 bg-white pl-1.5 pr-4 text-[14px] font-medium text-navy shadow-[0_1px_2px_rgba(0,0,0,0.04),inset_0_1px_0_rgba(255,255,255,0.8)] transition-all duration-200 hover:border-black/[0.14] hover:shadow-[0_6px_16px_-6px_rgba(0,0,0,0.18)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2e7d3e]/40 active:shadow-none"
+                className="group flex min-h-10 items-center justify-start gap-2 rounded-full border border-navy/10 bg-white px-1.5 py-1.5 pr-3 text-left text-[12px] font-medium leading-tight text-navy shadow-[0_1px_2px_rgba(0,0,0,0.04),inset_0_1px_0_rgba(255,255,255,0.8)] transition-all duration-200 hover:border-black/[0.14] hover:shadow-[0_6px_16px_-6px_rgba(0,0,0,0.18)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2e7d3e]/40 active:shadow-none sm:h-10 sm:gap-2.5 sm:py-0 sm:pr-4 sm:text-[14px]"
               >
                 <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-paper text-navy transition-colors group-hover:bg-navy group-hover:text-white [&>svg]:h-[15px] [&>svg]:w-[15px]">
                   {t.icon}
                 </span>
-                {t.label}
+                <span>{t.label}</span>
               </Tag>
             );
           })}

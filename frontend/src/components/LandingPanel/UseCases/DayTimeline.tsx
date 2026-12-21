@@ -1,6 +1,6 @@
 "use client";
 
-import Timeline, { type TimelineMilestone } from "@/components/ui/timeline";
+import Timeline, { type TimelineMilestone } from "@/components/common/Timeline/Timeline";
 import { dayTimelineContent } from "@/content/LandingPanel/UseCases/dayTimeline";
 
 const [morning, afternoon, evening] = dayTimelineContent.steps;

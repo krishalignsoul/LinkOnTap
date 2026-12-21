@@ -1,7 +1,7 @@
 "use client";
 
 import Container from "@/components/common/Container/Container";
-import { FigmaBrandHero } from "@/components/ui/figma-brand-hero";
+import { FigmaBrandHero } from "@/components/common/FigmaBrandHero/FigmaBrandHero";
 import { useCasesHero } from "@/content/LandingPanel/UseCases/hero";
 import DownloadButton from "../layout/DownloadButton";
 

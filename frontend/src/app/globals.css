@@ -107,8 +107,8 @@
    ANIMATIONS & SCROLL MECHANICS
    ================================================== */
 
-/* Header curved corner mask over the sticky home hero */
-header:has(~ #home)::after {
+/* Header curved corner mask across all pages */
+header::after {
   --corner: clamp(20px, 3vw, 60px);
   content: "";
   position: absolute;
@@ -630,4 +630,68 @@ header:has(~ #home)::after {
   @media (max-width: 760px) {
     .mv-panel { --line: calc(var(--height) * 0.32); }
   }
+}
+
+/*
+ * From Uiverse.io by Satwinder04 - https://uiverse.io/Satwinder04/pink-bat-77
+ * MIT License, Copyright (c) Satwinder04 (Satwinder Singh)
+ * Scoped and adapted to LinkOnTap theme tokens.
+ */
+.lot-float-field {
+  position: relative;
+  width: 100%;
+}
+
+.lot-float-control {
+  display: block;
+  width: 100%;
+  border: 0;
+  border-bottom: 2px solid color-mix(in srgb, var(--color-navy) 22%, transparent);
+  padding: 6px 0 10px;
+  background-color: transparent;
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  outline: none;
+}
+
+.lot-float-label {
+  position: absolute;
+  top: 6px;
+  left: 0;
+  color: color-mix(in srgb, var(--color-ink) 50%, transparent);
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  pointer-events: none;
+}
+
+.lot-float-control:focus ~ .lot-float-label,
+.lot-float-control:valid ~ .lot-float-label,
+.lot-float-control[data-filled="true"] ~ .lot-float-label {
+  top: -18px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-navy);
+}
+
+.lot-float-underline {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  width: 100%;
+  background-color: var(--color-navy);
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+  pointer-events: none;
+}
+
+.lot-float-control:focus ~ .lot-float-underline,
+.lot-float-control:valid ~ .lot-float-underline,
+.lot-float-control[data-filled="true"] ~ .lot-float-underline {
+  transform: scaleX(1);
 }

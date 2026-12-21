@@ -1,4 +1,4 @@
-import { MarqueeLogoScroller } from "@/components/ui/marquee-logo-scroller";
+import { MarqueeLogoScroller } from "@/components/common/MarqueeLogoScroller/MarqueeLogoScroller";
 import { sharing } from "@/content/LandingPanel/Features/sharing";
 
 const brandColors: Record<string, string> = {

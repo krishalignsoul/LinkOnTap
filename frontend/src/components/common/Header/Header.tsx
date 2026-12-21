@@ -1,18 +1,17 @@
 "use client";
 
 import React, { useRef, useState } from "react";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Container, { type ContainerSize } from "@/components/common/Container/Container";
-import Navbar, {
-  type NavItem,
-  type NavbarSize,
-  type NavbarVariant,
-} from "@/components/common/Navbar/Navbar";
 import { themeConfig } from "@/config/theme.config";
 import { cn } from "@/lib/utils";
 
+export type NavItem = readonly [label: string, href: string];
 export type HeaderVariant = "navy" | "paper" | "ivory" | "white";
 export type HeaderSize = "sm" | "md" | "lg";
+export type NavbarVariant = HeaderVariant;
+export type NavbarSize = "sm" | "md" | "lg";
 
 export interface HeaderProps extends React.HTMLAttributes<HTMLElement> {
   variant?: HeaderVariant;
@@ -22,13 +21,42 @@ export interface HeaderProps extends React.HTMLAttributes<HTMLElement> {
   navSize?: NavbarSize;
   actions?: React.ReactNode;
   containerSize?: ContainerSize;
+  ariaLabel?: string;
+  navId?: string;
 }
 
-const variantStyles: Record<HeaderVariant, string> = {
-  navy: "[--header-bg:var(--color-navy)] bg-navy text-paper [&_.brand]:text-paper",
-  paper: "[--header-bg:var(--color-paper)] bg-paper text-ink [&_.brand]:text-navy",
-  ivory: "[--header-bg:var(--color-ivory)] bg-ivory text-ink [&_.brand]:text-navy",
-  white: "[--header-bg:var(--color-white)] bg-white text-ink [&_.brand]:text-navy",
+const variantStyles: Record<
+  HeaderVariant,
+  { header: string; nav: string; link: string; active: string; toggle: string }
+> = {
+  navy: {
+    header: "[--header-bg:var(--color-navy)] bg-navy text-paper [&_.brand]:text-paper",
+    nav: "max-[960px]:bg-navy max-[960px]:text-paper",
+    link: "text-paper hover:underline underline-offset-[5px]",
+    active: "text-white underline underline-offset-[5px]",
+    toggle: "text-paper",
+  },
+  paper: {
+    header: "[--header-bg:var(--color-paper)] bg-paper text-ink [&_.brand]:text-navy",
+    nav: "max-[960px]:bg-paper max-[960px]:text-ink",
+    link: "text-ink hover:underline underline-offset-[5px]",
+    active: "text-navy underline underline-offset-[5px]",
+    toggle: "text-navy",
+  },
+  ivory: {
+    header: "[--header-bg:var(--color-ivory)] bg-ivory text-ink [&_.brand]:text-navy",
+    nav: "max-[960px]:bg-ivory max-[960px]:text-ink",
+    link: "text-ink hover:underline underline-offset-[5px]",
+    active: "text-navy underline underline-offset-[5px]",
+    toggle: "text-navy",
+  },
+  white: {
+    header: "[--header-bg:var(--color-white)] bg-white text-ink [&_.brand]:text-navy",
+    nav: "max-[960px]:bg-white max-[960px]:text-ink",
+    link: "text-ink hover:underline underline-offset-[5px]",
+    active: "text-navy underline underline-offset-[5px]",
+    toggle: "text-navy",
+  },
 };
 
 const sizeStyles: Record<HeaderSize, string> = {
@@ -37,14 +65,13 @@ const sizeStyles: Record<HeaderSize, string> = {
   lg: "h-20",
 };
 
-const navbarVariantMap: Record<HeaderVariant, NavbarVariant> = {
-  navy: "navy",
-  paper: "paper",
-  ivory: "ivory",
-  white: "white",
+const navSizeStyles: Record<NavbarSize, string> = {
+  sm: "gap-4 min-[961px]:gap-7 text-sm",
+  md: "gap-5 min-[961px]:gap-[clamp(22px,3vw,58px)] text-[length:var(--font-size-text-nav,15px)]",
+  lg: "gap-6 min-[961px]:gap-14 text-base",
 };
 
-/** Sticky site header controlled via variant, size, and containerSize props. */
+/** Sticky site header with built-in responsive navigation controlled via variant, size, and containerSize props. */
 export function Header({
   variant = themeConfig.defaultHeaderVariant,
   size = themeConfig.defaultHeaderSize,
@@ -53,6 +80,8 @@ export function Header({
   navSize = themeConfig.defaultNavbarSize,
   actions,
   containerSize = themeConfig.defaultContainerSize,
+  ariaLabel = "Main",
+  navId = "links",
   className,
   children,
   ...props
@@ -60,14 +89,11 @@ export function Header({
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
+  const styles = variantStyles[variant];
 
   return (
     <header
-      className={cn(
-        "sticky top-0 z-5",
-        variantStyles[variant],
-        className
-      )}
+      className={cn("sticky top-0 z-50", styles.header, className)}
       onClick={event => {
         if (open && (event.target as HTMLElement).closest("a")) setOpen(false);
       }}
@@ -92,16 +118,51 @@ export function Header({
       >
         {brand}
         {navigation.length > 0 && (
-          <Navbar
-            items={navigation}
-            currentPath={pathname}
-            open={open}
-            toggleRef={toggle}
-            variant={navbarVariantMap[variant]}
-            size={navSize}
-            onToggle={() => setOpen(prev => !prev)}
-            onNavigate={() => setOpen(false)}
-          />
+          <>
+            <button
+              type="button"
+              className={cn(
+                "min-[961px]:hidden order-1 cursor-pointer p-1",
+                styles.toggle
+              )}
+              ref={toggle}
+              aria-controls={navId}
+              aria-expanded={open}
+              aria-label="Toggle navigation"
+              onClick={() => setOpen(prev => !prev)}
+            >
+              <svg width="24" height="24" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                <path d={open ? "M4 4L20 20M20 4L4 20" : "M2 6H22M2 12H22M2 18H22"} />
+              </svg>
+            </button>
+            <nav
+              id={navId}
+              aria-label={ariaLabel}
+              className={cn(
+                "items-center font-[family-name:var(--font-body)] font-bold",
+                open
+                  ? "flex flex-col items-start absolute inset-x-0 top-full px-[4%] pt-4 pb-7"
+                  : "hidden min-[961px]:flex",
+                styles.nav,
+                navSizeStyles[navSize]
+              )}
+            >
+              {navigation.map(([label, href]) => {
+                const isActive = pathname === href;
+                return (
+                  <Link
+                    key={href}
+                    href={href}
+                    aria-current={isActive ? "page" : undefined}
+                    className={cn(styles.link, isActive && styles.active)}
+                    onClick={() => setOpen(false)}
+                  >
+                    {label}
+                  </Link>
+                );
+              })}
+            </nav>
+          </>
         )}
         {children}
         {actions}

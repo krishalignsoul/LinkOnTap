@@ -2,8 +2,7 @@ import type { ButtonSize, ButtonVariant } from "@/components/common/Button/Butto
 import type { CardRadius, CardVariant } from "@/components/common/Card/Card";
 import type { ContainerSize } from "@/components/common/Container/Container";
 import type { FooterSize, FooterVariant } from "@/components/common/Footer/Footer";
-import type { HeaderSize, HeaderVariant } from "@/components/common/Header/Header";
-import type { NavbarSize } from "@/components/common/Navbar/Navbar";
+import type { HeaderSize, HeaderVariant, NavbarSize } from "@/components/common/Header/Header";
 
 export interface ThemeConfig {
   defaultContainerSize: ContainerSize;
