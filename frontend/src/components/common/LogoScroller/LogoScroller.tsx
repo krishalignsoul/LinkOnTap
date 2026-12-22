@@ -7,15 +7,15 @@ interface Logo {
   description: string;
 }
 
-interface MarqueeLogoScrollerProps extends ComponentPropsWithoutRef<"section"> {
+interface LogoScrollerProps extends ComponentPropsWithoutRef<"section"> {
   title: string;
   description: string;
   logos: readonly Logo[];
   speed?: "normal" | "slow" | "fast";
 }
 
-export const MarqueeLogoScroller = forwardRef<HTMLElement, MarqueeLogoScrollerProps>(
-  function MarqueeLogoScroller(
+export const LogoScroller = forwardRef<HTMLElement, LogoScrollerProps>(
+  function LogoScroller(
     { title, description, logos, speed = "normal", children, className, ...props }, ref
   ) {
     return (

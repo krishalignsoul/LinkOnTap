@@ -4,14 +4,14 @@ import { useState, type ReactNode } from "react";
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 
-export interface FigmaHeroCursor {
+export interface HeroCursor {
   name: string;
   action: string;
   position?: "top-right" | "bottom-left";
   color?: "navy" | "sky";
 }
 
-export interface FigmaBrandHeroProps {
+export interface HighlightedTextHeroProps {
   /** Top pill label shown above the stacked display headline. */
   badge?: string;
   /** Accessible full headline rendered as screen-reader-only h1 when used as a hero. */
@@ -33,7 +33,7 @@ export interface FigmaBrandHeroProps {
   /** Label for the interactive bottom replay badge (set null to hide). */
   replayLabel?: string | null;
   /** Floating multiplayer Figma cursors. */
-  cursors?: readonly FigmaHeroCursor[];
+  cursors?: readonly HeroCursor[];
   /** Additional classes merged onto the outer hero canvas. */
   className?: string;
 }
@@ -45,7 +45,7 @@ const cornerHandlePositions = [
   "-bottom-1 -right-1",
 ] as const;
 
-export function FigmaBrandHero({
+export function HighlightedTextHero({
   badge,
   accessibleHeadline,
   topLines = [],
@@ -58,7 +58,7 @@ export function FigmaBrandHero({
   replayLabel = null,
   cursors = [],
   className,
-}: FigmaBrandHeroProps) {
+}: HighlightedTextHeroProps) {
   // State to trigger an instant re-render/replay of all animations on click
   const [animationKey, setAnimationKey] = useState(0);
   const [internalFilter, setInternalFilter] = useState<string>(
@@ -301,4 +301,4 @@ export function FigmaBrandHero({
   );
 }
 
-export default FigmaBrandHero;
+export default HighlightedTextHero;

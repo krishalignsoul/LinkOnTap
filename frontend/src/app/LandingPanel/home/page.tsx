@@ -15,10 +15,8 @@ export default function Home() {
         <HeroSection />
       </div>
       <QuickValueStrip />
-      <LiveDemo />
       <ProblemSolution />
       <CoreFeatures />
-      <HowItWorks />
       <ScreenGallery />
       <Testimonials />
       <MiniFAQ />

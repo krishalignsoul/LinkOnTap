@@ -18,8 +18,8 @@ export const hero = {
       description: "Share your digital business card with a single NFC tap. Let others access your contact details without downloading an app.",
     },
   ],
-  primary: "Download Free",
-  secondary: "Try Live Demo",
+  primary: "Order Card",
+  secondary: "Download App",
 };
 
 export const demo = {

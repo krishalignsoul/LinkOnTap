@@ -1,4 +1,5 @@
 import { QRCodeSVG } from "qrcode.react";
+import Timeline from "@/components/common/Timeline/Timeline";
 import { deepDives, meetingNote } from "@/content/LandingPanel/Features/featureDeepDives";
 import { demo, personalCard, vCard } from "@/content/LandingPanel/Home/hero";
 import ScannerPreview from "../Home/ScannerPreview";
@@ -68,52 +69,43 @@ export default function FeatureDeepDives() {
       aria-labelledby="dives-title"
     >
       <h2 id="dives-title" className="mb-[1.2em] text-center">Feature deep-dives</h2>
-      {deepDives.map(({ id, title, label, description }, index) => (
-        <article
-          key={id}
-          id={id}
-          className="group relative m-auto grid w-[min(100%,960px)] scroll-mt-8 grid-cols-[var(--axis)_minmax(0,1fr)] gap-x-[min(6vw,60px)] [--axis:min(15vw,164px)] before:absolute before:top-4 before:left-[var(--axis)] before:h-full before:w-px before:bg-[var(--rule)] before:content-[''] last:before:h-[calc(100%-16px)] max-[940px]:block max-[940px]:pl-[32px] max-[940px]:[--axis:6px] max-[940px]:[--indent:32px] max-[940px]:before:top-6 max-[940px]:last:before:h-[calc(100%-24px)] max-[700px]:pl-[24px] max-[700px]:[--indent:24px]"
-          aria-labelledby={`${id}-title`}
-        >
-          <div
-            className="sticky top-[calc(clamp(72px,5.6vw,94px)+32px)] mb-3 self-start pr-[22px] text-right text-[14px] font-medium text-[var(--muted)] after:absolute after:top-4 after:left-full after:size-3 after:-translate-x-1/2 after:-translate-y-1/2 after:rounded-full after:bg-navy after:shadow-[0_0_0_4px_var(--color-paper)] after:content-[''] max-[940px]:top-[clamp(72px,5.6vw,94px)] max-[940px]:z-[1] max-[940px]:flex max-[940px]:items-center max-[940px]:gap-[10px] max-[940px]:bg-white max-[940px]:py-2 max-[940px]:pr-0 max-[940px]:after:top-1/2 max-[940px]:after:left-[calc(var(--axis)-var(--indent))] max-[760px]:top-[66px]"
-            aria-hidden
-          >
-            <span className="mt-[2px] mr-0 mb-[10px] ml-auto block w-fit rounded-[6px] bg-navy px-3 py-1 font-bold text-white max-[940px]:my-[2px]">
-              {String(index + 1).padStart(2, "0")}
-            </span>
-            {label}
-          </div>
-          <div className="group-not-last:pb-[clamp(52px,6vw,92px)]">
-            <h3
-              id={`${id}-title`}
-              className="text-[length:var(--font-size-title-subsection,clamp(22px,2vw,30px))] leading-[1.2] tracking-[-0.035em] text-navy"
-            >
-              {title}
-            </h3>
-            <p className="mt-3 text-[length:var(--font-size-desc-lead,clamp(16px,1.2vw,18px))] leading-[1.6] text-[var(--muted)]">
-              {description}
-            </p>
-            <div
-              className="mt-[26px] mb-[6px] grid grid-cols-2 overflow-hidden rounded-[16px] text-navy max-[700px]:grid-cols-1"
-              aria-hidden
-            >
-              {previews[id].map((screen, sIdx) => (
-                <div
-                  key={screen.key}
-                  className={
-                    sIdx === 0
-                      ? "grid min-h-[clamp(260px,23vw,344px)] place-items-center bg-paper px-[8%] py-8 max-[700px]:min-h-[196px] max-[700px]:px-[5%] max-[700px]:py-6"
-                      : "grid min-h-[clamp(260px,23vw,344px)] place-items-center bg-[color-mix(in_srgb,var(--color-sky)_44%,var(--color-white))] px-[8%] py-8 max-[700px]:min-h-[196px] max-[700px]:px-[5%] max-[700px]:py-6"
-                  }
-                >
-                  {screen}
-                </div>
-              ))}
-            </div>
-          </div>
-        </article>
-      ))}
+      <Timeline
+        orientation="vertical"
+        items={deepDives.map(({ id, title, label, description }) => ({
+          id,
+          label,
+          content: (
+            <>
+              <h3
+                id={`${id}-title`}
+                className="text-[length:var(--font-size-title-subsection,clamp(22px,2vw,30px))] leading-[1.2] tracking-[-0.035em] text-navy"
+              >
+                {title}
+              </h3>
+              <p className="mt-3 text-[length:var(--font-size-desc-lead,clamp(16px,1.2vw,18px))] leading-[1.6] text-[var(--muted)]">
+                {description}
+              </p>
+              <div
+                className="mt-[26px] mb-[6px] grid grid-cols-2 overflow-hidden rounded-[16px] text-navy max-[700px]:grid-cols-1"
+                aria-hidden
+              >
+                {previews[id].map((screen, sIdx) => (
+                  <div
+                    key={screen.key}
+                    className={
+                      sIdx === 0
+                        ? "grid min-h-[clamp(260px,23vw,344px)] place-items-center bg-paper px-[8%] py-8 max-[700px]:min-h-[196px] max-[700px]:px-[5%] max-[700px]:py-6"
+                        : "grid min-h-[clamp(260px,23vw,344px)] place-items-center bg-[color-mix(in_srgb,var(--color-sky)_44%,var(--color-white))] px-[8%] py-8 max-[700px]:min-h-[196px] max-[700px]:px-[5%] max-[700px]:py-6"
+                    }
+                  >
+                    {screen}
+                  </div>
+                ))}
+              </div>
+            </>
+          ),
+        }))}
+      />
     </section>
   );
 }

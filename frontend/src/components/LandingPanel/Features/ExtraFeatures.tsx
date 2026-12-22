@@ -11,7 +11,7 @@ const gridAreaClasses = [
   "col-[1/2] row-[3/11] max-[820px]:col-auto max-[820px]:row-auto max-[820px]:aspect-[4/5] max-[480px]:aspect-square",
   "col-[2/3] row-[1/8] max-[820px]:col-auto max-[820px]:row-auto max-[820px]:aspect-[4/5] max-[480px]:aspect-square",
   "col-[2/3] row-[8/13] max-[820px]:col-auto max-[820px]:row-auto max-[820px]:aspect-[4/5] max-[480px]:aspect-square",
-  "col-[3/4] row-[5/13] max-[820px]:col-auto max-[820px]:row-auto max-[820px]:aspect-[4/5] max-[480px]:aspect-square",
+  "col-[3/4] row-[5/13] min-[821px]:top-4 max-[820px]:col-auto max-[820px]:row-auto max-[820px]:aspect-[4/5] max-[480px]:aspect-square",
 ] as const;
 
 export default function ExtraFeatures() {

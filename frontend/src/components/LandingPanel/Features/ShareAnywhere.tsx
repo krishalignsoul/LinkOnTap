@@ -1,4 +1,4 @@
-import { MarqueeLogoScroller } from "@/components/common/MarqueeLogoScroller/MarqueeLogoScroller";
+import { LogoScroller } from "@/components/common/LogoScroller/LogoScroller";
 import { sharing } from "@/content/LandingPanel/Features/sharing";
 
 const brandColors: Record<string, string> = {
@@ -12,7 +12,7 @@ const brandColors: Record<string, string> = {
 export default function ShareAnywhere() {
   return (
     <div className="bg-white pb-[clamp(32px,4vw,64px)]">
-      <MarqueeLogoScroller
+      <LogoScroller
         title={sharing.title}
         description={sharing.description}
         logos={sharing.apps.map(({ Icon, ...app }) => ({
@@ -33,7 +33,7 @@ export default function ShareAnywhere() {
             </li>
           ))}
         </ul>
-      </MarqueeLogoScroller>
+      </LogoScroller>
     </div>
   );
 }

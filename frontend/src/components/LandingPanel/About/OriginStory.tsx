@@ -15,7 +15,7 @@ import {
 import CommunityOrbit, {
   type OrbitItem,
   type OrbitTag,
-} from "@/components/common/BuildersCommunityHero/BuildersCommunityHero";
+} from "@/components/common/CommunityOrbit/CommunityOrbit";
 import { aboutOriginStory } from "@/content/LandingPanel/About/originStory";
 
 const items: OrbitItem[] = [

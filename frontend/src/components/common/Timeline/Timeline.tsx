@@ -3,6 +3,8 @@
 
 import {
   type CSSProperties,
+  type ReactNode,
+  useEffect,
   useLayoutEffect,
   useMemo,
   useRef,
@@ -70,7 +72,30 @@ export type TimelineMilestone = {
 
 type SplitTextInstance = InstanceType<typeof SplitText>;
 
-export type TimelineProps = {
+type AlternatingStep = {
+  title: string;
+  description: string;
+  image: string;
+};
+
+type AlternatingTimelineProps = {
+  orientation: "vertical";
+  variant: "alternating";
+  items: readonly AlternatingStep[];
+};
+
+type VerticalTimelineProps = {
+  variant?: "sticky";
+  orientation: "vertical";
+  items: readonly {
+    id: string;
+    label: string;
+    content: ReactNode;
+  }[];
+};
+
+type HorizontalTimelineProps = {
+  orientation?: "horizontal";
   title?: string;
   subtitle?: string;
   periodLabel?: string;
@@ -116,7 +141,41 @@ function usePrefersReducedMotion() {
   );
 }
 
-export default function Timeline({
+export type TimelineProps = HorizontalTimelineProps | VerticalTimelineProps | AlternatingTimelineProps;
+
+export default function Timeline(props: TimelineProps) {
+  if (props.orientation === "vertical") {
+    if (props.variant === "alternating") {
+      return <AlternatingTimeline {...props} />;
+    }
+
+    return props.items.map(({ id, label, content }, index) => (
+      <article
+        key={id}
+        id={id}
+        className="group relative m-auto grid w-[min(100%,960px)] scroll-mt-8 grid-cols-[var(--axis)_minmax(0,1fr)] gap-x-[min(6vw,60px)] [--axis:min(15vw,164px)] before:absolute before:top-4 before:left-[var(--axis)] before:h-full before:w-px before:bg-[var(--rule)] before:content-[''] last:before:h-[calc(100%-16px)] max-[940px]:block max-[940px]:pl-[32px] max-[940px]:[--axis:6px] max-[940px]:[--indent:32px] max-[940px]:before:top-6 max-[940px]:last:before:h-[calc(100%-24px)] max-[700px]:pl-[24px] max-[700px]:[--indent:24px]"
+        aria-labelledby={`${id}-title`}
+      >
+        <div
+          className="sticky top-[calc(clamp(72px,5.6vw,94px)+32px)] mb-3 self-start pr-[22px] text-right text-[14px] font-medium text-[var(--muted)] after:absolute after:top-4 after:left-full after:size-3 after:-translate-x-1/2 after:-translate-y-1/2 after:rounded-full after:bg-navy after:shadow-[0_0_0_4px_var(--color-paper)] after:content-[''] max-[940px]:top-[clamp(72px,5.6vw,94px)] max-[940px]:z-[1] max-[940px]:flex max-[940px]:items-center max-[940px]:gap-[10px] max-[940px]:bg-white max-[940px]:py-2 max-[940px]:pr-0 max-[940px]:after:top-1/2 max-[940px]:after:left-[calc(var(--axis)-var(--indent))] max-[760px]:top-[66px]"
+          aria-hidden
+        >
+          <span className="mt-[2px] mr-0 mb-[10px] ml-auto block w-fit rounded-[6px] bg-navy px-3 py-1 font-bold text-white max-[940px]:my-[2px]">
+            {String(index + 1).padStart(2, "0")}
+          </span>
+          {label}
+        </div>
+        <div className="group-not-last:pb-[clamp(52px,6vw,92px)]">
+          {content}
+        </div>
+      </article>
+    ));
+  }
+
+  return <HorizontalTimeline {...props} />;
+}
+
+function HorizontalTimeline({
   title = "",
   subtitle,
   periodLabel = "",
@@ -130,7 +189,7 @@ export default function Timeline({
   bottomItems = [],
   duration,
   scrollDuration = 1.2,
-}: TimelineProps) {
+}: HorizontalTimelineProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const wholeSliderRef = useRef<HTMLDivElement>(null);
   const reducedMotion = usePrefersReducedMotion();
@@ -581,5 +640,131 @@ export default function Timeline({
         </div>
       </div>
     </section>
+  );
+}
+
+function TimelineStep({ title, description, image, index }: AlternatingStep & { index: number }) {
+  return (
+    <li className="relative grid items-center gap-5 py-7 pl-14 md:grid-cols-2 md:gap-28 md:py-10 md:pl-0">
+      <span
+        aria-hidden
+        className="absolute top-1/2 left-5 z-10 grid size-10 -translate-1/2 place-items-center rounded-full border border-navy bg-white text-sm font-bold text-navy ring-8 ring-ivory motion-reduce:bg-navy motion-reduce:text-white md:left-1/2 md:size-12"
+      >
+        {String(index + 1).padStart(2, "0")}
+      </span>
+      <div
+        className={`relative aspect-[1.65] overflow-hidden rounded-[clamp(18px,2vw,32px)] bg-paper shadow-lg shadow-navy/10 motion-safe:opacity-0 ${index % 2 ? "md:order-last" : ""}`}
+      >
+        <Image src={image} alt="" fill sizes="(max-width: 767px) 85vw, (max-width: 1280px) 40vw, 550px" className="object-cover" />
+      </div>
+      <div className={`motion-safe:opacity-0 ${index % 2 ? "md:text-right" : ""}`}>
+        <h3 className="text-[clamp(24px,2.5vw,38px)] leading-tight tracking-[-0.04em] text-navy">{title}</h3>
+        <p className={`mt-3 max-w-[38ch] text-[clamp(16px,1.3vw,20px)] text-ink/80 ${index % 2 ? "md:ml-auto" : ""}`}>{description}</p>
+      </div>
+    </li>
+  );
+}
+
+function AlternatingTimeline({ items }: AlternatingTimelineProps) {
+  const list = useRef<HTMLOListElement>(null);
+  const fill = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const timeline = list.current;
+    const line = fill.current;
+    if (!timeline || !line) return;
+
+    const media = gsap.matchMedia();
+    media.add("(prefers-reduced-motion: no-preference)", () => {
+      const desktop = window.matchMedia("(min-width: 48rem)");
+      const colours = getComputedStyle(timeline);
+      const extend = gsap.to(line, { scaleY: 1, ease: "none", paused: true });
+      const steps = Array.from(timeline.querySelectorAll("li"), (row, index) => {
+        const [circle, image, text] = row.children;
+        const direction = index % 2 ? 1 : -1;
+        const reveal = gsap.timeline({ paused: true, defaults: { ease: "power2.out" } })
+          .fromTo(image, {
+            x: () => desktop.matches ? direction * 40 : 0,
+            y: () => desktop.matches ? 0 : 18,
+          }, { x: 0, y: 0, opacity: 1 }, 0)
+          .fromTo(text, {
+            x: () => desktop.matches ? -direction * 30 : 0,
+            y: () => desktop.matches ? 0 : 14,
+          }, { x: 0, y: 0, opacity: 1 }, 0);
+        const activate = gsap.to(circle, {
+          backgroundColor: colours.getPropertyValue("--color-navy").trim(),
+          color: colours.getPropertyValue("--color-white").trim(),
+          duration: 0.3,
+          ease: "power2.out",
+          paused: true,
+        });
+        return { row, reveal, activate, enteredFromAbove: false };
+      });
+
+      const advance = () => {
+        const bounds = timeline.getBoundingClientRect();
+        if (!bounds.height) return;
+        const progress = (window.innerHeight * 0.55 - bounds.top) / bounds.height;
+        extend.progress(gsap.utils.clamp(0, 1, progress));
+
+        const filled = progress * bounds.height;
+        let start = 0;
+        for (const step of steps) {
+          const { row, reveal, activate } = step;
+          const rect = row.getBoundingClientRect();
+          const end = rect.top - bounds.top + rect.height / 2;
+          if (filled >= end) {
+            activate.play();
+          } else {
+            activate.reverse();
+          }
+
+          // Only reset offscreen, so changing direction never fades a visible step.
+          if (rect.bottom <= 0 || rect.top >= window.innerHeight) {
+            step.enteredFromAbove = rect.bottom <= 0;
+            reveal.pause(0);
+          } else {
+            // Keep the original 50–80% segment timing on the way down.
+            const segment = (filled - start) / (end - start);
+            const entrance = step.enteredFromAbove
+              ? rect.bottom / (Math.min(rect.height, window.innerHeight) * 0.3)
+              : (segment - 0.5) / 0.3;
+            const current = reveal.progress();
+            if (entrance > current) {
+              reveal.progress(Math.min(entrance, 1));
+            } else if (current > 0 && current < 1 && entrance < current - 0.001) {
+              // Finish a partial reveal if scrolling reverses mid-entrance.
+              reveal.play();
+            }
+          }
+          start = end;
+        }
+      };
+
+      const observer = new ResizeObserver(advance);
+      observer.observe(timeline);
+      window.addEventListener("scroll", advance, { passive: true });
+      window.addEventListener("resize", advance);
+      advance();
+      return () => {
+        observer.disconnect();
+        window.removeEventListener("scroll", advance);
+        window.removeEventListener("resize", advance);
+      };
+    });
+    return () => media.revert();
+  }, []);
+
+  return (
+    <div className="relative">
+      <div aria-hidden className="absolute inset-y-0 left-5 w-0.5 -translate-x-1/2 bg-navy/15 md:left-1/2">
+        <div ref={fill} className="h-full origin-top bg-navy motion-safe:[transform:scaleY(0)]" />
+      </div>
+      <ol ref={list} className="relative">
+        {items.map((item, index) => (
+          <TimelineStep key={item.title} index={index} {...item} />
+        ))}
+      </ol>
+    </div>
   );
 }

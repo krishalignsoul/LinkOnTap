@@ -1,7 +1,7 @@
 "use client";
 
 import Container from "@/components/common/Container/Container";
-import { FigmaBrandHero } from "@/components/common/FigmaBrandHero/FigmaBrandHero";
+import { HighlightedTextHero } from "@/components/common/HighlightedTextHero/HighlightedTextHero";
 import { useCasesHero } from "@/content/LandingPanel/UseCases/hero";
 import DownloadButton from "../layout/DownloadButton";
 
@@ -12,7 +12,7 @@ export default function UseCasesHero() {
       aria-label="Use Cases Hero"
     >
       <Container>
-        <FigmaBrandHero
+        <HighlightedTextHero
           badge={useCasesHero.badge}
           accessibleHeadline={useCasesHero.accessibleHeadline}
           topLines={useCasesHero.topLines}
