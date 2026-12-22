@@ -2,6 +2,8 @@ export const LANDING_ROUTES = {
   home: "/",
   features: "/LandingPanel/features",
   nfcCard: "/LandingPanel/nfc-card",
+  digitalCards: "/LandingPanel/digital-cards",
+  cardScanner: "/LandingPanel/card-scanner",
   useCases: "/LandingPanel/use-cases",
   about: "/LandingPanel/about-us",
   support: "/LandingPanel/support",

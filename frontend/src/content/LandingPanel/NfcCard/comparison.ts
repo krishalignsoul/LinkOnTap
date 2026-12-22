@@ -1,28 +1,28 @@
 export const nfcComparison = {
   heading: "Paper or NFC?",
   description: "See how sharing your details changes when you carry one reusable card.",
-  paper: "Paper business card",
-  nfc: "LinkOnTap NFC card",
+  before: "Paper business card",
+  after: "LinkOnTap NFC card",
   rows: [
     {
-      paper: "Hand out a card at every introduction.",
-      nfc: "Tap a phone or share your QR code.",
+      before: "Hand out a card at every introduction.",
+      after: "Tap a phone or share your QR code.",
     },
     {
-      paper: "The recipient types your details into their phone.",
-      nfc: "They save your contact without installing an app.",
+      before: "The recipient types your details into their phone.",
+      after: "They save your contact without installing an app.",
     },
     {
-      paper: "Wait for printed cards to arrive.",
-      nfc: "Share your digital card as soon as you order.",
+      before: "Wait for printed cards to arrive.",
+      after: "Share your digital card as soon as you order.",
     },
     {
-      paper: "Carry a stack to every event.",
-      nfc: "Use the same card for every introduction.",
+      before: "Carry a stack to every event.",
+      after: "Use the same card for every introduction.",
     },
     {
-      paper: "Pay for another print run when you run out.",
-      nfc: "Pay once for your card, with no monthly fees.",
+      before: "Pay for another print run when you run out.",
+      after: "Pay once for your card, with no monthly fees.",
     },
   ],
   action: "Choose your card",

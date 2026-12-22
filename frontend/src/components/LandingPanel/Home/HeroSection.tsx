@@ -92,6 +92,10 @@ export default function HeroSection() {
     <section className="hero sticky top-[clamp(72px,5.6vw,94px)] flex min-h-[var(--hero-height)] items-center max-[760px]:top-[66px]">
       <Container>
         <div ref={copy} className="copy relative z-[1] w-[min(75%,920px)] pt-[40px] pb-[88px] [@media(min-width:560px)_and_(max-height:640px)_and_(orientation:landscape)]:pb-[48px]! max-[960px]:w-[56%] max-[960px]:portrait:w-full max-[960px]:portrait:pt-[clamp(14px,3.2dvh,40px)] max-[960px]:portrait:pb-[56px] max-[559px]:w-full max-[559px]:pt-[clamp(14px,3.2dvh,40px)] max-[559px]:pb-[56px]">
+          <span className="mb-[clamp(8px,1.8dvh,20px)] flex items-center text-sky/50 gap-[0.25em] text-[clamp(26px,3vw,42px)] leading-none font-semibold tracking-tight tabular-nums">
+            <span aria-hidden>{String(step + 1).padStart(2, "0")}.</span>
+            <span className="text font-semibold whitespace-nowrap text-sky/50">{hero.steps[step].title}</span>
+          </span>
           {/* Reserve the original copy height so the controls and mobile video stay fixed. */}
           <h1 className="grid text-[length:var(--font-size-title-hero-fallback,min(4.05vw,82px))] leading-[1.09] tracking-[-0.05em] text-navy min-[961px]:text-[length:var(--font-size-title-hero,min(3.7vw,8dvh,74px))] max-[960px]:text-[4.35vw] max-[960px]:portrait:text-[length:var(--font-size-title-hero-mobile,clamp(25px,8.2vw,46px))] max-[960px]:portrait:leading-[1.05] max-[960px]:portrait:tracking-[-0.045em] max-[559px]:text-[length:var(--font-size-title-hero-mobile,clamp(25px,8.2vw,46px))] max-[559px]:leading-[1.05] max-[559px]:tracking-[-0.045em]">
             <span aria-hidden className="invisible col-start-1 row-start-1">
@@ -116,10 +120,6 @@ export default function HeroSection() {
               </ButtonLink>
               <DownloadButton label={hero.secondary} variant="secondary" className="w-full px-2 @max-[340px]:text-xs" />
               <div ref={progress} aria-hidden className="hero-progress absolute top-[calc(100%+var(--progress-offset,42px))] left-0 mt-0! flex w-[96%] -translate-y-1/2 items-center gap-[8%] text-navy">
-                <span className="flex items-center gap-[0.25em] text-[clamp(26px,9cqw,42px)] leading-none font-extrabold tracking-tight tabular-nums">
-                  {String(step + 1).padStart(2, "0")}
-                  <span className="text-[0.72em] text-navy/45">/ {String(hero.steps.length).padStart(2, "0")}</span>
-                </span>
                 <div className="flex h-[6px] flex-1 gap-[6px]">
                   {hero.steps.map(({ start }, index) => (
                     <span key={start} className="flex-1 overflow-hidden rounded-full bg-navy/15">

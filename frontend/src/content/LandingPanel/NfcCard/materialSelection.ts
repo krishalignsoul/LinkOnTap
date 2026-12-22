@@ -1,12 +1,8 @@
 export const materialSelection = {
   heading: "Choose your card material",
-  badge: "Custom",
   popular: "Most Popular",
   pricePlaceholder: "£XX",
-  add: "Order a Card",
-  cart: "Cart",
-  empty: "Your cart is empty.",
-  subtotal: "Subtotal",
+  add: "Add to Cart",
   products: [
     {
       id: "pvc",

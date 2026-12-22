@@ -4,6 +4,8 @@ import { contact } from "./Home/liveDemo";
 import { miniFAQ } from "./Home/miniFAQ";
 
 export const download = {
+  title: "Download Free App",
+  close: "Close download options",
   heading: "A smarter way to share and remember every connection.",
   description: "Scan the QR code or tap below to download LinkOnTap for free.",
   pending: "Free downloads for iOS and Android are coming soon.",

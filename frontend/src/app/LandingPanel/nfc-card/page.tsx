@@ -4,7 +4,7 @@ import HowItWorks from "@/components/LandingPanel/NfcCard/HowItWorks";
 import MaterialSelection from "@/components/LandingPanel/NfcCard/MaterialSelection";
 import NfcCardFAQ from "@/components/LandingPanel/NfcCard/NfcCardFAQ";
 import NfcCardHero from "@/components/LandingPanel/NfcCard/NfcCardHero";
-import OrderCta from "@/components/LandingPanel/NfcCard/OrderCta";
+import NfcCardTestimonials from "@/components/LandingPanel/NfcCard/Testimonials";
 
 export const metadata = { title: "NFC Card | LinkOnTap" };
 
@@ -14,9 +14,9 @@ export default function NfcCardPage() {
       <NfcCardHero />
       <MaterialSelection />
       <Benefits />
-      <HowItWorks />
       <Comparison />
-      <OrderCta />
+      <HowItWorks />
+      <NfcCardTestimonials />
       <NfcCardFAQ />
     </main>
   );

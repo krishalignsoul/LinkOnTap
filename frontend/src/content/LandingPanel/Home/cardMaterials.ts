@@ -1,15 +1,8 @@
 export const cardMaterials = {
   heading: "Choose your card material",
-  badge: "Custom",
   popular: "Most Popular",
   pricePlaceholder: "£XX",
-  add: "Order a Card",
-  cart: "Cart",
-  closeCart: "Close cart",
-  removeOne: "Remove one",
-  addOne: "Add one",
-  empty: "Your cart is empty.",
-  subtotal: "Subtotal",
+  add: "Add to Cart",
   products: [
     {
       id: "pvc",

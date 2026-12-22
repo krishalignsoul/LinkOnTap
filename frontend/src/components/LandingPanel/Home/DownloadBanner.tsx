@@ -5,7 +5,7 @@ import { ASSETS } from "@/constants/assets";
 import { stores } from "@/content/LandingPanel";
 import { download } from "@/content/LandingPanel/footer";
 
-function StoreBadge({ platform }: { platform: keyof typeof stores }) {
+export function StoreBadge({ platform }: { platform: keyof typeof stores }) {
   const apple = platform === "ios";
   const url = stores[platform];
   const badge = (

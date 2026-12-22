@@ -1,12 +1,11 @@
-import FAQ from "@/components/common/FAQ/FAQ";
+import ProductFAQ from "@/components/LandingPanel/ProductSections/ProductFAQ";
 import { nfcCardFAQ } from "@/content/LandingPanel/NfcCard/faq";
 
 export default function NfcCardFAQ() {
   return (
-    <FAQ
+    <ProductFAQ
       id="nfc-card"
-      heading={nfcCardFAQ.heading}
-      questions={nfcCardFAQ.questions}
+      content={nfcCardFAQ}
     />
   );
 }

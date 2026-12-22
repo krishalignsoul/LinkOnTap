@@ -4,8 +4,8 @@ export const featuresPath = ROUTES.features;
 
 export const navigation = [
   ["NFC Cards", ROUTES.nfcCard],
-  ["Digital Cards", `${ROUTES.features}#digital-cards`],
-  ["Card Scanner", `${ROUTES.features}#card-scanner`],
+  ["Digital Cards", ROUTES.digitalCards],
+  ["Card Scanner", ROUTES.cardScanner],
   ["About", ROUTES.about],
 ] as const;
 

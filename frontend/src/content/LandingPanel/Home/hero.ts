@@ -4,16 +4,19 @@ export const hero = {
   steps: [
     {
       start: 0,
+      title: "Card Scanner",
       headline: ["Scan any card.", "Capture every detail.", "Connect instantly."],
       description: "Scan a business card or QR code and turn it into a digital contact in seconds. No manual typing required.",
     },
     {
       start: 221 / 60,
+      title: "Contact Auto-Fill",
       headline: ["No more typing.", "Just accurate details.", "Ready to save."],
       description: "Automatically capture names, phone numbers, email addresses and websites. Keep all your contacts organised in one place.",
     },
     {
       start: 7391 / 600,
+      title: "NFC Sharing",
       headline: ["One simple tap.", "Share your identity.", "Make connections."],
       description: "Share your digital business card with a single NFC tap. Let others access your contact details without downloading an app.",
     },

@@ -3,6 +3,7 @@ import Container from "@/components/common/Container/Container";
 import { ASSETS } from "@/constants/assets";
 import { demo } from "@/content/LandingPanel/Home/hero";
 import { gallery } from "@/content/LandingPanel/Home/screenGallery";
+import { StoreBadge } from "./DownloadBanner";
 
 function Profile() {
   return (
@@ -100,6 +101,10 @@ export default function ScreenGallery() {
           <p className="mx-auto mt-5 max-w-[52ch] text-paper text-balance max-[640px]:text-[15px]">
             {gallery.subtitle}
           </p>
+          <div className="mt-6 flex flex-wrap justify-center gap-3 text-left max-[560px]:gap-[7px]">
+            <StoreBadge platform="ios" />
+            <StoreBadge platform="android" />
+          </div>
         </div>
         <div
           className={`${phoneFrameClass} right-[2%] bottom-[40%] rotate-7 max-[900px]:right-[2%] max-[640px]:right-[-85px] max-[640px]:bottom-[66%]`}

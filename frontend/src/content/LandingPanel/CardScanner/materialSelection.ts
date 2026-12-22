@@ -1,0 +1,40 @@
+export const materialSelection = {
+  heading: "Done scanning paper cards? Make yours one tap away.",
+  popular: "Most Popular",
+  pricePlaceholder: "£XX",
+  add: "Add to Cart",
+  products: [
+    {
+      id: "pvc",
+      name: "PVC Card",
+      price: null,
+      brand: "bisconti",
+      finish: "Smooth matte",
+      description: "Lightweight, smooth matte finish for everyday networking.",
+    },
+    {
+      id: "wooden",
+      name: "Wooden Card",
+      price: null,
+      brand: "MARÉO",
+      finish: "Natural wood",
+      description: "Natural, eco-conscious wood grain with a tactile feel.",
+    },
+    {
+      id: "metal",
+      name: "Metal Card",
+      price: null,
+      brand: "OFFSET",
+      finish: "Matte metal",
+      description: "Precision-engraved matte metal built to stand out.",
+    },
+    {
+      id: "platinum",
+      name: "Platinum Card",
+      price: null,
+      brand: "LUMEN",
+      finish: "Brushed platinum",
+      description: "Our flagship brushed luxury finish for maximum impact.",
+    },
+  ],
+} as const;
