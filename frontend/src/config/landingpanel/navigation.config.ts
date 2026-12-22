@@ -1,4 +1,5 @@
-import { navigation } from "@/content/LandingPanel";
+import { ROUTES } from "@/constants/routes";
+import { headerContent, navigation } from "@/content/LandingPanel";
 import { footer } from "@/content/LandingPanel/footer";
 
 /**
@@ -10,8 +11,9 @@ export const navigationConfig = navigation;
  * Header CTA button configuration.
  */
 export const headerCtaConfig = {
-  label: "Download App",
-  variant: "secondary",
+  label: headerContent.order,
+  href: `${ROUTES.nfcCard}#materials`,
+  variant: "primary",
   size: "sm",
 } as const;
 

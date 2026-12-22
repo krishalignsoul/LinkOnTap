@@ -19,6 +19,7 @@ export interface HeaderProps extends React.HTMLAttributes<HTMLElement> {
   brand?: React.ReactNode;
   navigation?: readonly NavItem[];
   navSize?: NavbarSize;
+  navigationEnd?: React.ReactNode;
   actions?: React.ReactNode;
   containerSize?: ContainerSize;
   ariaLabel?: string;
@@ -31,28 +32,28 @@ const variantStyles: Record<
 > = {
   navy: {
     header: "[--header-bg:var(--color-navy)] bg-navy text-paper [&_.brand]:text-paper",
-    nav: "max-[960px]:bg-navy max-[960px]:text-paper",
+    nav: "max-[961px]:bg-navy max-[961px]:text-paper",
     link: "text-paper hover:underline underline-offset-[5px]",
     active: "text-white underline underline-offset-[5px]",
     toggle: "text-paper",
   },
   paper: {
     header: "[--header-bg:var(--color-paper)] bg-paper text-ink [&_.brand]:text-navy",
-    nav: "max-[960px]:bg-paper max-[960px]:text-ink",
+    nav: "max-[961px]:bg-paper max-[961px]:text-ink",
     link: "text-ink hover:underline underline-offset-[5px]",
     active: "text-navy underline underline-offset-[5px]",
     toggle: "text-navy",
   },
   ivory: {
     header: "[--header-bg:var(--color-ivory)] bg-ivory text-ink [&_.brand]:text-navy",
-    nav: "max-[960px]:bg-ivory max-[960px]:text-ink",
+    nav: "max-[961px]:bg-ivory max-[961px]:text-ink",
     link: "text-ink hover:underline underline-offset-[5px]",
     active: "text-navy underline underline-offset-[5px]",
     toggle: "text-navy",
   },
   white: {
     header: "[--header-bg:var(--color-white)] bg-white text-ink [&_.brand]:text-navy",
-    nav: "max-[960px]:bg-white max-[960px]:text-ink",
+    nav: "max-[961px]:bg-white max-[961px]:text-ink",
     link: "text-ink hover:underline underline-offset-[5px]",
     active: "text-navy underline underline-offset-[5px]",
     toggle: "text-navy",
@@ -77,6 +78,7 @@ export function Header({
   size = themeConfig.defaultHeaderSize,
   brand,
   navigation = [],
+  navigationEnd,
   navSize = themeConfig.defaultNavbarSize,
   actions,
   containerSize = themeConfig.defaultContainerSize,
@@ -90,6 +92,21 @@ export function Header({
   const [open, setOpen] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
   const styles = variantStyles[variant];
+
+  React.useEffect(() => {
+    if (!open) return;
+    const desktop = window.matchMedia("(min-width: 961px)");
+    const close = () => setOpen(false);
+    const closeOutside = (event: PointerEvent) => {
+      if (!toggle.current?.closest("header")?.contains(event.target as Node)) close();
+    };
+    desktop.addEventListener("change", close);
+    document.addEventListener("pointerdown", closeOutside);
+    return () => {
+      desktop.removeEventListener("change", close);
+      document.removeEventListener("pointerdown", closeOutside);
+    };
+  }, [open]);
 
   return (
     <header
@@ -112,7 +129,7 @@ export function Header({
         size={containerSize}
         className={cn(
           "bar flex items-center justify-between gap-2.5 min-[761px]:gap-3.5 min-[961px]:gap-0",
-          "[&_.brand]:max-[960px]:mr-auto",
+          "[&_.brand]:max-[961px]:mr-auto",
           sizeStyles[size]
         )}
       >
@@ -141,7 +158,7 @@ export function Header({
               className={cn(
                 "items-center font-[family-name:var(--font-body)] font-bold",
                 open
-                  ? "flex flex-col items-start absolute inset-x-0 top-full px-[4%] pt-4 pb-7"
+                  ? "flex flex-col items-start absolute inset-x-0 top-full max-h-[calc(100dvh-72px)] overflow-y-auto overscroll-contain px-[6%] pt-4 pb-7 shadow-lg"
                   : "hidden min-[961px]:flex",
                 styles.nav,
                 navSizeStyles[navSize]
@@ -161,6 +178,7 @@ export function Header({
                   </Link>
                 );
               })}
+              {navigationEnd}
             </nav>
           </>
         )}
