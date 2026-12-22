@@ -4,15 +4,6 @@ import Container from "@/components/common/Container/Container";
 import { ASSETS } from "@/constants/assets";
 import { problemSolution } from "@/content/LandingPanel/Home/problemSolution";
 
-const icons = {
-  cards: "M2 13h6l2 3h4l2-3h6v8H2zM2 13l3-6h4m11 2 2 4M5 10 16 2l5 7-9 6M10 10l5-4m-3 6 4-3",
-  calendar: "M12 20H3V5h17v7M7 3v4m9-4v4M3 10h17M7 14h1m3 0h1M7 17h1M23 18a5 5 0 1 1-10 0 5 5 0 1 1 10 0M16.5 16.5a1.5 1.5 0 1 1 2.5 1.1l-1 .9m0 2v.1",
-  keyboard: "M12 6V4h4V2M6 18H2V6h20v12h-4M5 9h1m3 0h1m3 0h1m3 0h1M5 12h1m11 0h1M9 22l-3-6 3 1v-4a1.5 1.5 0 0 1 3 0v5m3 4 3-6-3 1v-4a1.5 1.5 0 0 0-3 0",
-  camera: "M2 7V2h5m10 0h5v5M2 17v5h5m10 0h5v-5M5 9h4l1-2h4l1 2h4v9H5zM15 13a3 3 0 1 1-6 0 3 3 0 1 1 6 0",
-  tag: "M10 20 2 12 12 2h9v8M17 6a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0M12 12h10v7l-3 3h-7zM15 15h4m-4 3h2",
-  qr: "M2 2h8v8H2zM14 2h8v8h-8zM2 14h8v8H2zM5 5h2v2H5zM17 5h2v2h-2zM5 17h2v2H5zM14 14h3v3h5v5h-3m-5 0v-4m8-4h-1",
-};
-
 function ComparisonCard({ variant }: { variant: "before" | "after" }) {
   const { title, items } = problemSolution[variant];
   const isAfter = variant === "after";
@@ -39,20 +30,14 @@ function ComparisonCard({ variant }: { variant: "before" | "after" }) {
             key={icon}
             className="flex items-center gap-[clamp(12px,1.4vw,22px)] py-5 text-[length:var(--font-size-text-list,clamp(14px,1.15vw,16px))] leading-[1.5] font-medium"
           >
-            <svg
-              width="40"
-              height="40"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.15"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden
-              className="shrink-0 text-navy max-[760px]:w-[32px]"
-            >
-              <path d={icons[icon]} />
-            </svg>
+            <Image
+              src={ASSETS.icons.comparison[icon]}
+              alt=""
+              width={40}
+              height={40}
+              unoptimized
+              className="size-10 shrink-0 object-contain max-[760px]:size-8"
+            />
             {text}
           </li>
         ))}

@@ -7,7 +7,7 @@ import DownloadButton from "../layout/DownloadButton";
 export default function FeaturesHero() {
   return (
     <section
-      className="bg-ivory py-[clamp(40px,5vw,88px)]"
+      className="bg-white py-[clamp(40px,5vw,88px)]"
       aria-labelledby="feature-hero-title"
     >
       <Container className="grid grid-cols-2 items-center gap-[clamp(40px,6vw,110px)] max-[760px]:grid-cols-1 max-[760px]:gap-[32px]">

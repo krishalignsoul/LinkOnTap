@@ -81,7 +81,7 @@ export default function SupportHero() {
   return (
     <section
       aria-labelledby="support-hero-heading"
-      className="flex min-h-[calc(100svh-clamp(72px,5.6vw,94px))] flex-col justify-center bg-paper py-[clamp(40px,5svh,72px)] text-navy"
+      className="flex min-h-[calc(100svh-clamp(72px,5.6vw,94px))] flex-col justify-center bg-white py-[clamp(40px,5svh,72px)] text-navy"
     >
       <Container>
         {/* Header block (left-aligned) */}

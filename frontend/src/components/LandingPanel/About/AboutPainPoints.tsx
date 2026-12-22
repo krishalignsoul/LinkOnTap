@@ -13,7 +13,7 @@ export default function AboutPainPoints() {
   return (
     <section
       aria-labelledby="about-pain-points-heading"
-      className="flex min-h-[calc(100svh-clamp(72px,5.6vw,94px))] flex-col justify-center bg-paper py-[clamp(28px,4svh,56px)] text-navy"
+      className="flex min-h-[calc(100svh-clamp(72px,5.6vw,94px))] flex-col justify-center bg-white py-[clamp(28px,4svh,56px)] text-navy"
     >
       <Container>
         <div className="grid grid-cols-[2fr_1fr] items-center gap-[5%] max-[760px]:grid-cols-1 max-[760px]:gap-6">

@@ -8,20 +8,11 @@ function subscribe(update: () => void) {
   return () => media.removeEventListener("change", update);
 }
 
-function scrollRange(section: HTMLElement) {
-  const { top, height } = section.getBoundingClientRect();
-  return { top, length: Math.max(1, height - window.innerHeight) };
-}
-
-function stepPosition(section: HTMLElement, count: number) {
-  const { top, length } = scrollRange(section);
-  return Math.min(1, Math.max(0, -top / length)) * (count - 1);
-}
-
 export function useStepShowcase(count: number) {
   const animated = useSyncExternalStore(subscribe, matches, () => false);
   const section = useRef<HTMLElement>(null);
   const stage = useRef<HTMLDivElement>(null);
+  const navigate = useRef<(index: number) => void>(null);
   const [active, setActive] = useState(0);
 
   useEffect(() => {
@@ -31,14 +22,31 @@ export function useStepShowcase(count: number) {
 
     const cards = Array.from(deck.querySelectorAll<HTMLElement>("[data-preview]"));
     const shades = cards.map(card => card.querySelector<HTMLElement>("[data-shade]")!);
-    let target = Math.round(stepPosition(root, count));
-    let lead = target;
-    let follow = target;
+    const inner = deck.parentElement;
+    if (!inner || count < 2) return;
+
+    const range = () => {
+      const offset = parseFloat(getComputedStyle(inner).top) || 0;
+      const { top, height } = root.getBoundingClientRect();
+      const length = Math.max(1, height - inner.offsetHeight);
+      const start = top - offset;
+      return { top, start, end: start + length, length };
+    };
+
+    function currentStep() {
+      const { start, length } = range();
+      return Math.round(Math.min(1, Math.max(0, -start / length)) * (count - 1));
+    }
+
+    let target = currentStep();
     let position = target;
     let selected = -1;
     let frame = 0;
-    let previous = 0;
-    let measure = false;
+    let queued = 0;
+    let lastWheel = -Infinity;
+    let lastDirection = 0;
+    let touch: Touch | null = null;
+    let swiped = false;
 
     function draw() {
       cards.forEach((card, index) => {
@@ -56,63 +64,114 @@ export function useStepShowcase(count: number) {
       }
     }
 
-    const tick = (now: number) => {
-      frame = 0;
-      if (measure) {
-        measure = false;
-        const progress = stepPosition(root, count);
-        // Cross the midpoint decisively before changing direction. A pause
-        // or small trackpad fluctuation must not roll the card back.
-        if (Math.abs(progress - target) > .54) target = Math.round(progress);
-      }
-
-      if (position === target && lead === target && follow === target) return;
-
-      // Three successive low-pass filters ease both ends of the turn.
-      // Keep their state on reversals so rapid input preserves momentum.
-      const elapsed = Math.max(0, Math.min(50, now - previous));
-      previous = now;
-      const blend = 1 - Math.exp(-elapsed / 105);
-      lead += (target - lead) * blend;
-      follow += (lead - follow) * blend;
-      position += (follow - position) * blend;
-
-      const remaining = Math.max(
-        Math.abs(lead - target),
-        Math.abs(follow - target),
-        Math.abs(position - target),
-      );
-      if (remaining < .0008) {
-        lead = follow = position = target;
-      } else {
-        frame = requestAnimationFrame(tick);
-      }
-      draw();
-    };
-
-    const update = () => {
-      measure = true;
-      if (!frame) {
-        previous = performance.now();
-        frame = requestAnimationFrame(tick);
-      }
-    };
-
-    draw();
-    window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
-    return () => {
+    function turn(index: number) {
+      if (index === target) return;
       cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
+      target = index;
+      const from = position;
+      const start = performance.now();
+
+      const tick = (now: number) => {
+        const progress = Math.min(1, Math.max(0, (now - start) / 720));
+        const eased = 1 - (1 - progress) ** 3 * (1 + 3 * progress);
+        position = from + (target - from) * eased;
+        draw();
+        if (progress < 1) {
+          frame = requestAnimationFrame(tick);
+        } else {
+          frame = 0;
+          if (queued) snap(target + queued);
+        }
+      };
+      frame = requestAnimationFrame(tick);
+    }
+
+    function snap(index: number) {
+      queued = 0;
+      const { start, length } = range();
+      const top = window.scrollY + start + length * index / (count - 1);
+      window.scrollTo({ top, behavior: "instant" });
+      turn(index);
+    }
+
+    function advance(direction: number) {
+      const next = target + direction;
+      if (next < 0 || next >= count) return false;
+      if (frame) queued = direction;
+      else snap(next);
+      return true;
+    }
+
+    function pinned() {
+      const { top, start, end } = range();
+      const header = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+      return (start <= 1 || top <= header + 1) && end >= -1;
+    }
+
+    const onWheel = (event: WheelEvent) => {
+      if (!event.cancelable || event.ctrlKey || event.shiftKey || Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
+      const direction = Math.sign(event.deltaY);
+      const continuing = event.timeStamp - lastWheel < 180 &&
+        (direction === lastDirection || Math.abs(event.deltaY) < 4);
+
+      if (!pinned()) {
+        const { start, end } = range();
+        const distance = direction > 0 ? start : -end;
+        const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? window.innerHeight : 1;
+        if (distance <= 0 || distance > Math.abs(event.deltaY) * unit) return;
+        snap(direction > 0 ? 0 : count - 1);
+      } else if (!continuing && !advance(direction) && !frame) {
+        return;
+      }
+
+      // Only captured gestures suppress their momentum. Outward scrolling stays native.
+      event.preventDefault();
+      lastWheel = event.timeStamp;
+      if (!continuing) lastDirection = direction;
+    };
+
+    const onTouchStart = (event: TouchEvent) => {
+      touch = event.touches.length === 1 && pinned() ? event.touches[0] : null;
+      swiped = false;
+    };
+
+    const onTouchMove = (event: TouchEvent) => {
+      if (!touch || event.touches.length !== 1 || !event.cancelable) return;
+      if (swiped) {
+        event.preventDefault();
+        return;
+      }
+      const point = event.touches[0];
+      const delta = touch.clientY - point.clientY;
+      if (Math.abs(delta) <= Math.abs(touch.clientX - point.clientX)) return;
+      const direction = Math.sign(delta);
+      if (target + direction < 0 || target + direction >= count) return;
+      event.preventDefault();
+      if (Math.abs(delta) >= 16) swiped = advance(direction);
+    };
+
+    const sync = () => turn(currentStep());
+
+    navigate.current = snap;
+    draw();
+    root.addEventListener("wheel", onWheel, { passive: false });
+    root.addEventListener("touchstart", onTouchStart, { passive: true });
+    root.addEventListener("touchmove", onTouchMove, { passive: false });
+    window.addEventListener("scroll", sync, { passive: true });
+    window.addEventListener("resize", sync);
+    return () => {
+      navigate.current = null;
+      cancelAnimationFrame(frame);
+      root.removeEventListener("wheel", onWheel);
+      root.removeEventListener("touchstart", onTouchStart);
+      root.removeEventListener("touchmove", onTouchMove);
+      window.removeEventListener("scroll", sync);
+      window.removeEventListener("resize", sync);
     };
   }, [animated, count]);
 
   function select(index: number) {
-    const root = section.current;
-    if (!root) return;
-    const { top, length } = scrollRange(root);
-    window.scrollTo({ top: window.scrollY + top + length * index / (count - 1), behavior: "smooth" });
+    navigate.current?.(index);
   }
 
   return { animated, section, stage, active, select };

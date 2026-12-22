@@ -57,7 +57,7 @@ export default function CoreFeatures() {
             size="none"
             width="full"
             radius="md"
-            className="relative flex min-h-[clamp(230px,17.5vw,350px)] flex-col items-start justify-between gap-6 overflow-hidden border-border text-navy [container-type:inline-size] max-[960px]:min-h-[clamp(230px,52vw,400px)]"
+            className="relative flex min-h-[clamp(230px,17.5vw,350px)] flex-col items-start justify-between gap-6 overflow-hidden text-navy [container-type:inline-size] max-[960px]:min-h-[clamp(230px,52vw,400px)]"
           >
             <div className="mt-[6cqi] ml-[6cqi] w-[41%] text-left text-balance">
               <h3 className="text-[clamp(21px,6.9cqi,46px)] leading-[1.06] tracking-[-0.05em]">{title}</h3>
