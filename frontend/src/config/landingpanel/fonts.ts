@@ -33,7 +33,7 @@ export const fontConfig: FontConfig = {
   defaultBodyFont: baseFont,
   defaultTitleSize: "2xl",
   defaultMobileTitleSize: "xl",
-  defaultHeading1Size: "xl",
+  defaultHeading1Size: "lg",
   defaultHeading2Size: "lg",
   defaultHeading3Size: "md",
   defaultHeading4Size: "sm",

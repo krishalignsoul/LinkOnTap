@@ -18,8 +18,8 @@ function ComparisonCard({ variant }: { variant: "before" | "after" }) {
       <h3
         className={
           isAfter
-            ? "rounded-[24px] border border-transparent bg-[color-mix(in_srgb,var(--color-sky)_18%,var(--color-white))] px-[14px] py-[6px] text-h1 text-navy"
-            : "rounded-[24px] border border-navy/14 bg-paper px-[14px] py-[6px] text-h1 text-navy"
+            ? "rounded-[24px] border border-transparent bg-[color-mix(in_srgb,var(--color-sky)_18%,var(--color-white))] px-[14px] py-[6px] text-h2 text-navy"
+            : "rounded-[24px] border border-navy/14 bg-paper px-[14px] py-[6px] text-h2 text-navy"
         }
       >
         {title}
@@ -28,7 +28,7 @@ function ComparisonCard({ variant }: { variant: "before" | "after" }) {
         {items.map(([icon, text]) => (
           <li
             key={icon}
-            className="flex items-center gap-[clamp(12px,1.4vw,22px)] py-5 text-h2 leading-[1.5] font-medium"
+            className="flex items-center gap-[clamp(12px,1.4vw,22px)] py-5 text-h3 leading-[1.5] font-medium"
           >
             <Image
               src={ASSETS.icons.comparison[icon]}
