@@ -27,6 +27,70 @@
   --font-description: var(--font-family);
   --font-button: var(--font-family);
   --font-body: var(--font-family);
+
+  /* Typography scale presets */
+  --font-scale-xs: 0.85;
+  --font-scale-sm: 0.92;
+  --font-scale-md: 1;
+  --font-scale-lg: 1.12;
+  --font-scale-xl: 1.25;
+
+  /* Button sizes */
+  --font-size-button-sm: calc(var(--text-xs) * var(--button-scale));
+  --font-size-button-md: calc(var(--text-sm) * var(--button-scale));
+  --font-size-button-lg: calc(var(--text-md) * var(--button-scale));
+  --font-size-button-xl: calc(var(--text-md) * var(--button-scale));
+
+  /* Title sizes */
+  --font-size-title-hero: calc(min(3.7vw, 8dvh, 74px) * var(--title-scale));
+  --font-size-title-hero-fallback: calc(min(4.05vw, 82px) * var(--title-scale));
+  --font-size-title-hero-mobile: calc(clamp(25px, 8.2vw, 46px) * var(--title-scale));
+  --font-size-title-page-hero: calc(clamp(38px, 4.3vw, var(--text-7xl)) * var(--title-scale));
+  --font-size-title-page-hero-mobile: calc(clamp(32px, 8.5vw, 52px) * var(--title-scale));
+  --font-size-title-subpage-hero: calc(clamp(var(--text-4xl), 5vw, var(--text-7xl)) * var(--title-scale));
+  --font-size-title-section: calc(clamp(var(--text-4xl), 4vw, 64px) * var(--title-scale));
+  --font-size-title-section-compact: calc(clamp(var(--text-3xl), 3.2vw, 46px) * var(--title-scale));
+  --font-size-title-comparison: calc(clamp(var(--text-2xl), 3vw, 44px) * var(--title-scale));
+  --font-size-title-how: calc(clamp(34px, 4.2vw, var(--text-6xl)) * var(--title-scale));
+  --font-size-title-gallery: calc(clamp(32px, 3.65vw, 64px) * var(--title-scale));
+  --font-size-title-testimonials: calc(clamp(var(--text-4xl), 4vw, 64px) * var(--title-scale));
+  --font-size-title-faq: calc(clamp(32px, 3.8vw, 52px) * var(--title-scale));
+  --font-size-title-download: calc(clamp(var(--text-3xl), 3vw, 44px) * var(--title-scale));
+  --font-size-title-extra-features: calc(clamp(34px, 3.65vw, 52px) * var(--title-scale));
+  --font-size-title-modal: calc(var(--text-3xl) * var(--title-scale));
+  --font-size-title-brand: calc(28px * var(--title-scale));
+  --font-size-title-brand-mobile: calc(22px * var(--title-scale));
+  --font-size-title-card: calc(clamp(var(--text-lg), 1.45vw, 23px) * var(--title-scale));
+  --font-size-title-subsection: calc(clamp(22px, 2vw, var(--text-3xl)) * var(--title-scale));
+  --font-size-title-how-step: calc(clamp(22px, 1.9vw, var(--text-2xl)) * var(--title-scale));
+  --font-size-title-how-static: calc(var(--text-xl) * var(--title-scale));
+  --font-size-title-faq-question: calc(clamp(var(--text-lg), 1.8vw, 22px) * var(--title-scale));
+  --font-size-title-pill: calc(15px * var(--title-scale));
+
+  /* Description sizes */
+  --font-size-desc-hero: calc(clamp(17px, min(1.35vw, 3dvh), var(--text-2xl)) * var(--description-scale));
+  --font-size-desc-hero-mobile: calc(clamp(12.5px, 3.45vw, 17px) * var(--description-scale));
+  --font-size-desc-section: calc(clamp(17px, 1.35vw, var(--text-2xl)) * var(--description-scale));
+  --font-size-desc-lead: calc(clamp(var(--text-md), 1.2vw, var(--text-lg)) * var(--description-scale));
+  --font-size-desc-card: calc(clamp(13px, 0.98vw, 14.5px) * var(--description-scale));
+  --font-size-desc-step: calc(15px * var(--description-scale));
+  --font-size-desc-faq: calc(var(--text-md) * var(--description-scale));
+  --font-size-desc-detail: calc(15px * var(--description-scale));
+  --font-size-desc-download: calc(var(--text-md) * var(--description-scale));
+  --font-size-desc-caption: calc(var(--text-sm) * var(--description-scale));
+
+  /* Text sizes */
+  --font-size-text-list: calc(clamp(var(--text-sm), 1.15vw, var(--text-md)) * var(--text-scale));
+  --font-size-text-quote: calc(clamp(var(--text-xl), min(2.35vw, 3.4svh), var(--text-4xl)) * var(--text-scale));
+  --font-size-text-caption-lg: calc(clamp(var(--text-sm), 1.15vw, 17px) * var(--text-scale));
+  --font-size-text-caption: calc(var(--text-sm) * var(--text-scale));
+  --font-size-text-pill: calc(clamp(13px, 1vw, var(--text-md)) * var(--text-scale));
+  --font-size-text-tag: calc(13px * var(--text-scale));
+  --font-size-text-micro: calc(var(--text-xs) * var(--text-scale));
+  --font-size-text-nav: calc(15px * var(--text-scale));
+  --font-size-text-footer: calc(var(--text-sm) * var(--text-scale));
+  --font-size-text-footer-tagline: calc(15px * var(--text-scale));
+  --font-size-text-footer-bottom: calc(13px * var(--text-scale));
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -40,6 +104,23 @@
   --font-sans: "Montserrat Variable", sans-serif;
   --font-heading: var(--font-sans);
   --font-weight-heading: 700;
+
+  /* Font sizes for text-xs, text-sm, text-md and larger utilities. */
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --text-md: 16px;
+  --text-md--line-height: 1.5;
+  --text-base: var(--text-md);
+  --text-lg: 18px;
+  --text-xl: 20px;
+  --text-2xl: 24px;
+  --text-3xl: 30px;
+  --text-4xl: 36px;
+  --text-5xl: 48px;
+  --text-6xl: 60px;
+  --text-7xl: 72px;
+  --text-8xl: 96px;
+  --text-9xl: 128px;
 
   --color-navy: #1F3A5F;
   --color-sky: #7EA3C4;

@@ -24,7 +24,7 @@ export default function LiveDemo({ content }: LiveDemoProps) {
     <section
       id="live-demo"
       aria-labelledby="demo-title"
-      className="grid min-h-[calc(100svh-clamp(72px,5.6vw,94px))] items-center bg-white pt-[clamp(24px,calc(20svh-120px),64px)] pb-[clamp(56px,6vw,96px)] max-[760px]:min-h-[calc(100svh-66px)]"
+      className="grid min-h-[calc(100svh-clamp(72px,5.6vw,94px))] mt-5 items-center bg-white pt-[clamp(24px,calc(20svh-120px),64px)] pb-[clamp(20px,3vw,40px)] max-[760px]:min-h-[calc(100svh-66px)]"
     >
       <Container>
         <Card

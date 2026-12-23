@@ -15,7 +15,7 @@ interface MaterialPreviewProps {
 
 export default function MaterialPreview({ content }: MaterialPreviewProps) {
   return (
-    <section className="bg-sky/10 py-[clamp(56px,7vw,112px)]">
+    <section className="bg-sky/10 pt-[clamp(20px,3vw,40px)] pb-[clamp(56px,7vw,112px)]">
       <Container className="grid items-center gap-12 lg:grid-cols-2">
         <div>
           <h2 className="text-balance">{content.heading}</h2>

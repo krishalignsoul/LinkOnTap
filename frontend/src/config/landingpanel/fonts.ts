@@ -1,5 +1,3 @@
-import "@fontsource-variable/montserrat";
-
 export type FontSize = "xs" | "sm" | "md" | "lg" | "xl";
 
 export interface FontConfig {
@@ -26,7 +24,7 @@ export const fontConfig: FontConfig = {
   defaultDescriptionFont: baseFont,
   defaultButtonFont: baseFont,
   defaultBodyFont: baseFont,
-  defaultTitleSize: "sm",
+  defaultTitleSize: "xs",
   defaultDescriptionSize: "xs",
   defaultButtonSize: "lg",
   defaultTextSize: "md",
