@@ -1,3 +1,4 @@
+import { siteConfig } from "@/config/landingpanel/site.config";
 import { ROUTES } from "@/constants/routes";
 import { featuresPath } from "@/content/LandingPanel";
 import { contact } from "./Home/liveDemo";
@@ -31,9 +32,9 @@ export const footer = {
     {
       heading: "Company",
       links: [
-        ["About Us", process.env.NEXT_PUBLIC_ABOUT_URL || "#about"],
+        ["About Us", siteConfig.aboutUrl],
         ["Contact Us", contact.email ? `mailto:${contact.email}` : ROUTES.contact],
-        ["Blog", process.env.NEXT_PUBLIC_BLOG_URL],
+        ["Blog", siteConfig.blogUrl],
         ["FAQs", ROUTES.homeSupport],
       ],
     },
@@ -41,9 +42,9 @@ export const footer = {
       heading: "Support & Legal",
       links: [
         ["Support Centre", miniFAQ.supportUrl],
-        ["Privacy Policy", process.env.NEXT_PUBLIC_PRIVACY_URL],
-        ["Terms of Service", process.env.NEXT_PUBLIC_TERMS_URL],
-        ["Cookie Policy", process.env.NEXT_PUBLIC_COOKIES_URL],
+        ["Privacy Policy", siteConfig.privacyUrl],
+        ["Terms of Service", siteConfig.termsUrl],
+        ["Cookie Policy", siteConfig.cookiesUrl],
       ],
     },
   ],

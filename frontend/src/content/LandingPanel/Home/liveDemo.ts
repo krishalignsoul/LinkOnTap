@@ -1,3 +1,4 @@
+import { siteConfig } from "@/config/landingpanel/site.config";
 import { ROUTES } from "@/constants/routes";
 
 export const liveDemo = {
@@ -8,15 +9,15 @@ export const liveDemo = {
   description: "Point your phone camera at the QR code—or open the card in your browser—to see how LinkOnTap opens instantly and auto-fills your details when someone taps",
   preview: "Preview Live Card",
   caption: "Scan with your phone camera",
-  cardUrl: process.env.NEXT_PUBLIC_CARD_URL,
+  cardUrl: siteConfig.cardUrl,
 };
 
 export const contact = {
   name: "LinkOnTap Official",
   role: "Support",
   tagline: "Scan paper cards. Share your digital card.",
-  email: process.env.NEXT_PUBLIC_SUPPORT_EMAIL,
-  website: process.env.NEXT_PUBLIC_WEBSITE_URL,
+  email: siteConfig.contact.email,
+  website: siteConfig.url,
   save: "Save Contact",
 };
 

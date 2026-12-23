@@ -1,6 +1,6 @@
-import ContactHero from "@/components/LandingPanel/Contact/ContactHero";
-import QuickSupportRedirect from "@/components/LandingPanel/Contact/QuickSupportRedirect";
-import SaveOurContact from "@/components/LandingPanel/Contact/SaveOurContact";
+import ContactHero from "./ContactHero";
+import QuickSupportRedirect from "./QuickSupportRedirect";
+import SaveOurContact from "./SaveOurContact";
 
 export const metadata = { title: "Contact Us | LinkOnTap" };
 

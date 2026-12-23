@@ -1,3 +1,4 @@
+import { siteConfig } from "@/config/landingpanel/site.config";
 import { ROUTES } from "@/constants/routes";
 
 export const featuresPath = ROUTES.features;
@@ -6,14 +7,14 @@ export const navigation = [
   ["NFC Cards", ROUTES.nfcCard],
   ["Digital Cards", ROUTES.digitalCards],
   ["Card Scanner", ROUTES.cardScanner],
-  ["About", ROUTES.about],
+  ["About", siteConfig.aboutUrl],
 ] as const;
 
 export const headerContent = {
   order: "Order NFC Card",
   support: "Support",
   supportLinks: [
-    ["Help & FAQs", ROUTES.support],
+    ["Help & FAQs", siteConfig.supportUrl],
     ["Contact Us", ROUTES.contact],
   ],
   login: "Log In",
@@ -26,7 +27,4 @@ export const headerContent = {
   ],
 } as const;
 
-export const stores = {
-  ios: process.env.NEXT_PUBLIC_APP_STORE_URL,
-  android: process.env.NEXT_PUBLIC_GOOGLE_PLAY_URL,
-};
+export const stores = siteConfig.stores;

@@ -1,7 +1,7 @@
-import AboutPainPoints from "@/components/LandingPanel/About/AboutPainPoints";
-import Founders from "@/components/LandingPanel/About/Founders";
-import MissionVision from "@/components/LandingPanel/About/MissionVision";
-import OriginStory from "@/components/LandingPanel/About/OriginStory";
+import AboutPainPoints from "./AboutPainPoints";
+import Founders from "./Founders";
+import MissionVision from "./MissionVision";
+import OriginStory from "./OriginStory";
 
 export const metadata = { title: "About Us | LinkOnTap" };
 

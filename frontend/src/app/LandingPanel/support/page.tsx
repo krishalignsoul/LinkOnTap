@@ -1,6 +1,6 @@
-import SupportHero from "@/components/LandingPanel/Support/SupportHero";
-import PopularFAQs from "@/components/LandingPanel/Support/PopularFAQs";
-import StillNeedHelp from "@/components/LandingPanel/Support/StillNeedHelp";
+import SupportHero from "./SupportHero";
+import PopularFAQs from "./PopularFAQs";
+import StillNeedHelp from "./StillNeedHelp";
 
 export const metadata = { title: "Support | LinkOnTap" };
 

@@ -1,6 +1,6 @@
-import DayTimeline from "@/components/LandingPanel/UseCases/DayTimeline";
-import PersonaBreakdowns from "@/components/LandingPanel/UseCases/PersonaBreakdowns";
-import UseCasesHero from "@/components/LandingPanel/UseCases/UseCasesHero";
+import DayTimeline from "./DayTimeline";
+import PersonaBreakdowns from "./PersonaBreakdowns";
+import UseCasesHero from "./UseCasesHero";
 
 export const metadata = { title: "Use Cases | LinkOnTap" };
 

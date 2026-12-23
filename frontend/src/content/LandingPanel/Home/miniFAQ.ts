@@ -1,4 +1,4 @@
-import { ROUTES } from "@/constants/routes";
+import { siteConfig } from "@/config/landingpanel/site.config";
 import { stores } from "@/content/LandingPanel";
 
 function availability() {
@@ -12,7 +12,7 @@ export const miniFAQ = {
   heading: "Before you start",
   prompt: "Have more questions?",
   link: "Visit Support",
-  supportUrl: process.env.NEXT_PUBLIC_SUPPORT_URL || ROUTES.contact,
+  supportUrl: siteConfig.supportUrl,
   questions: [
     {
       id: "receive",

@@ -1,10 +1,10 @@
-import Benefits from "@/components/LandingPanel/CardScanner/Benefits";
-import Comparison from "@/components/LandingPanel/CardScanner/Comparison";
-import HowItWorks from "@/components/LandingPanel/CardScanner/HowItWorks";
-import MaterialSelection from "@/components/LandingPanel/CardScanner/MaterialSelection";
-import CardScannerFAQ from "@/components/LandingPanel/CardScanner/CardScannerFAQ";
-import CardScannerHero from "@/components/LandingPanel/CardScanner/CardScannerHero";
-import CardScannerTestimonials from "@/components/LandingPanel/CardScanner/Testimonials";
+import Benefits from "./Benefits";
+import Comparison from "./Comparison";
+import HowItWorks from "./HowItWorks";
+import MaterialSelection from "./MaterialSelection";
+import CardScannerFAQ from "./CardScannerFAQ";
+import CardScannerHero from "./CardScannerHero";
+import CardScannerTestimonials from "./Testimonials";
 
 export const metadata = { title: "Card Scanner | LinkOnTap" };
 

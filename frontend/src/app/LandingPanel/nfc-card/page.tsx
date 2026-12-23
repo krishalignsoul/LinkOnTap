@@ -1,10 +1,10 @@
-import Benefits from "@/components/LandingPanel/NfcCard/Benefits";
-import Comparison from "@/components/LandingPanel/NfcCard/Comparison";
-import HowItWorks from "@/components/LandingPanel/NfcCard/HowItWorks";
-import MaterialSelection from "@/components/LandingPanel/NfcCard/MaterialSelection";
-import NfcCardFAQ from "@/components/LandingPanel/NfcCard/NfcCardFAQ";
-import NfcCardHero from "@/components/LandingPanel/NfcCard/NfcCardHero";
-import NfcCardTestimonials from "@/components/LandingPanel/NfcCard/Testimonials";
+import Benefits from "./Benefits";
+import Comparison from "./Comparison";
+import HowItWorks from "./HowItWorks";
+import MaterialSelection from "./MaterialSelection";
+import NfcCardFAQ from "./NfcCardFAQ";
+import NfcCardHero from "./NfcCardHero";
+import NfcCardTestimonials from "./Testimonials";
 
 export const metadata = { title: "NFC Card | LinkOnTap" };
 

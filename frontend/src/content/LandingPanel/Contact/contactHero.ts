@@ -1,3 +1,5 @@
+import { siteConfig } from "@/config/landingpanel/site.config";
+
 export const contactHeroContent = {
   eyebrow: "Contact Us",
   headline: "Get in touch with the LinkOnTap team.",
@@ -6,7 +8,7 @@ export const contactHeroContent = {
   subheadline:
     "Have a question, feedback, or a partnership idea? Drop us a message and we’ll get back to you promptly.",
   details: {
-    email: "hello@linkontap.com",
+    email: siteConfig.contact.email,
     emailLabel: "Email",
     copyLabel: "Copy email",
     copiedLabel: "Copied",
@@ -39,6 +41,7 @@ export const contactHeroContent = {
     messageLabel: "Message",
     messagePlaceholder: "Tell us how we can help...",
     privacyPrefix: "We’ll only use your details to respond to your enquiry, in line with our",
+    privacyUrl: siteConfig.privacyUrl,
     privacyLinkLabel: "Privacy Policy",
     submitLabel: "Send Message",
     confirmationTitle: "Message sent",

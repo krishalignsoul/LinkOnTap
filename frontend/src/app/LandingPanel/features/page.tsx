@@ -1,7 +1,7 @@
-import ExtraFeatures from "@/components/LandingPanel/Features/ExtraFeatures";
-import FeatureDeepDives from "@/components/LandingPanel/Features/FeatureDeepDives";
-import FeaturesHero from "@/components/LandingPanel/Features/FeaturesHero";
-import ShareAnywhere from "@/components/LandingPanel/Features/ShareAnywhere";
+import ExtraFeatures from "./ExtraFeatures";
+import FeatureDeepDives from "./FeatureDeepDives";
+import FeaturesHero from "./FeaturesHero";
+import ShareAnywhere from "./ShareAnywhere";
 import { featuresHero } from "@/content/LandingPanel/Features/hero";
 
 export const metadata = {
