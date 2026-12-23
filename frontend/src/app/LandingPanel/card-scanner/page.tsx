@@ -12,8 +12,8 @@ export default function CardScannerPage() {
   return (
     <main>
       <CardScannerHero />
-      <MaterialSelection />
       <Benefits />
+      <MaterialSelection />
       <Comparison />
       <HowItWorks />
       <CardScannerTestimonials />

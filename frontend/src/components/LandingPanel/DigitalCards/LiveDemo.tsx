@@ -1,6 +1,6 @@
-import ProductSpotlight from "@/components/LandingPanel/ProductSections/ProductSpotlight";
+import ProductLiveDemo from "@/components/LandingPanel/ProductSections/LiveDemo";
 import { liveDemo } from "@/content/LandingPanel/DigitalCards/liveDemo";
 
 export default function LiveDemo() {
-  return <ProductSpotlight content={liveDemo} />;
+  return <ProductLiveDemo content={liveDemo} />;
 }

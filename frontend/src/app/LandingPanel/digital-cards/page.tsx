@@ -5,6 +5,8 @@ import MaterialSelection from "@/components/LandingPanel/DigitalCards/MaterialSe
 import DigitalCardsFAQ from "@/components/LandingPanel/DigitalCards/DigitalCardsFAQ";
 import DigitalCardsHero from "@/components/LandingPanel/DigitalCards/DigitalCardsHero";
 import DigitalCardsTestimonials from "@/components/LandingPanel/DigitalCards/Testimonials";
+import LiveDemo from "@/components/LandingPanel/DigitalCards/LiveDemo";
+import ShareAnywhere from "@/components/LandingPanel/Features/ShareAnywhere";
 
 export const metadata = { title: "Digital Cards | LinkOnTap" };
 
@@ -12,11 +14,10 @@ export default function DigitalCardsPage() {
   return (
     <main>
       <DigitalCardsHero />
-      <MaterialSelection />
       <Benefits />
-      <Comparison />
+      <LiveDemo />
       <HowItWorks />
-      <DigitalCardsTestimonials />
+      <ShareAnywhere />
       <DigitalCardsFAQ />
     </main>
   );

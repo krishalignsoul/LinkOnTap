@@ -2,6 +2,8 @@ import { ROUTES } from "@/constants/routes";
 
 export const liveDemo = {
   badge: "LIVE DEMO",
+  brand: "LinkOnTap",
+  cardLabel: "NFC",
   headline: "See how it works in 5 seconds.",
   description: "Point your phone camera at the QR code—or open the card in your browser—to see how LinkOnTap opens instantly and auto-fills your details when someone taps",
   preview: "Preview Live Card",
