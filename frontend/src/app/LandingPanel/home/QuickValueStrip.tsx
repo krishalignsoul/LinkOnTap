@@ -11,10 +11,10 @@ export default function QuickValueStrip() {
         <ul className="grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-4">
           {quickValueStats.map(({ value, label }) => (
             <li key={label} className="flex flex-col items-center gap-3 text-center">
-              <span className="text-[clamp(32px,4vw,60px)] leading-none font-bold tracking-[-0.05em] text-navy tabular-nums">
+              <h2 className="text-h2 leading-none font-bold tracking-[-0.05em] text-navy tabular-nums">
                 {value}
-              </span>
-              <span className="text-sm font-semibold text-balance lg:text-lg">{label}</span>
+              </h2>
+              <h3 className="text-h3 font-semibold text-balance">{label}</h3>
             </li>
           ))}
         </ul>

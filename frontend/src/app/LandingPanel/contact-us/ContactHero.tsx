@@ -90,7 +90,7 @@ export default function ContactHero() {
           {/* Left Column: Photo + Bold Editorial Display Heading */}
           <div className="flex flex-col justify-between gap-8">
             <div>
-              <p className="font-[family-name:var(--font-body)] text-xs font-bold tracking-[0.14em] uppercase text-navy/65">
+              <p className="font-[family-name:var(--font-body)] text-caption font-bold tracking-[0.14em] uppercase text-navy/65">
                 {eyebrow}
               </p>
 
@@ -109,12 +109,12 @@ export default function ContactHero() {
             <div>
               <h1
                 id="contact-hero-heading"
-                className="font-[family-name:var(--font-heading)] text-[clamp(44px,6vw,92px)] font-extrabold leading-[0.94] tracking-[-0.045em] text-navy"
+                className="font-[family-name:var(--font-heading)] text-title font-extrabold leading-[0.94] tracking-[-0.045em] text-navy"
               >
                 <span className="block sm:pl-[28%]">{displayTitleTop}</span>
                 <span className="block">{displayTitleBottom}</span>
               </h1>
-              <p className="mt-4 max-w-[46ch] font-[family-name:var(--font-description)] text-[length:var(--font-size-desc-lead,clamp(16px,1.2vw,18px))] leading-[1.55] text-ink/80">
+              <p className="mt-4 max-w-[46ch] font-[family-name:var(--font-description)] text-description leading-[1.55] text-ink/80">
                 <span className="font-semibold text-navy">{headline}</span>{" "}
                 {subheadline}
               </p>
@@ -130,10 +130,10 @@ export default function ContactHero() {
                   aria-hidden="true"
                   className="mx-auto text-navy"
                 />
-                <h2 className="mt-4 font-[family-name:var(--font-heading)] text-2xl font-bold tracking-[-0.02em] text-navy">
+                <h2 className="mt-4 font-[family-name:var(--font-heading)] text-h2 font-bold tracking-[-0.02em] text-navy">
                   {form.confirmationTitle}
                 </h2>
-                <p className="mx-auto mt-2 max-w-[38ch] text-sm leading-relaxed text-ink/80 sm:text-base">
+                <p className="mx-auto mt-2 max-w-[38ch] text-description leading-relaxed text-ink/80">
                   {form.confirmationMessage}
                 </p>
                 <Button
@@ -150,7 +150,7 @@ export default function ContactHero() {
                 onSubmit={handleSubmit}
                 className="flex flex-col gap-9"
               >
-                <h2 className="font-[family-name:var(--font-heading)] text-xl font-bold tracking-[-0.02em] text-navy sm:text-2xl">
+                <h2 className="font-[family-name:var(--font-heading)] text-h2 font-bold tracking-[-0.02em] text-navy">
                   {form.heading}
                 </h2>
 
@@ -195,7 +195,7 @@ export default function ContactHero() {
                 />
 
                 <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
-                  <p className="max-w-[36ch] text-xs leading-relaxed text-ink/70">
+                  <p className="max-w-[36ch] text-caption leading-relaxed text-ink/70">
                     {form.privacyPrefix}{" "}
                     {form.privacyUrl ? (
                       <Link
@@ -219,7 +219,7 @@ export default function ContactHero() {
             )}
 
             {/* Compact direct contact meta row matching bottom of reference */}
-            <div className="flex flex-wrap items-end justify-between gap-4 border-t border-navy/10 pt-5 text-xs text-ink/75">
+            <div className="flex flex-wrap items-end justify-between gap-4 border-t border-navy/10 pt-5 text-caption text-ink/75">
               <div className="space-y-1">
                 {details.email && (
                   <div className="flex items-center gap-2">
@@ -232,7 +232,7 @@ export default function ContactHero() {
                     <button
                       type="button"
                       onClick={handleCopy}
-                      className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-navy/15 px-2.5 py-0.5 text-[11px] font-semibold text-navy transition-colors hover:bg-navy hover:text-white"
+                      className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-navy/15 px-2.5 py-0.5 text-caption font-semibold text-navy transition-colors hover:bg-navy hover:text-white"
                     >
                       {copied ? (
                         <>

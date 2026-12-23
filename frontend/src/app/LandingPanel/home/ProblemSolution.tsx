@@ -13,22 +13,22 @@ function ComparisonCard({ variant }: { variant: "before" | "after" }) {
       size="md"
       width="full"
       radius="md"
-      className="flex flex-col items-start pb-2"
+      className="flex min-w-0 flex-col items-start pb-2 [overflow-wrap:anywhere]"
     >
       <h3
         className={
           isAfter
-            ? "rounded-[24px] border border-transparent bg-[color-mix(in_srgb,var(--color-sky)_18%,var(--color-white))] px-[14px] py-[6px] text-[length:var(--font-size-title-pill,15px)] text-navy"
-            : "rounded-[24px] border border-navy/14 bg-paper px-[14px] py-[6px] text-[length:var(--font-size-title-pill,15px)] text-navy"
+            ? "rounded-[24px] border border-transparent bg-[color-mix(in_srgb,var(--color-sky)_18%,var(--color-white))] px-[14px] py-[6px] text-h1 text-navy"
+            : "rounded-[24px] border border-navy/14 bg-paper px-[14px] py-[6px] text-h1 text-navy"
         }
       >
         {title}
       </h3>
-      <ul className="mt-2 grid flex-1 auto-rows-fr max-[760px]:auto-rows-auto [&_li+li]:border-t [&_li+li]:border-navy/12">
+      <ul className="mt-2 grid w-full flex-1 auto-rows-fr max-[760px]:auto-rows-auto [&_li+li]:border-t [&_li+li]:border-navy/12">
         {items.map(([icon, text]) => (
           <li
             key={icon}
-            className="flex items-center gap-[clamp(12px,1.4vw,22px)] py-5 text-[length:var(--font-size-text-list,clamp(14px,1.15vw,16px))] leading-[1.5] font-medium"
+            className="flex items-center gap-[clamp(12px,1.4vw,22px)] py-5 text-h2 leading-[1.5] font-medium"
           >
             <Image
               src={ASSETS.icons.comparison[icon]}
@@ -64,7 +64,7 @@ export default function ProblemSolution() {
       <div className="relative z-10">
         <h2
           id="comparison-title"
-          className="mx-auto mt-4 mb-[clamp(32px,4vw,60px)] text-center text-[length:var(--font-size-title-comparison,clamp(24px,3vw,44px))] leading-[1.15] tracking-[-0.035em] text-balance"
+          className="mx-auto mt-4 mb-[clamp(32px,4vw,60px)] text-center text-title leading-[1.15] tracking-[-0.035em] text-balance"
         >
           {problemSolution.headline.map(line => (
             <span className="block" key={line}>{line}</span>

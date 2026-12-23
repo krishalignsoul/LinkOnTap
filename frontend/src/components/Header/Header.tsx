@@ -67,9 +67,9 @@ const sizeStyles: Record<HeaderSize, string> = {
 };
 
 const navSizeStyles: Record<NavbarSize, string> = {
-  sm: "gap-4 min-[961px]:gap-7 text-sm",
-  md: "gap-5 min-[961px]:gap-[clamp(22px,3vw,58px)] text-[length:var(--font-size-text-nav,15px)]",
-  lg: "gap-6 min-[961px]:gap-14 text-base",
+  sm: "gap-4 min-[961px]:gap-7 text-navbar-text",
+  md: "gap-5 min-[961px]:gap-[clamp(22px,3vw,58px)] text-navbar-text",
+  lg: "gap-6 min-[961px]:gap-14 text-navbar-text",
 };
 
 /** Sticky site header with built-in responsive navigation controlled via variant, size, and containerSize props. */

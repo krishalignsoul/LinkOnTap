@@ -29,10 +29,10 @@ export const LogoScroller = forwardRef<HTMLElement, LogoScrollerProps>(
         {...props}
       >
         <div className="grid grid-cols-[1.25fr_1fr] items-center gap-[var(--inset)] border-b border-[var(--divider)] py-[var(--inset)] max-[820px]:grid-cols-1 max-[820px]:gap-[18px]">
-          <h2 className="text-[length:var(--font-size-title-section-compact,clamp(30px,3.2vw,46px))] text-balance">
+          <h2 className="text-title text-balance">
             {title}
           </h2>
-          <p className="text-[length:var(--font-size-desc-lead,clamp(16px,1.25vw,18px))] leading-[1.55] text-ink/73">
+          <p className="text-description leading-[1.55] text-ink/73">
             {description}
           </p>
         </div>
@@ -46,10 +46,10 @@ export const LogoScroller = forwardRef<HTMLElement, LogoScrollerProps>(
             {[0, 1].map(copy => (
               <ul key={copy} aria-hidden={copy === 1} className="flex gap-4 pr-4">
                 {logos.map(({ icon, alt, description }) => (
-                  <li key={alt} className="w-[clamp(230px,21vw,268px)] px-4 py-3 text-center [&_svg]:mx-auto [&_svg]:mb-[10px] [&_svg]:text-[48px]">
+                  <li key={alt} className="w-[clamp(230px,21vw,268px)] px-4 py-3 text-center [&_svg]:mx-auto [&_svg]:mb-[10px] [&_svg]:text-title">
                     <span aria-hidden>{icon}</span>
                     <strong>{alt}</strong>
-                    <p className="mt-[5px] text-[length:var(--font-size-desc-caption,14px)] leading-[1.55] text-ink/73 text-pretty">
+                    <p className="mt-[5px] text-description leading-[1.55] text-ink/73 text-pretty">
                       {description}
                     </p>
                   </li>

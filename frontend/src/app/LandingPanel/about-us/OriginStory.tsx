@@ -58,7 +58,7 @@ export default function OriginStory() {
     >
       <p
         aria-live="polite"
-        className="mx-auto mt-4 min-h-[3em] max-w-[56ch] text-balance text-center !text-[max(0.95rem,var(--font-size-desc-lead))] !leading-relaxed text-ink"
+        className="mx-auto mt-4 min-h-[3em] max-w-[56ch] text-balance text-center text-description !leading-relaxed text-ink"
       >
         {activePrinciple.description}
       </p>

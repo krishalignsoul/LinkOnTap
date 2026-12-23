@@ -54,7 +54,7 @@ function StickyPersonaCard({
         <div className="persona-how-heading">
           <h2
             id="persona-breakdowns-heading"
-            className="text-[var(--color-navy)]"
+            className="text-title text-[var(--color-navy)]"
           >
             {personaBreakdownsSection.title}
           </h2>
@@ -87,7 +87,7 @@ function StickyPersonaCard({
                 whileInView={{ x: 0, opacity: 1 }}
                 viewport={{ once: false, amount: 0.4 }}
                 transition={{ type: "spring", stiffness: 260, damping: 24 }}
-                className="relative z-20 inline-flex items-center gap-2 h-8 sm:h-9 rounded-xl border border-[var(--color-border)] bg-[var(--color-card)] px-3.5 sm:px-4 text-xs sm:text-sm font-semibold text-[var(--color-navy)] whitespace-nowrap cursor-pointer"
+                className="relative z-20 inline-flex items-center gap-2 h-8 sm:h-9 rounded-xl border border-[var(--color-border)] bg-[var(--color-card)] px-3.5 sm:px-4 text-caption sm:text-body font-semibold text-[var(--color-navy)] whitespace-nowrap cursor-pointer"
               >
                 <Icon className="size-3.5 shrink-0 text-[var(--color-navy)]" />
                 <span>{persona.filterLabel}</span>
@@ -107,11 +107,11 @@ function StickyPersonaCard({
               ))}
             </div>
 
-            <h3 className="font-[family-name:var(--font-heading)] font-bold text-[var(--color-navy)] !text-[length:var(--font-size-title-subsection,clamp(24px,2.5vw,38px))] !leading-[1.12] !tracking-[-0.03em]">
+            <h3 className="font-[family-name:var(--font-heading)] font-bold text-[var(--color-navy)] text-h1 !leading-[1.12] !tracking-[-0.03em]">
               {persona.title}
             </h3>
 
-            <p className="mt-4 font-[family-name:var(--font-description)] text-[var(--color-ink)]/80 !text-[length:var(--font-size-desc-lead,clamp(15px,1.15vw,18px))] !leading-[1.55] max-w-[46ch]">
+            <p className="mt-4 font-[family-name:var(--font-description)] text-[var(--color-ink)]/80 text-description !leading-[1.55] max-w-[46ch]">
               {persona.description}
             </p>
           </div>
@@ -122,7 +122,7 @@ function StickyPersonaCard({
               {persona.visual.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-border)] bg-[var(--color-paper)] px-3 py-1 text-xs font-semibold text-[var(--color-navy)]"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-border)] bg-[var(--color-paper)] px-3 py-1 text-caption font-semibold text-[var(--color-navy)]"
                 >
                   <Tag className="size-3 text-[var(--color-sky)]" />
                   <span>{tag}</span>
@@ -134,7 +134,7 @@ function StickyPersonaCard({
             <DownloadButton
               label={persona.ctaLabel}
               variant="underline"
-              className="text-sm sm:text-base font-bold text-[var(--color-navy)]"
+              className="text-body sm:text-description font-bold text-[var(--color-navy)]"
             />
           </div>
         </div>
@@ -158,7 +158,7 @@ function StickyPersonaCard({
                   <div
                     key={tile}
                     className={cn(
-                      "h-16 sm:h-20 rounded-xl border border-[var(--color-border)] flex flex-col items-center justify-center gap-1 text-xs font-bold",
+                      "h-16 sm:h-20 rounded-xl border border-[var(--color-border)] flex flex-col items-center justify-center gap-1 text-caption font-bold",
                       tIdx === 1
                         ? "bg-[var(--color-navy)] text-[var(--color-white)]"
                         : "bg-[var(--color-card)] text-[var(--color-navy)]"
@@ -175,11 +175,11 @@ function StickyPersonaCard({
                 <div className="ml-auto w-full sm:w-[90%] rounded-2xl border border-[var(--color-border)] bg-[var(--color-card)] p-4 sm:p-5 shadow-md">
                   <div className="flex items-start justify-between gap-3">
                     <div>
-                      <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[var(--color-sky)]">
+                      <div className="inline-flex items-center gap-1.5 text-caption font-semibold uppercase tracking-wider text-[var(--color-sky)]">
                         <StickyNote className="size-3.5" />
                         <span>{persona.visual.highlightSubtitle}</span>
                       </div>
-                      <div className="mt-1 text-base sm:text-lg font-bold text-[var(--color-navy)]">
+                      <div className="mt-1 text-description sm:text-h2 font-bold text-[var(--color-navy)]">
                         {persona.visual.highlightTitle}
                       </div>
                     </div>
@@ -188,7 +188,7 @@ function StickyPersonaCard({
                     </span>
                   </div>
 
-                  <div className="mt-2.5 text-xs sm:text-sm leading-relaxed text-[var(--color-ink)]/80">
+                  <div className="mt-2.5 text-caption sm:text-body leading-relaxed text-[var(--color-ink)]/80">
                     {persona.visual.noteText}
                   </div>
 
@@ -197,7 +197,7 @@ function StickyPersonaCard({
                       <span
                         key={tag}
                         className={cn(
-                          "rounded-full px-2.5 py-0.5 text-[11px] font-semibold border",
+                          "rounded-full px-2.5 py-0.5 text-caption font-semibold border",
                           tagIdx === 0
                             ? "border-[var(--color-navy)]/20 bg-[var(--color-ivory)] text-[var(--color-navy)]"
                             : "border-[var(--color-sky)]/40 bg-[var(--color-sky)]/20 text-[var(--color-navy)]"
@@ -215,7 +215,7 @@ function StickyPersonaCard({
                     aria-hidden
                     className="size-4 fill-[var(--color-navy)] text-[var(--color-navy)] -rotate-12 mr-1 -mt-5"
                   />
-                  <div className="inline-flex items-center gap-2 rounded-xl bg-[var(--color-navy)] px-4 py-2 text-xs font-bold text-[var(--color-white)] shadow-md">
+                  <div className="inline-flex items-center gap-2 rounded-xl bg-[var(--color-navy)] px-4 py-2 text-caption font-bold text-[var(--color-white)] shadow-md">
                     <CheckCircle2 className="size-3.5 text-[var(--color-sky)]" />
                     <span>{persona.visual.actionPill}</span>
                   </div>

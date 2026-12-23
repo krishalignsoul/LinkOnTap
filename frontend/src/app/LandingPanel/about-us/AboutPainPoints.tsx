@@ -20,12 +20,12 @@ export default function AboutPainPoints() {
           <div>
             <h1
               id="about-pain-points-heading"
-              className="text-[clamp(24px,2.55vw,40px)] tracking-[-0.035em] text-inherit text-balance"
+              className="text-h1 tracking-[-0.035em] text-inherit text-balance"
             >
               {eyebrow}{" "}
               {/* Stack the endings so changing the selection never moves the controls. */}
               <span
-                className="mt-[0.25em] grid text-[clamp(44px,6.25vw,98px)] leading-[0.98] tracking-[-0.055em] text-navy max-[760px]:text-[clamp(32px,9.6vw,68px)]"
+                className="mt-[0.25em] grid text-title leading-[0.98] tracking-[-0.055em] text-navy"
                 aria-live="polite"
               >
                 {items.map((item, index) => (
@@ -44,7 +44,7 @@ export default function AboutPainPoints() {
                 <p
                   key={item.title}
                   aria-hidden={index !== activeIndex}
-                  className="col-start-1 row-start-1 text-[clamp(17px,1.45vw,22px)] text-navy aria-hidden:invisible aria-hidden:opacity-0 motion-safe:transition-opacity motion-safe:duration-200 motion-safe:ease-in-out"
+                  className="col-start-1 row-start-1 text-description text-navy aria-hidden:invisible aria-hidden:opacity-0 motion-safe:transition-opacity motion-safe:duration-200 motion-safe:ease-in-out"
                 >
                   {item.subtitle}
                 </p>
@@ -71,9 +71,9 @@ export default function AboutPainPoints() {
               onMouseEnter={() => setActiveIndex(index)}
               onFocus={() => setActiveIndex(index)}
               onClick={() => setActiveIndex(index)}
-              className="flex flex-col gap-[10px] border-t border-white/25 pt-5 text-left font-[family-name:var(--font-description)] text-[clamp(15px,1.12vw,18px)] leading-[1.5] font-normal text-navy opacity-70 focus-visible:outline-2 focus-visible:outline-offset-[6px] focus-visible:outline-sky aria-pressed:border-navy aria-pressed:opacity-100 motion-safe:transition-[opacity,border-color] motion-safe:duration-200 motion-safe:ease-in-out max-[540px]:gap-[6px] max-[540px]:pt-[14px]"
+              className="flex flex-col gap-[10px] border-t border-white/25 pt-5 text-left font-[family-name:var(--font-description)] text-description leading-[1.5] font-normal text-navy opacity-70 focus-visible:outline-2 focus-visible:outline-offset-[6px] focus-visible:outline-sky aria-pressed:border-navy aria-pressed:opacity-100 motion-safe:transition-[opacity,border-color] motion-safe:duration-200 motion-safe:ease-in-out max-[540px]:gap-[6px] max-[540px]:pt-[14px]"
             >
-              <strong className="font-[family-name:var(--font-heading)] text-[clamp(19px,1.6vw,24px)] leading-[1.2] font-bold tracking-[-0.025em]">
+              <strong className="font-[family-name:var(--font-heading)] text-h2 leading-[1.2] font-bold tracking-[-0.025em]">
                 {item.title}
               </strong>
               <span>{item.description}</span>

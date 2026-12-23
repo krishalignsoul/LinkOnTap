@@ -23,7 +23,7 @@ export default function RecentActivity() {
       <Container>
         <h2
           id="recent-activity-heading"
-          className="font-[family-name:var(--font-heading)] text-lg font-bold tracking-[-0.02em] text-navy"
+          className="font-[family-name:var(--font-heading)] text-h2 font-bold tracking-[-0.02em] text-navy"
         >
           {activityHeading}
         </h2>
@@ -40,12 +40,12 @@ export default function RecentActivity() {
                 </span>
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
-                    <p className="text-sm font-semibold text-navy">
+                    <p className="text-body font-semibold text-navy">
                       {item.title}
                     </p>
-                    <span className="text-xs text-ink/55">{item.time}</span>
+                    <span className="text-caption text-ink/55">{item.time}</span>
                   </div>
-                  <p className="mt-0.5 text-xs leading-relaxed text-ink/75">
+                  <p className="mt-0.5 text-caption leading-relaxed text-ink/75">
                     {item.description}
                   </p>
                 </div>

@@ -23,7 +23,7 @@ export function StoreBadge({ platform }: { platform: keyof typeof stores }) {
     </>
   );
   const cls =
-    "flex items-center justify-center gap-[9px] max-[560px]:gap-[5px] rounded-[11px] border border-sky bg-ink px-[14px] py-[10px] max-[560px]:px-[7px] max-[560px]:py-[9px] text-[18px] max-[560px]:text-[14px] font-semibold leading-[1.15] tracking-[-0.035em] text-white [&_small]:block [&_small]:text-[10px] max-[560px]:[&_small]:text-[9px] [&_small]:font-medium [&_small]:tracking-normal [&_svg]:max-[560px]:w-[20px]";
+    "flex items-center justify-center gap-[9px] max-[560px]:gap-[5px] rounded-[11px] border border-sky bg-ink px-[14px] py-[10px] max-[560px]:px-[7px] max-[560px]:py-[9px] text-h2 max-[560px]:text-body font-semibold leading-[1.15] tracking-[-0.035em] text-white [&_small]:block [&_small]:text-caption max-[560px]:[&_small]:text-preview-tiny [&_small]:font-medium [&_small]:tracking-normal [&_svg]:max-[560px]:w-[20px]";
   return url ? (
     <a className={`${cls} transition-colors hover:bg-white hover:text-ink`} href={url}>
       {badge}
@@ -60,11 +60,11 @@ export default function DownloadBanner() {
           <div className="py-[48px] pr-[10%] pl-0 max-[780px]:px-[6%] max-[780px]:pt-[18px] max-[780px]:pb-[36px] max-[780px]:text-center">
             <h2
               id="download-heading"
-              className="text-[length:var(--font-size-title-download,clamp(30px,3vw,44px))] leading-[1.12] text-inherit text-balance"
+              className="text-title leading-[1.12] text-inherit text-balance"
             >
               {download.heading}
             </h2>
-            <p className="mt-[20px] mb-[26px] text-[length:var(--font-size-desc-download,16px)] text-ink max-[780px]:text-balance">
+            <p className="mt-[20px] mb-[26px] text-description text-ink max-[780px]:text-balance">
               {stores.ios || stores.android ? download.description : download.pending}
             </p>
             <div className="flex flex-wrap gap-[12px] max-[780px]:justify-center max-[560px]:gap-[7px]">

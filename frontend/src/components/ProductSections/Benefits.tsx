@@ -34,8 +34,8 @@ export default function Benefits({ content }: BenefitsProps) {
                   <Icon size={20} aria-hidden />
                 </span>
                 <div>
-                  <h3 className="text-base font-bold tracking-tight text-navy">{title}</h3>
-                  <p className="mt-1 text-sm leading-relaxed text-ink/80">{description}</p>
+                  <h3 className="text-h2 font-bold tracking-tight text-navy">{title}</h3>
+                  <p className="mt-1 text-description leading-relaxed text-ink/80">{description}</p>
                 </div>
               </li>
             );

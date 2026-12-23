@@ -24,10 +24,10 @@ export default function ProductSpotlight({ content }: SpotlightProps) {
     <section id={"image" in content ? "organiser" : "live-demo"} className="bg-ivory py-[clamp(56px,7vw,112px)]">
       <Container className="grid items-center gap-10 lg:grid-cols-2">
         <div>
-          <span className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-xs font-bold tracking-widest text-navy">
+          <span className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-caption font-bold tracking-widest text-navy">
             <span className="size-2 rounded-full bg-sky" />{content.badge}
           </span>
-          <h2 className="mt-5 text-balance">{content.headline}</h2>
+          <h2 className="text-title mt-5 text-balance">{content.headline}</h2>
           <p className="my-7 max-w-[55ch]">{content.description}</p>
           {"image" in content ? (
             <DownloadApp variant="outlined" label={content.download} />
@@ -46,7 +46,7 @@ export default function ProductSpotlight({ content }: SpotlightProps) {
               <div className="aspect-square">
                 {(origin || liveDemo.cardUrl) && <QRCodeSVG title={contact.name} value={url} size={160} marginSize={4} />}
               </div>
-              <figcaption className="pb-2 text-center text-xs font-semibold text-balance text-navy">{content.caption}</figcaption>
+              <figcaption className="pb-2 text-center text-caption font-semibold text-balance text-navy">{content.caption}</figcaption>
             </figure>
           </div>
         )}

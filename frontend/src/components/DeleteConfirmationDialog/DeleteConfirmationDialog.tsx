@@ -31,11 +31,11 @@ export default function DeleteConfirmationDialog({
       onClose={onClose}
       className="fixed inset-0 m-auto w-[calc(100%-2rem)] max-w-md rounded-2xl bg-white p-6 text-navy shadow-xl backdrop:bg-ink/45"
     >
-      <h2 id={titleId} className="text-xl font-bold">{title}</h2>
-      <p id={descriptionId} className="mt-3 text-sm leading-6 text-ink/80 wrap-anywhere">
+      <h2 id={titleId} className="text-h2 font-bold">{title}</h2>
+      <p id={descriptionId} className="mt-3 text-description leading-6 text-ink/80 wrap-anywhere">
         {children}
       </p>
-      <div className="mt-6 flex justify-end gap-3 text-sm font-semibold">
+      <div className="mt-6 flex justify-end gap-3 text-body font-semibold">
         <button
           type="button"
           onClick={() => deleteDialog.current?.close()}

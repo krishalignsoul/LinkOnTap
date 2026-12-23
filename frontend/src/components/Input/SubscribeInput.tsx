@@ -70,7 +70,7 @@ export function SubscribeInput({
         />
         <button
           type="submit"
-          className="subscribe-input-btn relative flex h-full w-[95px] shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-[15px] border-0 bg-navy font-medium text-white transition-all duration-300 hover:text-navy active:scale-90"
+          className="subscribe-input-btn relative flex h-full min-w-[95px] shrink-0 px-3 cursor-pointer items-center justify-center overflow-hidden rounded-[15px] border-0 bg-navy font-medium text-white transition-all duration-300 hover:text-navy active:scale-90"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -86,7 +86,7 @@ export function SubscribeInput({
         </button>
       </div>
       {subscribed && (
-        <span className="text-xs font-medium text-sky" role="status">
+        <span className="text-caption font-medium text-sky" role="status">
           {successMessage}
         </span>
       )}

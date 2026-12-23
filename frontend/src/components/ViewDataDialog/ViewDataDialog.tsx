@@ -27,7 +27,7 @@ export default function ViewDataDialog({ title, fields, onAdd, onClose }: ViewDa
       className="fixed inset-0 m-auto w-[calc(100%-2rem)] max-w-lg rounded-2xl bg-white p-6 text-left text-navy shadow-xl backdrop:bg-ink/45"
     >
       <div className="flex items-center justify-between gap-3">
-        <h2 id={titleId} className="text-xl font-bold">{title}</h2>
+        <h2 id={titleId} className="text-h2 font-bold">{title}</h2>
         <button type="button" aria-label="Close details" onClick={() => dialog.current?.close()}
           className="cursor-pointer rounded-lg p-2 hover:bg-paper">
           <X size={18} />
@@ -41,12 +41,12 @@ export default function ViewDataDialog({ title, fields, onAdd, onClose }: ViewDa
             size="none"
             className="rounded-xl border-navy/15 px-4 py-3 shadow-xs"
           >
-            <dt className="mb-1 text-xs font-semibold text-ink/65">{name}</dt>
-            <dd className="text-sm whitespace-pre-wrap wrap-anywhere">{value}</dd>
+            <dt className="mb-1 text-caption font-semibold text-ink/65">{name}</dt>
+            <dd className="text-body whitespace-pre-wrap wrap-anywhere">{value}</dd>
           </Card>
         ))}
       </dl>
-      <div className="flex justify-end gap-3 border-t border-navy/10 pt-4 text-sm font-semibold">
+      <div className="flex justify-end gap-3 border-t border-navy/10 pt-4 text-body font-semibold">
         <button type="button" onClick={() => dialog.current?.close()} className="cursor-pointer rounded-xl px-4 py-2 hover:bg-paper">
           Close
         </button>

@@ -3,8 +3,8 @@ import { demo } from "@/content/LandingPanel/Home/hero";
 export default function ScannerPreview() {
   return (
     <div className="relative my-auto grid aspect-[270/138] w-[min(100%,240px)] place-items-center [&_svg]:absolute [&_svg]:inset-0" aria-hidden>
-      <div className="flex h-[80%] w-[83%] -rotate-5 flex-col justify-center rounded-[10px] px-[7%] pr-[6%] text-[9px] text-white shadow-[0_8px_16px_color-mix(in_srgb,var(--color-navy)_18%,transparent)] [background:radial-gradient(circle_at_104%_10%,var(--color-sky)_32%,transparent_32.5%),var(--color-navy)]">
-        <strong className="mb-3 text-[15px]">{demo.company}</strong>
+      <div className="flex h-[80%] w-[83%] -rotate-5 flex-col justify-center rounded-[10px] px-[7%] pr-[6%] text-preview-tiny text-white shadow-[0_8px_16px_color-mix(in_srgb,var(--color-navy)_18%,transparent)] [background:radial-gradient(circle_at_104%_10%,var(--color-sky)_32%,transparent_32.5%),var(--color-navy)]">
+        <strong className="mb-3 text-body">{demo.company}</strong>
         <span className="truncate">{demo.name} · {demo.role}</span>
         <span className="truncate">{demo.email}</span>
       </div>

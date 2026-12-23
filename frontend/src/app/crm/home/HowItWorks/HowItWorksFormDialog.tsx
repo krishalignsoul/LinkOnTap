@@ -53,8 +53,8 @@ function StepPreview({ step }: { step: Step }) {
   const url = data["Card URL"]?.trim();
 
   return (
-    <div className="min-w-0 space-y-3 rounded-2xl border border-navy/10 bg-white p-4 text-sm text-navy wrap-anywhere shadow-xs">
-      <div className="flex items-center gap-1 text-xs text-ink/70">
+    <div className="min-w-0 space-y-3 rounded-2xl border border-navy/10 bg-white p-4 text-body text-navy wrap-anywhere shadow-xs">
+      <div className="flex items-center gap-1 text-caption text-ink/70">
         {[1, 2, 3].map((n) => <span key={n} className="size-2 shrink-0 rounded-full bg-ink/15" />)}
         <span className="ml-2">{step.window}</span>
       </div>
@@ -66,7 +66,7 @@ function StepPreview({ step }: { step: Step }) {
           <div className="rounded-xl bg-ivory p-4">
             <div className="relative mx-auto max-w-xs overflow-hidden rounded-xl bg-navy p-5 text-white">
               <span className="absolute -top-12 -right-10 size-24 rounded-full bg-sky" />
-              <strong className="relative block pr-9 text-lg">{data.Name}</strong>
+              <strong className="relative block pr-9 text-h2">{data.Name}</strong>
               <p className="relative">{personal ? data["Personal button"] : [data.Role, data.Company].filter(Boolean).join(" · ")}</p>
               <p className="mt-6">{data.Email}</p>
             </div>
@@ -75,7 +75,7 @@ function StepPreview({ step }: { step: Step }) {
             {["Business button", "Personal button"].map((key, index) => (
               <button key={key} type="button" aria-pressed={personal === (index === 1)}
                 onClick={() => setPersonal(index === 1)}
-                className="cursor-pointer rounded-full bg-paper px-3 py-2 text-xs font-semibold aria-pressed:bg-navy aria-pressed:text-white">
+                className="cursor-pointer rounded-full bg-paper px-3 py-2 text-caption font-semibold aria-pressed:bg-navy aria-pressed:text-white">
                 {data[key]}
               </button>
             ))}
@@ -164,7 +164,7 @@ export default function HowItWorksFormDialog({ step, onSave, onClose }: Props) {
         }}
       >
         <div className="flex items-center justify-between">
-          <h2 id="step-form-title" className="text-xl font-bold">{step ? "Edit step" : "Add step"}</h2>
+          <h2 id="step-form-title" className="text-h2 font-bold">{step ? "Edit step" : "Add step"}</h2>
           <button type="button" aria-label="Close" onClick={() => dialog.current?.close()} className="cursor-pointer rounded-lg p-2 hover:bg-paper">
             <X size={18} />
           </button>
@@ -201,7 +201,7 @@ export default function HowItWorksFormDialog({ step, onSave, onClose }: Props) {
                     key={type}
                     type="button"
                     aria-pressed={type === previewType}
-                    className="cursor-pointer rounded-lg border border-navy/15 px-3 py-2 text-xs font-semibold aria-pressed:bg-navy aria-pressed:text-white"
+                    className="cursor-pointer rounded-lg border border-navy/15 px-3 py-2 text-caption font-semibold aria-pressed:bg-navy aria-pressed:text-white"
                     onClick={() => {
                       if (!windowLabel.trim() || windowLabel === previewType) setWindowLabel(type);
                       setPreviewType(type);
@@ -230,12 +230,12 @@ export default function HowItWorksFormDialog({ step, onSave, onClose }: Props) {
             </fieldset>
           </div>
           <div className="min-w-0 md:sticky md:top-0">
-            <h3 className="mb-3 text-sm font-semibold">Live preview</h3>
+            <h3 className="mb-3 text-h3 font-semibold">Live preview</h3>
             <StepPreview key={previewType} step={current} />
           </div>
         </div>
-        <p className="text-xs text-ink/75">Changes appear only in this table and reset on refresh.</p>
-        <div className="flex justify-end gap-3 border-t border-navy/10 pt-4 text-sm font-semibold">
+        <p className="text-caption text-ink/75">Changes appear only in this table and reset on refresh.</p>
+        <div className="flex justify-end gap-3 border-t border-navy/10 pt-4 text-button font-semibold">
           <button type="button" onClick={() => dialog.current?.close()} className="cursor-pointer rounded-xl px-4 py-2 hover:bg-paper">
             Cancel
           </button>

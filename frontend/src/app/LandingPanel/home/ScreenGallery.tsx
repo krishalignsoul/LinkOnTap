@@ -10,12 +10,12 @@ function Profile() {
     <div className="mt-[7cqw] grid justify-items-center gap-[2cqw] text-center">
       <span
         aria-hidden
-        className="grid h-[26cqw] w-[26cqw] place-items-center rounded-full bg-navy text-[9cqw] font-bold text-white"
+        className="grid h-[26cqw] w-[26cqw] place-items-center rounded-full bg-navy text-preview-avatar font-bold text-white"
       >
         MP
       </span>
-      <strong className="text-[7cqw] tracking-[-0.04em]">{demo.name}</strong>
-      <small className="text-[4.2cqw]">{demo.role} · {demo.company}</small>
+      <strong className="text-preview-name tracking-[-0.04em]">{demo.name}</strong>
+      <small className="text-preview-role">{demo.role} · {demo.company}</small>
     </div>
   );
 }
@@ -26,16 +26,16 @@ const phoneFrameClass =
 function Scanner() {
   return (
     <>
-      <strong className="block text-center text-[6.5cqw]">Card Scanner</strong>
-      <div className="relative mx-[5cqw] my-[6cqw] grid h-[68cqw] place-items-center gap-[3cqw] rounded-[6cqw] bg-navy p-[6cqw] text-[4.7cqw] after:absolute after:inset-x-[3%] after:h-[2px] after:bg-sky after:shadow-[0_0_8px_var(--color-sky)] after:content-['']">
-        <div className="grid w-[95%] -rotate-6 gap-[1cqw] rounded-[3cqw] bg-white p-[5cqw] text-[3.8cqw]">
-          <strong className="mb-[6cqw] text-[6cqw]">{demo.company}</strong>
+      <strong className="block text-center text-preview-heading">Card Scanner</strong>
+      <div className="relative mx-[5cqw] my-[6cqw] grid h-[68cqw] place-items-center gap-[3cqw] rounded-[6cqw] bg-navy p-[6cqw] text-preview-body after:absolute after:inset-x-[3%] after:h-[2px] after:bg-sky after:shadow-[0_0_8px_var(--color-sky)] after:content-['']">
+        <div className="grid w-[95%] -rotate-6 gap-[1cqw] rounded-[3cqw] bg-white p-[5cqw] text-preview-detail">
+          <strong className="mb-[6cqw] text-preview-company">{demo.company}</strong>
           <span>{demo.name}</span>
           <span>{demo.email}</span>
         </div>
       </div>
-      <div className="mx-[5cqw] my-[6cqw] grid gap-[3cqw] rounded-[6cqw] bg-white p-[6cqw] text-[4.7cqw] [&_span]:text-ink">
-        <strong className="text-[5.1cqw]">✓ Details captured</strong>
+      <div className="mx-[5cqw] my-[6cqw] grid gap-[3cqw] rounded-[6cqw] bg-white p-[6cqw] text-preview-body [&_span]:text-ink">
+        <strong className="text-preview-label">✓ Details captured</strong>
         <span>{demo.name}</span>
         <span>{demo.role}</span>
         <span>{demo.email}</span>
@@ -47,23 +47,23 @@ function Scanner() {
 function Notes() {
   return (
     <>
-      <strong className="block text-center text-[6.5cqw]">Contact details</strong>
+      <strong className="block text-center text-preview-heading">Contact details</strong>
       <Profile />
-      <div className="mx-[5cqw] my-[6cqw] grid gap-[3cqw] rounded-[6cqw] bg-white p-[6cqw] text-[4.7cqw] [&_span]:text-ink">
-        <strong className="text-[5.1cqw]">
+      <div className="mx-[5cqw] my-[6cqw] grid gap-[3cqw] rounded-[6cqw] bg-white p-[6cqw] text-preview-body [&_span]:text-ink">
+        <strong className="text-preview-label">
           Labels <span className="float-right text-navy" aria-label="Bookmarked">★</span>
         </strong>
         <div className="mb-[3cqw] flex gap-[2cqw]">
           {gallery.labels.map(label => (
             <span
               key={label}
-              className="rounded-full bg-paper px-[4cqw] py-[2.4cqw] text-center text-[4.4cqw] font-semibold first:bg-[color-mix(in_srgb,var(--color-sky)_30%,var(--color-white))]"
+              className="rounded-full bg-paper px-[4cqw] py-[2.4cqw] text-center text-preview-action font-semibold first:bg-[color-mix(in_srgb,var(--color-sky)_30%,var(--color-white))]"
             >
               {label}
             </span>
           ))}
         </div>
-        <strong className="text-[5.1cqw]">Meeting notes</strong>
+        <strong className="text-preview-label">Meeting notes</strong>
         <span>{gallery.notes}</span>
       </div>
     </>
@@ -94,11 +94,11 @@ export default function ScreenGallery() {
         <div className="w-[min(56%,850px)] max-[640px]:w-[72%]">
           <h2
             id="gallery-heading"
-            className="text-[length:var(--font-size-title-gallery,clamp(32px,3.65vw,64px))] text-paper text-balance"
+            className="text-title text-paper text-balance"
           >
             {gallery.title}
           </h2>
-          <p className="mx-auto mt-5 max-w-[52ch] text-paper text-balance max-[640px]:text-[15px]">
+          <p className="mx-auto mt-5 max-w-[52ch] text-paper text-balance text-description">
             {gallery.subtitle}
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-3 text-left max-[560px]:gap-[7px]">

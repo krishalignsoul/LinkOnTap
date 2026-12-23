@@ -66,7 +66,7 @@ export default function Sidebar({ open, onClose }: CrmSidebarProps) {
               >
                 <path d="M13 16l-6 6a6 6 0 0 0 9 9l6-6M23 20l6-6a6 6 0 0 0-9-9l-6 6M13 23l10-10" />
               </svg>
-              <span className="font-[family-name:var(--font-heading)] text-lg font-bold tracking-[-0.03em]">
+              <span className="font-[family-name:var(--font-heading)] text-navbar-brand font-bold tracking-[-0.03em]">
                 {brandName}
               </span>
             </Link>
@@ -84,7 +84,7 @@ export default function Sidebar({ open, onClose }: CrmSidebarProps) {
             {crmNavigation.map((item) => {
               const Icon = item.icon;
               const isActive = matchesPath(item, pathname);
-              const itemClass = `flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm transition-colors ${
+              const itemClass = `flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-navbar-text transition-colors ${
                 isActive
                   ? "bg-white/12 font-semibold text-white"
                   : "font-medium text-paper/80 hover:bg-white/8 hover:text-white"
@@ -122,7 +122,7 @@ export default function Sidebar({ open, onClose }: CrmSidebarProps) {
                             href={href}
                             onClick={onClose}
                             aria-current={pathname === href ? "page" : undefined}
-                            className="flex items-center gap-2 rounded-lg px-2 py-2 text-sm text-paper/80 hover:bg-white/8 hover:text-white aria-[current=page]:bg-white/12 aria-[current=page]:text-white"
+                            className="flex items-center gap-2 rounded-lg px-2 py-2 text-navbar-text text-paper/80 hover:bg-white/8 hover:text-white aria-[current=page]:bg-white/12 aria-[current=page]:text-white"
                           >
                             <ChildIcon size={14} className="shrink-0" aria-hidden="true" />
                             {label}
@@ -152,19 +152,19 @@ export default function Sidebar({ open, onClose }: CrmSidebarProps) {
 
         <div className="mt-6 border-t border-white/10 pt-4">
           <div className="flex items-center gap-3 px-2 pb-4">
-            <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-sky/30 text-xs font-bold text-white">
+            <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-sky/30 text-caption font-bold text-white">
               {user.initials}
             </div>
             <div className="min-w-0">
-              <p className="truncate text-sm font-semibold text-white">
+              <p className="truncate text-body font-semibold text-white">
                 {user.name}
               </p>
-              <p className="truncate text-xs text-paper/70">{user.email}</p>
+              <p className="truncate text-caption text-paper/70">{user.email}</p>
             </div>
           </div>
           <Link
             href={signOutLink.href}
-            className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium text-paper/85 transition-colors hover:bg-white/10 hover:text-white"
+            className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-body font-medium text-paper/85 transition-colors hover:bg-white/10 hover:text-white"
           >
             <SignOutIcon size={16} aria-hidden="true" />
             {signOutLink.label}

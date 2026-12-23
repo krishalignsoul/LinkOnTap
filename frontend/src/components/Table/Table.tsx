@@ -50,12 +50,12 @@ export function Table<T>({
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-navy/10 px-5 py-4 sm:px-6">
           <div>
             {title && (
-              <h2 className="font-[family-name:var(--font-heading)] text-lg font-bold tracking-[-0.02em] text-navy">
+              <h2 className="font-[family-name:var(--font-heading)] text-h2 font-bold tracking-[-0.02em] text-navy">
                 {title}
               </h2>
             )}
             {subtitle && (
-              <p className="mt-0.5 text-xs text-ink/70">{subtitle}</p>
+              <p className="mt-0.5 text-caption text-ink/70">{subtitle}</p>
             )}
           </div>
           {headerAction}
@@ -63,8 +63,8 @@ export function Table<T>({
       )}
 
       <div className="overflow-x-auto">
-        <table className={cn("w-full text-left text-sm", minWidthClass)}>
-          <thead className="border-b border-navy/10 bg-paper/50 text-xs uppercase tracking-[0.06em] text-navy/65">
+        <table className={cn("w-full text-left text-body", minWidthClass)}>
+          <thead className="border-b border-navy/10 bg-paper/50 text-h4 uppercase tracking-[0.06em] text-navy/65">
             <tr>
               {columns.map((column, colIndex) => (
                 <th
@@ -109,7 +109,7 @@ export function Table<T>({
               <tr>
                 <td
                   colSpan={columns.length}
-                  className="px-6 py-10 text-center text-sm text-ink/65"
+                  className="px-6 py-10 text-center text-body text-ink/65"
                 >
                   {emptyMessage}
                 </td>

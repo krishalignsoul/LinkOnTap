@@ -96,7 +96,7 @@ export function HighlightedTextHero({
           initial={{ y: -20, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          className="mb-4 flex items-center gap-2 px-3.5 py-1 rounded-full border border-[var(--color-border)] bg-[var(--color-muted)]/90 backdrop-blur-md text-[11px] font-semibold text-[var(--color-navy)] shadow-xs"
+          className="mb-4 flex items-center gap-2 px-3.5 py-1 rounded-full border border-[var(--color-border)] bg-[var(--color-muted)]/90 backdrop-blur-md text-caption font-semibold text-[var(--color-navy)] shadow-xs"
         >
           <span className="w-2 h-2 rounded-full bg-[var(--color-sky)] animate-pulse" />
           <span>{badge}</span>
@@ -106,7 +106,7 @@ export function HighlightedTextHero({
       {/* Main Bold Stack */}
       <div
         aria-hidden={Boolean(accessibleHeadline)}
-        className="flex flex-col items-center font-[family-name:var(--font-heading)] font-black tracking-tighter text-3xl sm:text-5xl md:text-6xl text-[var(--color-navy)] leading-[0.95] text-center select-none z-10"
+        className="flex flex-col items-center font-[family-name:var(--font-heading)] font-black tracking-tighter text-title text-[var(--color-navy)] leading-[0.95] text-center select-none z-10"
       >
         {topLines.map((line, idx) => (
           <motion.span
@@ -124,7 +124,7 @@ export function HighlightedTextHero({
         ))}
 
         {/* Highlighted Bounding Box Row */}
-        <div className="relative my-1.5 px-3 py-1">
+        <div className="relative mx-1 my-1.5 max-w-[calc(100%-8px)] px-3 py-1">
           <motion.div
             initial={{ scaleX: 0 }}
             animate={{ scaleX: 1 }}
@@ -190,7 +190,7 @@ export function HighlightedTextHero({
                 aria-pressed={isActive}
                 onClick={() => handleSelectFilter(pill)}
                 className={cn(
-                  "px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold border transition-all duration-200 cursor-pointer select-none",
+                  "px-4 py-1.5 rounded-full text-caption sm:text-body font-semibold border transition-all duration-200 cursor-pointer select-none",
                   isActive
                     ? "bg-[var(--color-primary)] text-[var(--color-secondary)] border-[var(--color-primary)] shadow-sm"
                     : "bg-[var(--color-muted)] text-[var(--color-primary)] border-[var(--color-border)] hover:border-[var(--color-primary)]"
@@ -260,14 +260,14 @@ export function HighlightedTextHero({
             </svg>
             <div
               className={cn(
-                "ml-1 px-2.5 py-0.5 rounded-md rounded-tl-none text-[10px] font-bold shadow-md flex items-center gap-1 whitespace-nowrap",
+                "ml-1 px-2.5 py-0.5 rounded-md rounded-tl-none text-caption font-bold shadow-md flex items-center gap-1 whitespace-nowrap",
                 isNavy
                   ? "bg-[var(--color-navy)] text-[var(--color-white)]"
                   : "bg-[var(--color-sky)] text-[var(--color-ink)]"
               )}
             >
               <span>{cursor.name}</span>
-              <span className="text-[8px] opacity-80 font-normal">
+              <span className="text-preview-tiny opacity-80 font-normal">
                 {cursor.action}
               </span>
             </div>
@@ -289,7 +289,7 @@ export function HighlightedTextHero({
             <button
               type="button"
               onClick={handleReplay}
-              className="px-5 py-1.5 rounded-full bg-[var(--color-paper)] border border-[var(--color-border)] text-[10px] font-black tracking-widest uppercase text-[var(--color-navy)] shadow-sm hover:scale-105 active:scale-95 transition-all cursor-pointer select-none"
+              className="px-5 py-1.5 rounded-full bg-[var(--color-paper)] border border-[var(--color-border)] text-caption font-black tracking-widest uppercase text-[var(--color-navy)] shadow-sm hover:scale-105 active:scale-95 transition-all cursor-pointer select-none"
               title="Click to replay animation"
             >
               {replayLabel}

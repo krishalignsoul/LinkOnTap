@@ -31,8 +31,8 @@ export default function HeroForm() {
   return (
     <form onSubmit={(event) => event.preventDefault()} className="flex flex-col gap-6">
       <div>
-        <h2 className="font-[family-name:var(--font-heading)] text-xl font-bold tracking-[-0.02em] text-navy sm:text-2xl">Edit hero section</h2>
-        <p className="mt-1 text-sm text-ink/70">
+        <h2 className="font-[family-name:var(--font-heading)] text-h2 font-bold tracking-[-0.02em] text-navy">Edit hero section</h2>
+        <p className="mt-1 text-body text-ink/70">
           Edits are temporary and won’t affect the landing page.
         </p>
       </div>
@@ -83,7 +83,7 @@ export default function HeroForm() {
                 value={content[urlKey]}
                 onChange={(event) => setContent({ ...content, [urlKey]: event.target.value })}
               />
-              <div id={`hero-${key}-destination`} className="text-sm">
+              <div id={`hero-${key}-destination`} className="text-body">
                 {href ? (
                   <a
                     href={href}
@@ -104,7 +104,7 @@ export default function HeroForm() {
         );
       })}
       <HeroSvgField key={svgVersion} />
-      <div className="flex flex-wrap items-center gap-4 border-t border-navy/10 pt-5 text-sm font-semibold">
+      <div className="flex flex-wrap items-center gap-4 border-t border-navy/10 pt-5 text-button font-semibold">
         <button type="button" onClick={() => { setContent(defaults); setSvgVersion((v) => v + 1); }} className="flex cursor-pointer items-center gap-2 hover:underline">
           <RotateCcw size={15} /> Restore defaults
         </button>

@@ -29,7 +29,7 @@ export default function LucidePicker({ value, onChange }: {
 
   return (
     <fieldset className="min-w-0 space-y-3">
-      <legend className="mb-2 flex items-center gap-2 text-sm font-semibold">
+      <legend className="mb-2 flex items-center gap-2 text-body font-semibold">
         Icon
         {value && <><value.Icon size={18} /> {value.name}</>}
       </legend>
@@ -60,13 +60,13 @@ export default function LucidePicker({ value, onChange }: {
         ))}
       </div>
       {matches.length ? (
-        <div className="flex items-center justify-between text-xs">
+        <div className="flex items-center justify-between text-caption">
           <button type="button" className="cursor-pointer font-semibold disabled:opacity-40" disabled={!page} onClick={() => setPage(page - 1)}>Previous</button>
           <span aria-live="polite">{start + 1}–{Math.min(start + pageSize, matches.length)} of {matches.length}</span>
           <button type="button" className="cursor-pointer font-semibold disabled:opacity-40" disabled={start + pageSize >= matches.length} onClick={() => setPage(page + 1)}>Next</button>
         </div>
       ) : (
-        <p role="status" className="text-sm">
+        <p role="status" className="text-body">
           {!choices ? "Loading icons…" : choices.length ? "No matching icons." : "Couldn’t load icons. Reopen the picker to retry."}
         </p>
       )}

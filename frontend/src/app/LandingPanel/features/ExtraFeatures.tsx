@@ -29,7 +29,7 @@ export default function ExtraFeatures() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="col-[3/4] row-[1/5] self-center text-[length:var(--font-size-title-extra-features,clamp(34px,3.65vw,52px))] text-balance max-[820px]:col-span-full max-[820px]:row-auto max-[820px]:mb-3 max-[820px]:text-center"
+          className="col-[3/4] row-[1/5] self-center text-title text-balance max-[820px]:col-span-full max-[820px]:row-auto max-[820px]:mb-3 max-[820px]:text-center"
         >
           {extraFeatures.heading}
         </motion.h2>
@@ -63,7 +63,7 @@ export default function ExtraFeatures() {
                 sizes="(max-width: 480px) 90vw, (max-width: 820px) 44vw, (max-width: 1400px) 28vw, 392px"
                 className={`object-cover transition-transform duration-[350ms] ease-in-out ${index === 2 ? "object-[center_65%]" : ""}`}
               />
-              <figcaption className="absolute inset-x-[6%] bottom-[clamp(14px,1.5vw,24px)] block rounded-[24px] border border-navy/10 bg-white/90 px-[1.15em] py-[0.9em] text-[length:var(--font-size-text-caption-lg,clamp(14px,1.15vw,17px))] leading-[1.3] font-bold text-navy backdrop-blur-[16px] transition-[background,box-shadow] duration-[350ms] ease-in-out group-hover:bg-white group-hover:shadow-md group-focus-visible:bg-white group-focus-visible:shadow-md group-data-[active=true]:bg-white group-data-[active=true]:shadow-md max-[820px]:px-[1em] max-[820px]:py-[0.75em]">
+              <figcaption className="absolute inset-x-[6%] bottom-[clamp(14px,1.5vw,24px)] block rounded-[24px] border border-navy/10 bg-white/90 px-[1.15em] py-[0.9em] text-body leading-[1.3] font-bold text-navy backdrop-blur-[16px] transition-[background,box-shadow] duration-[350ms] ease-in-out group-hover:bg-white group-hover:shadow-md group-focus-visible:bg-white group-focus-visible:shadow-md group-data-[active=true]:bg-white group-data-[active=true]:shadow-md max-[820px]:px-[1em] max-[820px]:py-[0.75em]">
                 <div className="flex items-center justify-between gap-[10px]">
                   <span className="flex min-w-0 items-center gap-[10px]">
                     <svg
@@ -92,7 +92,7 @@ export default function ExtraFeatures() {
                 </div>
 
                 <div className="mt-0 grid grid-rows-[0fr] opacity-0 transition-[grid-template-rows,opacity,margin-top] duration-[350ms] ease-in-out group-hover:mt-[10px] group-hover:grid-rows-[1fr] group-hover:opacity-100 group-focus-visible:mt-[10px] group-focus-visible:grid-rows-[1fr] group-focus-visible:opacity-100 group-data-[active=true]:mt-[10px] group-data-[active=true]:grid-rows-[1fr] group-data-[active=true]:opacity-100">
-                  <span className="block min-h-0 overflow-hidden font-[family-name:var(--font-description)] text-[clamp(12.5px,0.95vw,14px)] leading-[1.45] font-medium text-ink/78">
+                  <span className="block min-h-0 overflow-hidden font-[family-name:var(--font-description)] text-description leading-[1.45] font-medium text-ink/78">
                     {description}
                   </span>
                 </div>

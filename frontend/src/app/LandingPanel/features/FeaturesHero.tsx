@@ -14,7 +14,7 @@ export default function FeaturesHero() {
         <div>
           <h1
             id="feature-hero-title"
-            className="mb-[clamp(26px,2.6vw,44px)] text-[length:var(--font-size-title-page-hero,clamp(38px,4.3vw,72px))] leading-[1.06] text-balance max-[760px]:text-[length:var(--font-size-title-page-hero-mobile,clamp(32px,8.5vw,52px))]"
+            className="mb-[clamp(26px,2.6vw,44px)] text-title leading-[1.06] text-balance"
           >
             {featuresHero.headline}
           </h1>

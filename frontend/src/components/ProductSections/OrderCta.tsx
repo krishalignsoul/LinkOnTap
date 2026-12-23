@@ -34,7 +34,7 @@ export default function OrderCta({ content }: OrderCtaProps) {
   return (
     <section aria-labelledby="order-heading" className="bg-ivory py-[clamp(56px,7vw,112px)]">
       <Container className="text-center">
-        <h2 id="order-heading" className="mx-auto max-w-[24ch] text-balance">{content.headline}</h2>
+        <h2 id="order-heading" className="text-title mx-auto max-w-[24ch] text-balance">{content.headline}</h2>
         <p className="mx-auto mt-5 mb-8 max-w-[54ch] text-balance text-ink/75">{content.description}</p>
         <ButtonLink href={content.href} rightIcon={<ArrowUp aria-hidden size={18} />}>
           {content.action}

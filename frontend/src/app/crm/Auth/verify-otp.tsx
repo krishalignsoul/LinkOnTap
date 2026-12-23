@@ -157,21 +157,21 @@ export default function VerifyOtp() {
             >
               <path d="M13 16l-6 6a6 6 0 0 0 9 9l6-6M23 20l6-6a6 6 0 0 0-9-9l-6 6M13 23l10-10" />
             </svg>
-            <span className="font-[family-name:var(--font-heading)] text-xl font-bold tracking-[-0.03em] text-navy">
+            <span className="font-[family-name:var(--font-heading)] text-h1 font-bold tracking-[-0.03em] text-navy">
               {brandName}
             </span>
           </div>
-          {/* <span className="inline-flex items-center gap-1.5 rounded-full bg-paper px-3 py-1 text-xs font-semibold text-navy">
+          {/* <span className="inline-flex items-center gap-1.5 rounded-full bg-paper px-3 py-1 text-caption font-semibold text-navy">
             <ShieldCheck size={12} aria-hidden="true" />
             {badge}
           </span> */}
         </div>
 
         <div className="mt-7">
-              <h1 className="font-[family-name:var(--font-heading)] text-2xl font-bold leading-tight tracking-[-0.03em] text-navy sm:text-[28px]">
+              <h1 className="font-[family-name:var(--font-heading)] text-h1 font-bold leading-tight tracking-[-0.03em] text-navy">
                 {headline}
               </h1>
-              <p className="mt-2 font-[family-name:var(--font-description)] text-sm leading-relaxed text-ink/75">
+              <p className="mt-2 font-[family-name:var(--font-description)] text-description leading-relaxed text-ink/75">
                 {subheadline}{" "}
                 <span className="font-semibold text-navy">{maskedEmail}</span>
               </p>
@@ -206,7 +206,7 @@ export default function VerifyOtp() {
               {error && (
                 <p
                   role="alert"
-                  className="rounded-lg border border-navy/15 bg-paper px-3.5 py-2.5 text-xs font-medium text-ink"
+                  className="rounded-lg border border-navy/15 bg-paper px-3.5 py-2.5 text-caption font-medium text-ink"
                 >
                   {error}
                 </p>
@@ -215,7 +215,7 @@ export default function VerifyOtp() {
               {notice && (
                 <p
                   role="status"
-                  className="rounded-lg border border-sky/40 bg-sky/10 px-3.5 py-2.5 text-xs font-medium text-navy"
+                  className="rounded-lg border border-sky/40 bg-sky/10 px-3.5 py-2.5 text-caption font-medium text-navy"
                 >
                   {notice}
                 </p>
@@ -225,7 +225,7 @@ export default function VerifyOtp() {
                 {submitLabel}
               </Button>
 
-              <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-ink/75">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-caption text-ink/75">
                 <span>{resendPrefix}</span>
                 <button
                   type="button"
@@ -243,7 +243,7 @@ export default function VerifyOtp() {
             </form>
 
             {/* Demo OTP hint for UI preview
-            <div className="mt-7 flex items-center justify-between gap-3 rounded-xl border border-navy/10 bg-paper/70 px-4 py-3 text-xs text-ink/80">
+            <div className="mt-7 flex items-center justify-between gap-3 rounded-xl border border-navy/10 bg-paper/70 px-4 py-3 text-caption text-ink/80">
               <div className="space-y-0.5">
                 <p className="font-semibold text-navy">{demoOtp.label}</p>
                 <p className="font-mono tracking-[0.2em]">{demoOtp.code}</p>
@@ -260,7 +260,7 @@ export default function VerifyOtp() {
             <div className="mt-6 text-center">
               <Link
                 href={CRM_ROUTES.login}
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-navy hover:underline hover:underline-offset-4"
+                className="inline-flex items-center gap-1.5 text-caption font-semibold text-navy hover:underline hover:underline-offset-4"
               >
                 <ArrowLeft size={14} aria-hidden="true" />
                 {backToLoginLabel}

@@ -51,10 +51,10 @@ export default function LiveDemoForm() {
   return (
     <form onSubmit={(event) => event.preventDefault()} className="flex flex-col gap-6">
       <div>
-        <h2 className="font-[family-name:var(--font-heading)] text-xl font-bold tracking-[-0.02em] text-navy sm:text-2xl">
+        <h2 className="font-[family-name:var(--font-heading)] text-h2 font-bold tracking-[-0.02em] text-navy">
           Edit live demo
         </h2>
-        <p className="mt-1 text-sm text-ink/70">
+        <p className="mt-1 text-body text-ink/70">
           Edits are temporary and won’t affect the landing page.
         </p>
       </div>
@@ -64,7 +64,7 @@ export default function LiveDemoForm() {
       </div>
       <div>
         <OutlinedTextarea {...field("description")} label="Description" rows={4} required />
-        <p className="mt-2 text-xs text-ink/70">
+        <p className="mt-2 text-caption text-ink/70">
           The primary button label appears in bold at the end of this description.
         </p>
       </div>
@@ -90,7 +90,7 @@ export default function LiveDemoForm() {
                 aria-describedby={statusId}
                 aria-invalid={!!origin && !useDownload && !href}
               />
-              <div id={statusId} className="mt-2 text-sm">
+              <div id={statusId} className="mt-2 text-body">
                 {useDownload ? (
                   <a {...contactDownload(origin)} className="font-semibold text-navy underline underline-offset-4">
                     Download original contact (.vcf)
@@ -116,17 +116,17 @@ export default function LiveDemoForm() {
         <div className="grid items-start gap-6 sm:grid-cols-[1fr_10rem]">
           <div className="min-w-0 space-y-2">
             <OutlinedInput {...field("caption")} label="QR code caption" required />
-            <p className="text-xs text-ink/70">The QR code uses the secondary button URL.</p>
+            <p className="text-caption text-ink/70">The QR code uses the secondary button URL.</p>
           </div>
           <figure className="mx-auto w-40 rounded-xl border border-navy/10 p-3 text-center">
             {url && url.length <= 2000 ? (
               <QRCodeSVG title={content.name} value={url} size={134} marginSize={4} />
             ) : (
-              <p className="grid h-[134px] place-items-center text-xs text-ink/70">
+              <p className="grid h-[134px] place-items-center text-caption text-ink/70">
                 {url ? "Shorten the URL to generate a QR code." : "QR code unavailable"}
               </p>
             )}
-            <figcaption className="wrap-anywhere text-xs font-semibold">{content.caption}</figcaption>
+            <figcaption className="wrap-anywhere text-caption font-semibold">{content.caption}</figcaption>
           </figure>
         </div>
       </fieldset>
@@ -141,7 +141,7 @@ export default function LiveDemoForm() {
           <OutlinedInput {...field("website")} label="Website URL" type="url" />
         </div>
       </fieldset>
-      <div className="flex flex-wrap items-center gap-4 border-t border-navy/10 pt-5 text-sm font-semibold">
+      <div className="flex flex-wrap items-center gap-4 border-t border-navy/10 pt-5 text-button font-semibold">
         <button type="button" onClick={() => setDraft({})} className="flex cursor-pointer items-center gap-2 hover:underline">
           <RotateCcw size={15} /> Restore defaults
         </button>

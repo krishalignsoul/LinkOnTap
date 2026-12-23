@@ -39,8 +39,8 @@ export default function DownloadApp({ label, variant = "primary" }: DownloadAppP
         <form method="dialog" className="flex justify-end">
           <button className="cursor-pointer rounded-full p-2 hover:bg-ivory" aria-label={download.close}><X size={20} /></button>
         </form>
-        <h2 id={title} className="text-2xl">{download.title}</h2>
-        <p className="my-4 text-sm">{stores.ios || stores.android ? download.description : download.pending}</p>
+        <h2 id={title} className="text-h2">{download.title}</h2>
+        <p className="my-4 text-description">{stores.ios || stores.android ? download.description : download.pending}</p>
         {origin && <QRCodeSVG className="mx-auto mb-5 hidden sm:block" size={180} marginSize={4} value={origin + LANDING_ROUTES.home + LANDING_ROUTES.download} />}
         <div className="flex flex-wrap justify-center gap-3">
           <StoreBadge platform="ios" />

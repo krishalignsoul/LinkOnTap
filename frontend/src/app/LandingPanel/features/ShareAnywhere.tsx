@@ -25,8 +25,8 @@ export default function ShareAnywhere() {
             <li key={title} className="flex gap-[14px] [&_svg]:shrink-0">
               <Icon size={26} aria-hidden />
               <div>
-                <h3>{title}</h3>
-                <p className="mt-[5px] text-[length:var(--font-size-desc-caption,14px)] text-pretty">
+                <h3 className="text-h2">{title}</h3>
+                <p className="mt-[5px] text-description text-pretty">
                   {description}
                 </p>
               </div>

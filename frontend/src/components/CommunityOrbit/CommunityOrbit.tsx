@@ -119,8 +119,8 @@ function OrbitAvatar({ src, alt, color, size = 72 }: OrbitAvatarItem) {
 
 function OrbitPill({ icon, label }: OrbitPillItem) {
   return (
-    <div className="flex min-h-[27px] items-center gap-2 whitespace-nowrap rounded-full border border-navy/10 bg-white py-[5px] px-2.5 text-[12.5px] font-medium text-navy shadow-[0_2px_6px_rgba(0,0,0,0.05)]">
-      <span className="flex shrink-0 items-center text-[13px] leading-none">{icon}</span>
+    <div className="flex min-h-[27px] items-center gap-2 whitespace-nowrap rounded-full border border-navy/10 bg-white py-[5px] px-2.5 text-caption font-medium text-navy shadow-[0_2px_6px_rgba(0,0,0,0.05)]">
+      <span className="flex shrink-0 items-center text-body leading-none">{icon}</span>
       <span className="leading-none">{label}</span>
     </div>
   );
@@ -128,10 +128,10 @@ function OrbitPill({ icon, label }: OrbitPillItem) {
 
 function OrbitCard({ emoji, badge }: OrbitCardItem) {
   return (
-    <div className="relative flex size-11 md:size-[52px] items-center justify-center rounded-xl border border-navy/10 bg-white text-navy text-[22px] leading-none shadow-[0_2px_8px_rgba(0,0,0,0.05)]">
+    <div className="relative flex size-11 md:size-[52px] items-center justify-center rounded-xl border border-navy/10 bg-white text-navy text-h1 leading-none shadow-[0_2px_8px_rgba(0,0,0,0.05)]">
       <span className="select-none">{emoji}</span>
       {badge !== undefined && (
-        <span className="absolute -bottom-[5px] -right-2 flex h-[18px] items-center gap-0.5 rounded-[5px] border border-navy/10 bg-white px-1.5 text-[10px] font-medium leading-none text-[#7a7a7a] shadow-[0_1px_3px_rgba(0,0,0,0.06)]">
+        <span className="absolute -bottom-[5px] -right-2 flex h-[18px] items-center gap-0.5 rounded-[5px] border border-navy/10 bg-white px-1.5 text-caption font-medium leading-none text-[#7a7a7a] shadow-[0_1px_3px_rgba(0,0,0,0.06)]">
           <ArrowUp size={9} strokeWidth={2.2} />
           {badge}
         </span>
@@ -142,7 +142,7 @@ function OrbitCard({ emoji, badge }: OrbitCardItem) {
 
 function OrbitStatus({ label }: OrbitStatusItem) {
   return (
-    <div className="flex items-center gap-2 whitespace-nowrap rounded-full bg-navy px-4 py-2 text-sm font-semibold text-white shadow-sm">
+    <div className="flex items-center gap-2 whitespace-nowrap rounded-full bg-navy px-4 py-2 text-body font-semibold text-white shadow-sm">
       <CircleCheck size={17} />
       {label}
     </div>
@@ -298,12 +298,12 @@ export default function CommunityOrbit({
         <div className="relative mx-auto -mt-4 grid max-w-[780px] grid-cols-2 gap-x-6 gap-y-6 px-4 pb-10 sm:-mt-[clamp(48px,7vw,96px)] sm:grid-cols-4 sm:gap-x-6">
           {stats.map((stat, index) => (
             <div key={stat.label} className="grid content-start gap-2 text-center">
-              <span className="text-3xl font-semibold tracking-tight tabular-nums text-navy sm:text-5xl">
+              <span className="text-h1 font-semibold tracking-tight tabular-nums text-navy sm:text-title">
                 {inView && !reducedMotion
                   ? <CountUp value={stat.value} delay={0.9 + index * 0.12} />
                   : stat.value}
               </span>
-              <span className="mx-auto max-w-[18ch] text-xs leading-snug text-ink sm:text-sm">
+              <span className="mx-auto max-w-[18ch] text-caption leading-snug text-ink sm:text-body">
                 {stat.label}
               </span>
             </div>
@@ -317,7 +317,7 @@ export default function CommunityOrbit({
           initial={false}
           animate={show ? { y: 0 } : { y: 14 }}
           transition={{ duration: reducedMotion ? 0 : 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="mx-auto max-w-[20ch] text-balance !text-[length:var(--font-size-title-section)]"
+          className="mx-auto max-w-[20ch] text-balance text-title"
         >
           {headline}
         </motion.h2>
@@ -339,7 +339,7 @@ export default function CommunityOrbit({
                 transition={{ duration: 0.5, delay: 1.6 + i * 0.08, ease: [0.22, 1, 0.36, 1] }}
                 whileHover={{ y: -2 }}
                 whileTap={{ y: 0 }}
-                className="group flex min-h-10 items-center justify-start gap-2 rounded-full border border-navy/10 bg-white px-1.5 py-1.5 pr-3 text-left text-[12px] font-medium leading-tight text-navy shadow-[0_1px_2px_rgba(0,0,0,0.04),inset_0_1px_0_rgba(255,255,255,0.8)] transition-all duration-200 hover:border-black/[0.14] hover:shadow-[0_6px_16px_-6px_rgba(0,0,0,0.18)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2e7d3e]/40 active:shadow-none sm:h-10 sm:gap-2.5 sm:py-0 sm:pr-4 sm:text-[14px]"
+                className="group flex min-h-10 items-center justify-start gap-2 rounded-full border border-navy/10 bg-white px-1.5 py-1.5 pr-3 text-left text-caption font-medium leading-tight text-navy shadow-[0_1px_2px_rgba(0,0,0,0.04),inset_0_1px_0_rgba(255,255,255,0.8)] transition-all duration-200 hover:border-black/[0.14] hover:shadow-[0_6px_16px_-6px_rgba(0,0,0,0.18)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2e7d3e]/40 active:shadow-none sm:h-10 sm:gap-2.5 sm:py-0 sm:pr-4 sm:text-body"
               >
                 <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-paper text-navy transition-colors group-hover:bg-navy group-hover:text-white [&>svg]:h-[15px] [&>svg]:w-[15px]">
                   {t.icon}

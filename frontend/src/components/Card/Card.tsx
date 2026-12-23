@@ -121,7 +121,7 @@ export function MaterialFace({ product }: { product: Pick<MaterialCardProps["pro
   return (
     <span
       aria-hidden
-      className={`relative flex aspect-[1.59] items-center justify-center rounded-[4cqw] text-[11cqw] font-semibold shadow-[inset_0_1px_2px_#ffffff80,0_2px_2px_#0002,-20px_16px_18px_-13px_#1f3a5f52] ${finishes[product.id]}`}
+      className={`relative flex aspect-[1.59] items-center justify-center rounded-[4cqw] text-card-brand font-semibold shadow-[inset_0_1px_2px_#ffffff80,0_2px_2px_#0002,-20px_16px_18px_-13px_#1f3a5f52] ${finishes[product.id]}`}
     >
       {product.brand}
       <Wifi className="absolute top-[10%] right-[6%] size-[12%] rotate-90" />
@@ -138,7 +138,7 @@ export function MaterialCard({ product, badge, action, priceLabel, onAdd }: Mate
       <span className={`relative aspect-square w-full overflow-hidden rounded-b-2xl md:aspect-auto md:min-h-0 md:flex-1 ${background}`}>
         <span className="absolute inset-x-0 top-0 grid aspect-square place-items-center md:h-[var(--media-height)] md:aspect-auto">
           {badge && (
-            <span className="absolute top-3 left-3 rounded-full bg-navy px-2.5 py-1 text-[10px] font-semibold text-white md:top-4 md:left-4 md:text-xs">
+            <span className="absolute top-3 left-3 rounded-full bg-navy px-2.5 py-1 text-caption font-semibold text-white md:top-4 md:left-4">
               {badge}
             </span>
           )}
@@ -149,10 +149,10 @@ export function MaterialCard({ product, badge, action, priceLabel, onAdd }: Mate
       </span>
       <span className="flex w-full flex-1 flex-col px-[clamp(10px,3vw,18px)] py-4 md:flex-none md:py-5">
         <span className="flex items-center justify-between gap-1.5 max-sm:flex-col max-sm:items-start max-sm:gap-1">
-          <span className="font-serif text-[clamp(16px,4vw,22px)] leading-tight font-bold tracking-tight md:text-[clamp(22px,2vw,28px)]">{product.name}</span>
-          <span className="shrink-0 font-bold text-navy max-sm:text-sm">{priceLabel}</span>
+          <span className="font-serif text-h3 leading-tight font-bold tracking-tight">{product.name}</span>
+          <span className="shrink-0 font-bold text-navy max-sm:text-body">{priceLabel}</span>
         </span>
-        <span id={descriptionId} className="mt-2.5 grid grid-rows-[1fr] max-sm:mb-3.5 text-[13px] leading-[1.45] transition-[grid-template-rows,opacity,margin-top] duration-[350ms] ease-[ease] motion-reduce:transition-none md:pointer-fine:mt-0 md:pointer-fine:grid-rows-[0fr] md:pointer-fine:opacity-0 md:pointer-fine:group-hover:mt-2.5 md:pointer-fine:group-hover:grid-rows-[1fr] md:pointer-fine:group-hover:opacity-100 md:pointer-fine:group-focus-within:mt-2.5 md:pointer-fine:group-focus-within:grid-rows-[1fr] md:pointer-fine:group-focus-within:opacity-100">
+        <span id={descriptionId} className="mt-2.5 grid grid-rows-[1fr] max-sm:mb-3.5 text-body leading-[1.45] transition-[grid-template-rows,opacity,margin-top] duration-[350ms] ease-[ease] motion-reduce:transition-none md:pointer-fine:mt-0 md:pointer-fine:grid-rows-[0fr] md:pointer-fine:opacity-0 md:pointer-fine:group-hover:mt-2.5 md:pointer-fine:group-hover:grid-rows-[1fr] md:pointer-fine:group-hover:opacity-100 md:pointer-fine:group-focus-within:mt-2.5 md:pointer-fine:group-focus-within:grid-rows-[1fr] md:pointer-fine:group-focus-within:opacity-100">
           <span className="min-h-0 overflow-hidden">{product.description}</span>
         </span>
         <Button

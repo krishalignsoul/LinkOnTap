@@ -28,16 +28,16 @@ export default function Header({
           <Menu size={18} aria-hidden="true" />
         </button>
         <div>
-          <h1 className="font-[family-name:var(--font-heading)] text-xl font-bold leading-tight tracking-[-0.025em] text-navy sm:text-2xl">
+          <h1 className="font-[family-name:var(--font-heading)] text-h1 font-bold leading-tight tracking-[-0.025em] text-navy">
             {title}
           </h1>
           {subtitle && (
-            <p className="hidden text-xs text-ink/70 sm:block">{subtitle}</p>
+            <p className="hidden text-caption text-ink/70 sm:block">{subtitle}</p>
           )}
         </div>
       </div>
 
-      <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-navy text-xs font-bold text-white">
+      <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-navy text-caption font-bold text-white">
         {user.initials}
       </div>
     </header>

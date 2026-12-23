@@ -75,7 +75,7 @@ export default function CoreFeatureFormDialog({ feature, onSave, onClose }: Prop
         }}
       >
         <div className="flex items-center justify-between">
-          <h2 id="feature-form-title" className="text-xl font-bold">{feature ? "Edit feature" : "Add feature"}</h2>
+          <h2 id="feature-form-title" className="text-h2 font-bold">{feature ? "Edit feature" : "Add feature"}</h2>
           <button type="button" aria-label="Close" onClick={() => dialog.current?.close()} className="cursor-pointer rounded-lg p-2 hover:bg-paper">
             <X size={18} />
           </button>
@@ -106,7 +106,7 @@ export default function CoreFeatureFormDialog({ feature, onSave, onClose }: Prop
             aria-describedby="feature-image-error"
             onChange={(event) => selectImage(event.target.files?.[0])}
           />
-          <p id="feature-image-error" role="alert" className="text-sm text-red-700 empty:hidden">{error}</p>
+          <p id="feature-image-error" role="alert" className="text-body text-red-700 empty:hidden">{error}</p>
           {image && (
             <Image
               key={image}
@@ -125,8 +125,8 @@ export default function CoreFeatureFormDialog({ feature, onSave, onClose }: Prop
             />
           )}
         </div>
-        <p className="text-xs text-ink/75">Changes appear only in this table and reset on refresh.</p>
-        <div className="flex justify-end gap-3 border-t border-navy/10 pt-4 text-sm font-semibold">
+        <p className="text-caption text-ink/75">Changes appear only in this table and reset on refresh.</p>
+        <div className="flex justify-end gap-3 border-t border-navy/10 pt-4 text-button font-semibold">
           <button type="button" onClick={() => dialog.current?.close()} className="cursor-pointer rounded-xl px-4 py-2 hover:bg-paper">
             Cancel
           </button>

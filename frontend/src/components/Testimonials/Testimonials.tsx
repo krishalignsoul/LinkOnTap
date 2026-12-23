@@ -66,7 +66,7 @@ export default function Testimonials({ id, headline, reviews }: TestimonialsProp
       <Container>
         <h2
           id={titleId}
-          className="mb-[clamp(24px,3.5svh,48px)] max-w-[30ch] text-left text-[length:var(--font-size-title-section,clamp(36px,4vw,64px))] text-balance"
+          className="mb-[clamp(24px,3.5svh,48px)] max-w-[30ch] text-left text-title text-balance"
         >
           {headline}
         </h2>
@@ -93,7 +93,7 @@ export default function Testimonials({ id, headline, reviews }: TestimonialsProp
         }}
       >
         <span
-          className="flex items-end gap-[clamp(16px,2.2svh,28px)] border-r border-[var(--edge)] py-[clamp(16px,2.5svh,32px)] text-[length:var(--font-size-text-micro,12px)] font-semibold tracking-[0.16em] text-navy uppercase [writing-mode:vertical-rl] max-[640px]:pt-4 max-[640px]:text-[10px]"
+          className="flex items-end gap-[clamp(16px,2.2svh,28px)] border-r border-[var(--edge)] py-[clamp(16px,2.5svh,32px)] text-body font-semibold tracking-[0.16em] text-navy uppercase [writing-mode:vertical-rl] max-[640px]:pt-4 max-[640px]:text-caption"
           aria-hidden
         />
         <div className="testimonials-slides grid" aria-live={autoAdvance ? "off" : "polite"} aria-atomic="true">
@@ -105,21 +105,21 @@ export default function Testimonials({ id, headline, reviews }: TestimonialsProp
               className="col-start-1 row-start-1 grid grid-rows-[auto_1fr_auto] gap-[clamp(14px,2.2svh,32px)] py-[clamp(16px,2.5svh,32px)] pl-[7%] aria-hidden:invisible max-[640px]:pt-3 max-[640px]:pb-0 max-[640px]:pl-4"
             >
               <span
-                className="testimonials-number absolute top-1/2 -left-[5%] -z-[1] -translate-y-1/2 text-[clamp(180px,min(28vw,38svh),420px)] leading-none font-bold tracking-[-0.1em] text-navy/5 max-[640px]:top-[30%] max-[640px]:text-[52vw]"
+                className="testimonials-number absolute top-1/2 -left-[5%] -z-[1] -translate-y-1/2 text-testimonial-number leading-none font-bold tracking-[-0.1em] text-navy/5 max-[640px]:top-[30%] max-[640px]:text-testimonial-number-mobile"
                 aria-hidden
               >
                 {String(index + 1).padStart(2, "0")}
               </span>
-              <blockquote className="max-w-[44ch] text-[length:var(--font-size-text-quote,clamp(20px,min(2.35vw,3.4svh),36px))] leading-[1.24] font-medium tracking-[-0.04em] text-pretty max-[640px]:text-[clamp(20px,5.5vw,24px)]">
+              <blockquote className="max-w-[44ch] text-quote leading-[1.24] font-medium tracking-[-0.04em] text-pretty max-[640px]:text-quote-mobile">
                 {("“" + quote + "”").split(" ").map((word, i, words) => (
                   <span key={i} style={{ "--order": i / Math.max(1, words.length - 1) } as React.CSSProperties}>
                     {word}{i < words.length - 1 ? " " : ""}
                   </span>
                 ))}
               </blockquote>
-              <figcaption className="relative grid min-h-[52px] content-center gap-[3px] pr-[125px] pl-[44px] text-navy before:absolute before:top-1/2 before:h-px before:w-5 before:bg-current before:content-[''] max-[640px]:px-0 max-[640px]:text-[14px] max-[640px]:before:hidden">
+              <figcaption className="relative grid min-h-[52px] content-center gap-[3px] pr-[125px] pl-[44px] text-navy before:absolute before:top-1/2 before:h-px before:w-5 before:bg-current before:content-[''] max-[640px]:px-0 max-[640px]:text-body max-[640px]:before:hidden">
                 <strong>{name}</strong>
-                <span className="text-[length:var(--font-size-text-caption,14px)] max-[640px]:text-[12px]">{role}</span>
+                <span className="text-body max-[640px]:text-caption">{role}</span>
               </figcaption>
             </figure>
           ))}
@@ -145,7 +145,7 @@ export default function Testimonials({ id, headline, reviews }: TestimonialsProp
         )}
       </Container>
       <Container
-        className="testimonials-marquee mt-[clamp(16px,2.8svh,36px)] flex overflow-hidden text-[clamp(28px,min(4.2vw,5.5svh),58px)] font-bold tracking-[-0.055em] whitespace-nowrap text-navy/10 [mask-image:linear-gradient(90deg,transparent,var(--color-ink)_10%_90%,transparent)]"
+        className="testimonials-marquee mt-[clamp(16px,2.8svh,36px)] flex overflow-hidden text-testimonial-marquee font-bold tracking-[-0.055em] whitespace-nowrap text-navy/10 [mask-image:linear-gradient(90deg,transparent,var(--color-ink)_10%_90%,transparent)]"
         aria-hidden
       >
         {[0, 1].map(copy => (

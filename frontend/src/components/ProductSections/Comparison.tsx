@@ -20,10 +20,10 @@ export default function Comparison({ content }: ComparisonProps) {
   return (
     <section aria-labelledby="comparison-heading" className="bg-white py-[clamp(56px,7vw,112px)]">
       <Container size="lg">
-        <h2 id="comparison-heading" className="text-center text-balance">{content.heading}</h2>
+        <h2 id="comparison-heading" className="text-title text-center text-balance">{content.heading}</h2>
         <p className="mx-auto mt-4 max-w-[52ch] text-center text-balance text-ink/75">{content.description}</p>
         <div className="mt-[clamp(32px,4vw,60px)] overflow-hidden rounded-[clamp(18px,2vw,32px)] border border-navy/15">
-          <table aria-labelledby="comparison-heading" className="w-full table-fixed text-left text-sm sm:text-base lg:text-lg">
+          <table aria-labelledby="comparison-heading" className="w-full table-fixed text-left text-description">
             <thead>
               <tr>
                 <th scope="col" className="bg-ivory px-3 py-5 text-ink/75 sm:px-7">{content.before}</th>
@@ -62,7 +62,7 @@ export default function Comparison({ content }: ComparisonProps) {
             </tbody>
           </table>
           <div className="flex justify-end border-t border-navy/10 bg-ivory px-4 py-4 sm:px-7">
-            <a href={content.href} className="inline-flex items-center gap-2 text-sm font-bold text-navy hover:underline">
+            <a href={content.href} className="inline-flex items-center gap-2 text-body font-bold text-navy hover:underline">
               {content.action}
               <ArrowUp aria-hidden size={16} />
             </a>

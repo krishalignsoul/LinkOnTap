@@ -69,8 +69,8 @@ function Save() {
       <div className="how-field">{contact.name}<span>✓</span></div>
       <div className="how-canvas">
         <div className="grid justify-items-center gap-2 text-center">
-          <span className="grid size-16 place-items-center rounded-full bg-navy text-xl font-bold text-white">LT</span>
-          <strong className="text-lg">{contact.name}</strong>
+          <span className="grid size-16 place-items-center rounded-full bg-navy text-h1 font-bold text-white">LT</span>
+          <strong className="text-h2">{contact.name}</strong>
           <span>{contact.role}</span>
           <span>{contact.website || origin}</span>
         </div>

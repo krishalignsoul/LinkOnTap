@@ -39,7 +39,7 @@ export default function DownloadButton({
         className="m-auto w-[min(460px,94vw)] rounded-[26px] bg-white px-[28px] pt-[50px] pb-[38px] text-center text-inherit backdrop:bg-ink/55"
       >
         <button
-          className="absolute top-1 right-4 cursor-pointer text-[30px]"
+          className="absolute top-1 right-4 cursor-pointer text-h1"
           aria-label="Close"
           onClick={() => dialog.current?.close()}
         >
@@ -47,7 +47,7 @@ export default function DownloadButton({
         </button>
         <h2
           id={title}
-          className="mb-[18px] text-[length:var(--font-size-title-modal,30px)] text-navy"
+          className="mb-[18px] text-h2 text-navy"
         >
           Download LinkOnTap
         </h2>

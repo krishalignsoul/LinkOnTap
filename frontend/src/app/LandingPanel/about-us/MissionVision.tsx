@@ -58,7 +58,7 @@ export default function MissionVision() {
                   aria-hidden={!isActive}
                 >
                   <h2
-                    className={`mv-title flex w-fit flex-wrap items-baseline gap-[0.2em] text-[clamp(40px,6vw,114px)] leading-none tracking-[-0.055em] max-[760px]:text-[clamp(32px,9.3vw,64px)] ${
+                    className={`mv-title flex w-fit flex-wrap items-baseline gap-[0.2em] text-title leading-none tracking-[-0.055em] ${
                       isActive
                         ? "translate-y-0 opacity-100"
                         : isPast
@@ -68,7 +68,7 @@ export default function MissionVision() {
                             : "translate-y-[calc(100%+48px)] opacity-0 pointer-events-none"
                     }`}
                   >
-                    <span className="whitespace-nowrap text-[0.23em] tracking-[0.13em]">
+                    <span className="whitespace-nowrap text-superscript tracking-[0.13em]">
                       {eyebrow}
                     </span>{" "}
                     <span>{title}</span>
@@ -76,8 +76,8 @@ export default function MissionVision() {
                   <p
                     className={`mv-copy justify-self-end leading-[1.5] text-ink text-pretty max-[760px]:max-w-[42ch] max-[760px]:justify-self-start ${
                       description.length > 220
-                        ? "max-w-[44ch] text-[clamp(15px,1.3vw,22px)]"
-                        : "max-w-[34ch] text-[clamp(17px,1.55vw,27px)]"
+                        ? "max-w-[44ch] text-description"
+                        : "max-w-[34ch] text-description"
                     } ${
                       isActive
                         ? "translate-y-0 opacity-100"

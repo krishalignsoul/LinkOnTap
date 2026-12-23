@@ -84,8 +84,8 @@ export default function HeroSvgField() {
             aria-invalid={!!error}
             aria-describedby="hero-svg-error"
           />
-          <p id="hero-svg-error" role="alert" className="text-sm text-red-700 empty:hidden">{error}</p>
-          <button type="button" onClick={() => load()} className="cursor-pointer text-sm font-semibold text-navy underline underline-offset-4">
+          <p id="hero-svg-error" role="alert" className="text-body text-red-700 empty:hidden">{error}</p>
+          <button type="button" onClick={() => load()} className="cursor-pointer text-button font-semibold text-navy underline underline-offset-4">
             Load original SVG markup
           </button>
         </div>
@@ -102,7 +102,7 @@ export default function HeroSvgField() {
               setError("This illustration couldn’t be displayed.");
             }}
           />
-          <figcaption className="text-xs text-ink/75">
+          <figcaption className="text-caption text-ink/75">
             {preview === original ? "Original illustration" : "SVG preview"}
           </figcaption>
         </figure>

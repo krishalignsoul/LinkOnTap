@@ -15,7 +15,7 @@ function AddDataButton({ onClick }: { onClick: () => void }) {
       type="button"
       aria-haspopup="dialog"
       onClick={onClick}
-      className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-navy px-4 py-2.5 text-sm font-semibold text-white hover:bg-navy/90"
+      className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-navy px-4 py-2.5 text-button font-semibold text-white hover:bg-navy/90"
     >
       <Plus size={16} aria-hidden="true" /> Add Data
     </button>

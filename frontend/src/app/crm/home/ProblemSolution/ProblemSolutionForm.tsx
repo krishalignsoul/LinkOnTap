@@ -45,7 +45,7 @@ function ItemImage({ name, label }: { name: string; label: string }) {
           setPreview(URL.createObjectURL(file));
         }}
       />
-      <p id={`${name}-hint`} aria-live="polite" className={error ? "text-xs text-red-700" : "text-xs text-ink/70"}>
+      <p id={`${name}-hint`} aria-live="polite" className={error ? "text-caption text-red-700" : "text-caption text-ink/70"}>
         {error || "PNG, JPEG, WebP or SVG"}
       </p>
       {preview && (
@@ -62,7 +62,7 @@ function ItemImage({ name, label }: { name: string; label: string }) {
           />
           <button
             type="button"
-            className="cursor-pointer text-sm font-semibold text-red-700 hover:underline"
+            className="cursor-pointer text-button font-semibold text-red-700 hover:underline"
             onClick={() => clearImage()}
           >
             Remove image
@@ -130,10 +130,10 @@ export default function ProblemSolutionForm() {
       }}
     >
       <div>
-        <h2 className="font-[family-name:var(--font-heading)] text-xl font-bold tracking-[-0.02em] text-navy sm:text-2xl">
+        <h2 className="font-[family-name:var(--font-heading)] text-h2 font-bold tracking-[-0.02em] text-navy">
           Edit problem and solution
         </h2>
-        <p className="mt-1 text-sm text-ink/70">Edits are temporary and won’t affect the landing page.</p>
+        <p className="mt-1 text-body text-ink/70">Edits are temporary and won’t affect the landing page.</p>
       </div>
       <OutlinedInput
         id="comparison-eyebrow"
@@ -170,7 +170,7 @@ export default function ProblemSolutionForm() {
               setBanner(file ? URL.createObjectURL(file) : "");
             }}
           />
-          <p id="banner-error" role="alert" className="mt-2 text-sm text-red-700 empty:hidden">{error}</p>
+          <p id="banner-error" role="alert" className="mt-2 text-body text-red-700 empty:hidden">{error}</p>
         </div>
         <Image
           src={banner || ASSETS.images.problemSolutionBanner}
@@ -182,7 +182,7 @@ export default function ProblemSolutionForm() {
           onError={() => setError("Couldn’t display the banner. Choose another image.")}
         />
       </div>
-      <div className="flex flex-wrap items-center gap-4 border-t border-navy/10 pt-5 text-sm font-semibold">
+      <div className="flex flex-wrap items-center gap-4 border-t border-navy/10 pt-5 text-button font-semibold">
         <button type="reset" className="flex cursor-pointer items-center gap-2 hover:underline">
           <RotateCcw size={15} /> Restore defaults
         </button>

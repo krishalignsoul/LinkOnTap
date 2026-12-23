@@ -31,9 +31,9 @@ export default function ProductHero({ content }: ProductHeroProps) {
           bottomLines={content.bottomLines}
           actions={
             <div className="text-center">
-              <p className="mx-auto max-w-[58ch] text-base leading-relaxed text-balance">{content.description}</p>
-              <p className="mt-3 mb-7 text-sm font-semibold text-navy">{content.included}</p>
-              <div className="flex flex-wrap justify-center gap-3 max-[960px]:[&_:is(a,button)]:h-11 max-[960px]:[&_:is(a,button)]:px-3 max-[960px]:[&_:is(a,button)]:text-xs">
+              <p className="mx-auto max-w-[58ch] text-description leading-relaxed text-balance">{content.description}</p>
+              <p className="mt-3 mb-7 text-body font-semibold text-navy">{content.included}</p>
+              <div className="flex flex-wrap justify-center gap-3 max-[960px]:[&_:is(a,button)]:h-11 max-[960px]:[&_:is(a,button)]:px-3 max-[960px]:[&_:is(a,button)]:text-caption">
                 {content.download ? (
                   <DownloadApp label={content.download} />
                 ) : (

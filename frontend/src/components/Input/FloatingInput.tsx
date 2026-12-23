@@ -14,16 +14,16 @@ const floatingColors = {
 
 const inputStyles = {
   file: cn(
-    "block w-full min-w-0 cursor-pointer truncate rounded-[10px] border border-navy/20 bg-white p-0.5 pr-3 text-sm font-normal text-ink outline-none",
-    "file:mr-3 file:cursor-pointer file:rounded-[10px] file:border-0 file:bg-navy file:px-4 file:py-2 file:text-sm file:font-normal file:text-white file:transition-colors sm:file:mr-5 sm:file:px-5",
+    "block w-full min-w-0 cursor-pointer truncate rounded-[10px] border border-navy/20 bg-white p-0.5 pr-3 text-body font-normal text-ink outline-none",
+    "file:mr-3 file:cursor-pointer file:rounded-[10px] file:border-0 file:bg-navy file:px-4 file:py-2 file:text-body file:font-normal file:text-white file:transition-colors sm:file:mr-5 sm:file:px-5",
     "hover:file:bg-navy/90 focus-visible:border-navy focus-visible:ring-2 focus-visible:ring-navy/15"
   ),
   floating: "lot-float-control font-bold",
-  outlined: "block w-full rounded-lg border border-[#d4d0d0] bg-transparent px-4 py-3 text-base leading-5 font-normal text-[#2d2d2d] outline-none transition-colors focus:border-[#008fc8] sm:text-sm",
+  outlined: "block w-full rounded-lg border border-[#d4d0d0] bg-transparent px-4 py-3 text-description leading-5 font-normal text-[#2d2d2d] outline-none transition-colors focus:border-[#008fc8] sm:text-body",
   checkbox: "size-4 cursor-pointer accent-navy",
-  otp: "aspect-square w-full rounded-xl border border-navy/20 bg-paper/40 text-center font-[family-name:var(--font-heading)] text-xl font-bold text-navy transition-colors focus:border-navy focus:bg-white focus:outline-none focus:ring-2 focus:ring-navy/15",
-  search: "w-full min-w-0 bg-transparent font-[family-name:var(--font-body)] text-[13px] text-ink placeholder:truncate placeholder:text-ink/50 focus:outline-none sm:text-sm [&::-webkit-search-cancel-button]:hidden",
-  subscribe: "subscribe-input-field h-full min-w-0 max-w-[170px] border-0 bg-paper pl-[15px] text-[1em] text-ink outline-none placeholder:text-navy/60",
+  otp: "aspect-square w-full rounded-xl border border-navy/20 bg-paper/40 text-center font-[family-name:var(--font-heading)] text-h2 font-bold text-navy transition-colors focus:border-navy focus:bg-white focus:outline-none focus:ring-2 focus:ring-navy/15",
+  search: "w-full min-w-0 bg-transparent font-[family-name:var(--font-body)] text-body text-ink placeholder:truncate placeholder:text-ink/50 focus:outline-none [&::-webkit-search-cancel-button]:hidden",
+  subscribe: "subscribe-input-field h-full min-w-0 max-w-[170px] border-0 bg-paper pl-[15px] text-body text-ink outline-none placeholder:text-navy/60",
 } as const;
 
 type InputProps = React.ComponentPropsWithRef<"input"> & {
@@ -142,7 +142,7 @@ function OutlinedField({
 }: React.PropsWithChildren<BaseFloatingFieldProps>) {
   return (
     <div className={cn("flex min-w-0 flex-col gap-2", className)}>
-      <label htmlFor={id} className="text-sm font-medium text-[#3d3d3d]">
+      <label htmlFor={id} className="text-h4 font-medium text-[#3d3d3d]">
         {label}
       </label>
       {children}

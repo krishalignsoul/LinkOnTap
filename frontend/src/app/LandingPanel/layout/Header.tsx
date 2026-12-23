@@ -43,7 +43,7 @@ function HeaderMenu({ profile = false }) {
       <button
         ref={trigger}
         type="button"
-        className="flex cursor-pointer items-center gap-1.5 font-bold"
+        className="flex cursor-pointer items-center gap-1.5 text-navbar-text font-bold"
         aria-expanded={open}
         aria-controls={id}
         onClick={() => setOpen(value => !value)}
@@ -59,7 +59,7 @@ function HeaderMenu({ profile = false }) {
       <div
         id={id}
         hidden={!open}
-        className="mt-3 w-52 rounded-2xl bg-white p-2 text-sm font-semibold text-navy shadow-lg min-[961px]:absolute min-[961px]:right-0 min-[961px]:z-10"
+        className="mt-3 w-52 rounded-2xl bg-white p-2 font-semibold text-navy shadow-lg min-[961px]:absolute min-[961px]:right-0 min-[961px]:z-10"
       >
         {links.map(([label, href]) => href ? (
           <Link
@@ -75,7 +75,7 @@ function HeaderMenu({ profile = false }) {
             key={label}
             type="button"
             disabled
-            className="block w-full px-4 py-3 text-left text-navy/65 last:border-t last:border-navy/15"
+            className="block w-full px-4 py-3 text-left text-navbar-text text-navy/65 last:border-t last:border-navy/15"
           >
             {label}
           </button>
@@ -87,7 +87,7 @@ function HeaderMenu({ profile = false }) {
 
 export default function Header({ signedIn = false }: { signedIn?: boolean }) {
   const account = signedIn ? <HeaderMenu profile /> : (
-    <button type="button" disabled className="font-bold text-paper/80">
+    <button type="button" disabled className="text-navbar-text font-bold text-paper/80">
       {headerContent.login}
     </button>
   );
@@ -97,7 +97,7 @@ export default function Header({ signedIn = false }: { signedIn?: boolean }) {
       brand={<Brand />}
       navigation={navigationConfig}
       navSize="sm"
-      className="whitespace-nowrap max-[380px]:[&_.bar]:w-[96%] max-[380px]:[&_.bar]:gap-1 max-[1100px]:[&_.brand]:text-[21px] max-[380px]:[&_.brand]:text-[17px] min-[961px]:max-[1100px]:[&_nav]:gap-4"
+      className="whitespace-nowrap max-[380px]:[&_.bar]:w-[96%] max-[380px]:[&_.bar]:gap-1 min-[961px]:max-[1100px]:[&_nav]:gap-4"
       navigationEnd={
         <>
           <HeaderMenu />
@@ -105,13 +105,13 @@ export default function Header({ signedIn = false }: { signedIn?: boolean }) {
         </>
       }
       actions={
-        <div className="flex items-center gap-5 text-sm">
+        <div className="flex items-center gap-5 text-navbar-text">
           <div className="max-[961px]:hidden">{account}</div>
           <ButtonLink
             href={headerCtaConfig.href}
             variant={headerCtaConfig.variant}
             size={headerCtaConfig.size}
-            className="bg-white text-navy hover:bg-sky hover:text-ink max-[1100px]:w-auto max-[760px]:h-10 max-[420px]:px-2 max-[420px]:text-[11px]"
+            className="bg-white text-navy hover:bg-sky hover:text-ink max-[1100px]:w-auto max-[760px]:h-10 max-[420px]:px-2 max-[420px]:text-caption"
           >
             {headerCtaConfig.label}
           </ButtonLink>

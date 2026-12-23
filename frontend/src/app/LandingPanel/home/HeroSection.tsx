@@ -92,12 +92,12 @@ export default function HeroSection() {
     <section className="hero sticky top-[clamp(72px,5.6vw,94px)] flex min-h-[var(--hero-height)] items-center max-[760px]:top-[66px]">
       <Container>
         <div ref={copy} className="copy relative z-[1] w-[min(75%,920px)] pt-[40px] pb-[88px] [@media(min-width:560px)_and_(max-height:640px)_and_(orientation:landscape)]:pb-[48px]! max-[960px]:w-[56%] max-[960px]:portrait:w-full max-[960px]:portrait:pt-[clamp(14px,3.2dvh,40px)] max-[960px]:portrait:pb-[56px] max-[559px]:w-full max-[559px]:pt-[clamp(14px,3.2dvh,40px)] max-[559px]:pb-[56px]">
-          <span className="mb-[clamp(8px,1.8dvh,18px)] flex items-center text-sky/50 gap-[0.25em] text-[clamp(26px,3vw,42px)] leading-none font-semibold tracking-tight tabular-nums">
+          <h1 className="mb-[clamp(8px,1.8dvh,18px)] flex items-center text-sky/50 gap-[0.25em] text-h1 leading-none font-semibold tracking-tight tabular-nums">
             <span aria-hidden>{String(step + 1).padStart(2, "0")}.</span>
             <span className="text font-semibold whitespace-nowrap text-sky/50">{hero.steps[step].title}</span>
-          </span>
+          </h1>
           {/* Reserve the original copy height so the controls and mobile video stay fixed. */}
-          <h1 className="grid text-[length:var(--font-size-title-hero-fallback,min(4.05vw,82px))] leading-[1.09] tracking-[-0.05em] text-navy min-[961px]:text-[length:var(--font-size-title-hero,min(3.7vw,8dvh,74px))] max-[960px]:text-[4.35vw] max-[960px]:portrait:text-[length:var(--font-size-title-hero-mobile,clamp(25px,8.2vw,46px))] max-[960px]:portrait:leading-[1.05] max-[960px]:portrait:tracking-[-0.045em] max-[559px]:text-[length:var(--font-size-title-hero-mobile,clamp(25px,8.2vw,46px))] max-[559px]:leading-[1.05] max-[559px]:tracking-[-0.045em]">
+          <div className="grid font-[family-name:var(--font-heading)] text-title font-bold leading-[1.09] tracking-[-0.05em] text-navy max-[960px]:portrait:leading-[1.05] max-[960px]:portrait:tracking-[-0.045em] max-[559px]:leading-[1.05] max-[559px]:tracking-[-0.045em]">
             <span aria-hidden className="invisible col-start-1 row-start-1">
               {hero.headline.map(line => <span key={line} className="block">{line} </span>)}
             </span>
@@ -106,19 +106,19 @@ export default function HeroSection() {
                 <span key={index} data-hero-part className="block">{line} </span>
               ))}
             </span>
-          </h1>
+          </div>
           <div className="@container max-w-[min(39vw,650px)] max-[960px]:max-w-[46vw] max-[960px]:portrait:max-w-[min(84vw,460px)] max-[559px]:max-w-[min(84vw,460px)] [@media(min-width:560px)_and_(max-height:640px)_and_(orientation:landscape)]:max-w-full">
-            <p className="grid my-[1.6em] mb-[2em] min-[961px]:text-[length:var(--font-size-desc-hero,clamp(17px,min(1.35vw,3dvh),24px))] max-[960px]:portrait:my-[clamp(10px,2dvh,22px)] max-[960px]:portrait:mb-[clamp(14px,2.4dvh,26px)] max-[960px]:portrait:text-[length:var(--font-size-desc-hero-mobile,clamp(12.5px,3.45vw,17px))] max-[960px]:portrait:leading-[1.4] max-[559px]:my-[clamp(10px,2dvh,22px)] max-[559px]:mb-[clamp(14px,2.4dvh,26px)] max-[559px]:text-[length:var(--font-size-desc-hero-mobile,clamp(12.5px,3.45vw,17px))] max-[559px]:leading-[1.4]">
+            <p className="grid my-[1.6em] mb-[2em] text-description max-[960px]:portrait:my-[clamp(10px,2dvh,22px)] max-[960px]:portrait:mb-[clamp(14px,2.4dvh,26px)] max-[960px]:portrait:leading-[1.4] max-[559px]:my-[clamp(10px,2dvh,22px)] max-[559px]:mb-[clamp(14px,2.4dvh,26px)] max-[559px]:leading-[1.4]">
               <span aria-hidden className="invisible col-start-1 row-start-1">{hero.description}</span>
               <span data-hero-part className="col-start-1 row-start-1">
                 {hero.steps[step].description}
               </span>
             </p>
             <div className="actions relative grid max-w-[452px] grid-cols-2 items-center gap-[12px] max-[960px]:portrait:gap-[10px] max-[559px]:gap-[10px]">
-              <ButtonLink href={`${ROUTES.nfcCard}#materials`} variant="primary" fullWidth className="px-2 @max-[340px]:text-xs">
+              <ButtonLink href={`${ROUTES.nfcCard}#materials`} variant="primary" fullWidth className="px-2 @max-[340px]:text-caption">
                 {hero.primary}
               </ButtonLink>
-              <DownloadButton label={hero.secondary} variant="secondary" className="w-full px-2 @max-[340px]:text-xs" />
+              <DownloadButton label={hero.secondary} variant="secondary" className="w-full px-2 @max-[340px]:text-caption" />
               <div ref={progress} aria-hidden className="hero-progress absolute top-[calc(100%+var(--progress-offset,42px))] left-0 mt-0! flex w-[96%] -translate-y-1/2 items-center gap-[8%] text-navy">
                 <div className="flex h-[6px] flex-1 gap-[6px]">
                   {hero.steps.map(({ start }, index) => (

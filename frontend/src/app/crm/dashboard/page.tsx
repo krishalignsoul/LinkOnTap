@@ -12,7 +12,7 @@ export default function CrmDashboardPage() {
 
   return (
     <CrmShell title={pageTitle} subtitle={`${greeting} — ${subtitle}`}>
-      <p className="text-sm text-ink/75 sm:hidden">
+      <p className="text-body text-ink/75 sm:hidden">
         {greeting} — {subtitle}
       </p>
 

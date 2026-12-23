@@ -88,11 +88,11 @@ export default function SupportHero() {
         <div className="max-w-[680px]">
           <h1
             id="support-hero-heading"
-            className="text-[length:var(--font-size-title-subpage-hero,clamp(36px,5vw,68px))] leading-[1.05] tracking-[-0.04em] text-navy text-balance"
+            className="text-title leading-[1.05] tracking-[-0.04em] text-navy text-balance"
           >
             {headline}
           </h1>
-          <p className="mt-3 max-w-[58ch] font-[family-name:var(--font-description)] text-[length:var(--font-size-desc-section,clamp(16px,1.25vw,19px))] leading-[1.55] text-ink/80">
+          <p className="mt-3 max-w-[58ch] font-[family-name:var(--font-description)] text-description leading-[1.55] text-ink/80">
             {subtitle}
           </p>
         </div>
@@ -113,7 +113,7 @@ export default function SupportHero() {
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setActiveCategory(category)}
-                  className={`shrink-0 cursor-pointer rounded-full px-3.5 py-1.5 font-[family-name:var(--font-body)] text-[13px] font-medium whitespace-nowrap transition-colors sm:px-4 sm:text-sm ${
+                  className={`shrink-0 cursor-pointer rounded-full px-3.5 py-1.5 font-[family-name:var(--font-body)] text-body font-medium whitespace-nowrap transition-colors sm:px-4 ${
                     isActive
                       ? "bg-navy text-white"
                       : "text-ink/75 hover:text-navy"
@@ -197,10 +197,10 @@ export default function SupportHero() {
                           <Icon size={20} aria-hidden="true" />
                         </span>
                         <div>
-                          <h3 className="font-[family-name:var(--font-heading)] text-lg font-bold leading-snug tracking-[-0.02em] text-navy">
+                          <h3 className="font-[family-name:var(--font-heading)] text-h2 font-bold leading-snug tracking-[-0.02em] text-navy">
                             {topic.title}
                           </h3>
-                          <p className="mt-0.5 font-[family-name:var(--font-description)] text-sm text-ink/70">
+                          <p className="mt-0.5 font-[family-name:var(--font-description)] text-description text-ink/70">
                             {topic.lastUpdated}
                           </p>
                         </div>
@@ -217,7 +217,7 @@ export default function SupportHero() {
             </motion.div>
           ) : (
             <div className="rounded-xl border border-navy/10 bg-white px-6 py-10 text-center">
-              <p className="font-[family-name:var(--font-heading)] text-base font-bold text-navy">
+              <p className="font-[family-name:var(--font-heading)] text-description font-bold text-navy">
                 No matching topics found
               </p>
               <button
@@ -226,7 +226,7 @@ export default function SupportHero() {
                   setQuery("");
                   setActiveCategory("All");
                 }}
-                className="mt-3 cursor-pointer rounded-full bg-navy px-4 py-1.5 text-sm font-medium text-white hover:bg-navy/90"
+                className="mt-3 cursor-pointer rounded-full bg-navy px-4 py-1.5 text-body font-medium text-white hover:bg-navy/90"
               >
                 {clearButtonLabel}
               </button>

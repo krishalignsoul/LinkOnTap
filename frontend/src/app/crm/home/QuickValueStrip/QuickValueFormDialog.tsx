@@ -44,7 +44,7 @@ export default function QuickValueFormDialog({ benefit, onSave, onClose }: Props
         }}
       >
         <div className="flex items-center justify-between">
-          <h2 id="benefit-form-title" className="text-xl font-bold">{benefit ? "Edit benefit" : "Add benefit"}</h2>
+          <h2 id="benefit-form-title" className="text-h2 font-bold">{benefit ? "Edit benefit" : "Add benefit"}</h2>
           <button
             type="button"
             aria-label="Close"
@@ -62,8 +62,8 @@ export default function QuickValueFormDialog({ benefit, onSave, onClose }: Props
           onChange={(event) => setLabel(event.target.value)}
         />
         <LucidePicker value={icon} onChange={setIcon} />
-        <p className="text-xs text-ink/75">Changes apply only to this table and reset on refresh.</p>
-        <div className="flex justify-end gap-3 border-t border-navy/10 pt-4 text-sm font-semibold">
+        <p className="text-caption text-ink/75">Changes apply only to this table and reset on refresh.</p>
+        <div className="flex justify-end gap-3 border-t border-navy/10 pt-4 text-button font-semibold">
           <button type="button" onClick={() => dialog.current?.close()} className="cursor-pointer rounded-xl px-4 py-2 hover:bg-paper">
             Cancel
           </button>

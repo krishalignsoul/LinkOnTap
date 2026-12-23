@@ -83,7 +83,7 @@ export default function MaterialSelection({ content }: MaterialSelectionProps) {
   return (
     <section id="materials" aria-labelledby="materials-heading" className="bg-white py-[clamp(56px,7vw,112px)]">
       <Container>
-        <h2 id="materials-heading" className="mb-8">{content.heading}</h2>
+        <h2 id="materials-heading" className="text-title mb-8">{content.heading}</h2>
         <div className="grid grid-cols-2 gap-3 sm:items-start sm:gap-5 xl:grid-cols-4">
           {products.map(product => (
             <MaterialCard

@@ -26,7 +26,7 @@ export default function TableActionMenu({ label, onView, onEdit, onDelete }: Tab
       <div
         id={menuId}
         popover="auto"
-        className="fixed inset-auto m-0 w-36 rounded-xl border border-navy/10 bg-white p-1.5 text-left text-sm text-navy shadow-lg [position-area:bottom_span-left] [position-try-fallbacks:flip-block]"
+        className="fixed inset-auto m-0 w-36 rounded-xl border border-navy/10 bg-white p-1.5 text-left text-body text-navy shadow-lg [position-area:bottom_span-left] [position-try-fallbacks:flip-block]"
       >
         <button
           type="button"

@@ -157,7 +157,7 @@ export default function Timeline(props: TimelineProps) {
         aria-labelledby={`${id}-title`}
       >
         <div
-          className="sticky top-[calc(clamp(72px,5.6vw,94px)+32px)] mb-3 self-start pr-[22px] text-right text-[14px] font-medium text-[var(--muted)] after:absolute after:top-4 after:left-full after:size-3 after:-translate-x-1/2 after:-translate-y-1/2 after:rounded-full after:bg-navy after:shadow-[0_0_0_4px_var(--color-paper)] after:content-[''] max-[940px]:top-[clamp(72px,5.6vw,94px)] max-[940px]:z-[1] max-[940px]:flex max-[940px]:items-center max-[940px]:gap-[10px] max-[940px]:bg-white max-[940px]:py-2 max-[940px]:pr-0 max-[940px]:after:top-1/2 max-[940px]:after:left-[calc(var(--axis)-var(--indent))] max-[760px]:top-[66px]"
+          className="sticky top-[calc(clamp(72px,5.6vw,94px)+32px)] mb-3 self-start pr-[22px] text-right text-body font-medium text-[var(--muted)] after:absolute after:top-4 after:left-full after:size-3 after:-translate-x-1/2 after:-translate-y-1/2 after:rounded-full after:bg-navy after:shadow-[0_0_0_4px_var(--color-paper)] after:content-[''] max-[940px]:top-[clamp(72px,5.6vw,94px)] max-[940px]:z-[1] max-[940px]:flex max-[940px]:items-center max-[940px]:gap-[10px] max-[940px]:bg-white max-[940px]:py-2 max-[940px]:pr-0 max-[940px]:after:top-1/2 max-[940px]:after:left-[calc(var(--axis)-var(--indent))] max-[760px]:top-[66px]"
           aria-hidden
         >
           <span className="mt-[2px] mr-0 mb-[10px] ml-auto block w-fit rounded-[6px] bg-navy px-3 py-1 font-bold text-white max-[940px]:my-[2px]">
@@ -519,12 +519,12 @@ function HorizontalTimeline({
             {/* Intro column: Title + subtitle above line, period label below line */}
             <div className="grid shrink-0 grid-rows-2 w-[clamp(220px,20vw,320px)] max-[600px]:w-[68vw]">
               <div className="flex flex-col justify-end pb-7">
-                <h2 className="font-[family-name:var(--font-heading)] font-bold !text-[clamp(24px,2.6vw,42px)] !leading-[0.98] !tracking-[-0.03em]">
+                <h2 className="font-[family-name:var(--font-heading)] font-bold text-title !leading-[0.98] !tracking-[-0.03em]">
                   {title}
                 </h2>
                 {subtitle ? (
                   <p
-                    className="mt-3 font-[family-name:var(--font-description)] !text-[clamp(13px,1.05vw,16px)] !leading-[1.45]"
+                    className="mt-3 font-[family-name:var(--font-description)] text-description !leading-[1.45]"
                     style={mutedTextStyle}
                   >
                     {subtitle}
@@ -533,7 +533,7 @@ function HorizontalTimeline({
               </div>
               <div className="pt-7">
                 <p
-                  className="font-[family-name:var(--font-heading)] font-bold !text-[clamp(14px,1.3vw,20px)] !leading-none"
+                  className="font-[family-name:var(--font-heading)] font-bold !text-h3 !leading-none"
                   style={mutedTextStyle}
                 >
                   {periodLabel}
@@ -574,19 +574,19 @@ function HorizontalTimeline({
 
                   <div className="space-y-2">
                     <h4
-                      className={`title-${item.id} font-[family-name:var(--font-heading)] font-bold !text-[clamp(18px,2vw,30px)] !leading-[1.08]`}
+                      className={`title-${item.id} font-[family-name:var(--font-heading)] font-bold text-h2 !leading-[1.08]`}
                     >
                       {item.heading}
                     </h4>
                     {item.subheading ? (
                       <div
-                        className={`subheading-${item.id} opacity-0 text-xs sm:text-sm font-bold tracking-wide`}
+                        className={`subheading-${item.id} opacity-0 text-caption sm:text-body font-bold tracking-wide`}
                       >
                         {item.subheading}
                       </div>
                     ) : null}
                     <p
-                      className={`description-${item.id} font-[family-name:var(--font-description)] !text-[clamp(13px,1.05vw,16px)] !leading-[1.45]`}
+                      className={`description-${item.id} font-[family-name:var(--font-description)] text-description !leading-[1.45]`}
                       style={mutedTextStyle}
                     >
                       {item.content}
@@ -648,7 +648,7 @@ function TimelineStep({ title, description, image, index }: AlternatingStep & { 
     <li className="relative grid items-center gap-5 py-7 pl-14 md:grid-cols-2 md:gap-28 md:py-10 md:pl-0">
       <span
         aria-hidden
-        className="absolute top-1/2 left-5 z-10 grid size-10 -translate-1/2 place-items-center rounded-full border border-navy bg-white text-sm font-bold text-navy ring-8 ring-ivory motion-reduce:bg-navy motion-reduce:text-white md:left-1/2 md:size-12"
+        className="absolute top-1/2 left-5 z-10 grid size-10 -translate-1/2 place-items-center rounded-full border border-navy bg-white text-body font-bold text-navy ring-8 ring-ivory motion-reduce:bg-navy motion-reduce:text-white md:left-1/2 md:size-12"
       >
         {String(index + 1).padStart(2, "0")}
       </span>
@@ -658,8 +658,8 @@ function TimelineStep({ title, description, image, index }: AlternatingStep & { 
         <Image src={image} alt="" fill sizes="(max-width: 767px) 85vw, (max-width: 1280px) 40vw, 550px" className="object-cover" />
       </div>
       <div className={`motion-safe:opacity-0 ${index % 2 ? "md:text-right" : ""}`}>
-        <h3 className="text-[clamp(24px,2.5vw,38px)] leading-tight tracking-[-0.04em] text-navy">{title}</h3>
-        <p className={`mt-3 max-w-[38ch] text-[clamp(16px,1.3vw,20px)] text-ink/80 ${index % 2 ? "md:ml-auto" : ""}`}>{description}</p>
+        <h3 className="text-h2 leading-tight tracking-[-0.04em] text-navy">{title}</h3>
+        <p className={`mt-3 max-w-[38ch] text-description text-ink/80 ${index % 2 ? "md:ml-auto" : ""}`}>{description}</p>
       </div>
     </li>
   );

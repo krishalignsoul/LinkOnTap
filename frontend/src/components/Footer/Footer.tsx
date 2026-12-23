@@ -68,15 +68,15 @@ const variantStyles: Record<
 const sizeStyles: Record<FooterSize, { columns: string; bottom: string }> = {
   sm: {
     columns: "py-9 gap-y-6 gap-x-3 min-[561px]:gap-6",
-    bottom: "py-5 text-xs",
+    bottom: "py-5 text-caption",
   },
   md: {
     columns: "py-10 min-[561px]:pt-[62px] min-[561px]:pb-[46px] gap-y-[26px] gap-x-3 min-[561px]:gap-8",
-    bottom: "pt-6 pb-8 text-[length:var(--font-size-text-footer-bottom,13px)]",
+    bottom: "pt-6 pb-8 text-body",
   },
   lg: {
     columns: "py-16 min-[561px]:py-20 gap-y-8 gap-x-4 min-[561px]:gap-10",
-    bottom: "py-8 text-sm",
+    bottom: "py-8 text-body",
   },
 };
 
@@ -105,7 +105,7 @@ export function Footer({
       <Container
         size={containerSize}
         className={cn(
-          "grid grid-cols-2 min-[561px]:grid-cols-[1fr_1fr_1.4fr] min-[941px]:grid-cols-[1.5fr_1fr_1fr_1.25fr] font-[family-name:var(--font-body)] text-[length:var(--font-size-text-footer,14px)] font-medium",
+          "grid grid-cols-2 min-[561px]:grid-cols-[1fr_1fr_1.4fr] min-[941px]:grid-cols-[1.5fr_1fr_1fr_1.25fr] font-[family-name:var(--font-body)] text-body font-medium",
           spacing.columns,
           socialLinks.length > 0 && "pb-5 min-[561px]:pb-6"
         )}
@@ -116,7 +116,7 @@ export function Footer({
         >
           <div className="w-fit">{brand}</div>
           {tagline && (
-            <p className="my-4 text-[length:var(--font-size-text-footer-tagline,15px)] max-w-none min-[941px]:max-w-[28ch]">
+            <p className="my-4 text-body max-w-none min-[941px]:max-w-[28ch]">
               {tagline}
             </p>
           )}
@@ -127,7 +127,7 @@ export function Footer({
             key={group.heading}
             className="group last:col-span-2 min-[561px]:last:col-span-1"
           >
-            <h3 className={cn("mb-[18px] text-base", styles.heading)}>
+            <h3 className={cn("mb-[18px] text-h3", styles.heading)}>
               {group.heading}
             </h3>
             <ul className="space-y-[13px] group-last:grid group-last:grid-cols-2 group-last:gap-x-3 group-last:gap-y-[13px] group-last:space-y-0 min-[561px]:group-last:block min-[561px]:group-last:space-y-[13px]">
@@ -140,7 +140,7 @@ export function Footer({
                   ) : (
                     <span>
                       {label}{" "}
-                      <small className={cn("block min-[561px]:inline text-[10px] whitespace-nowrap", styles.muted)}>
+                      <small className={cn("block min-[561px]:inline text-caption whitespace-nowrap", styles.muted)}>
                         Coming soon
                       </small>
                     </span>
