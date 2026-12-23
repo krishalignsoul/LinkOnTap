@@ -57,12 +57,12 @@ export default function LiveDemo({ content }: LiveDemoProps) {
               </ButtonLink>
             </div>
           </div>
-          <div className="relative flex justify-end pt-[38px] pr-[9%] pb-[94px] pl-0 max-[1120px]:pr-[5%] max-[960px]:m-auto max-[960px]:w-[min(100%,500px)] max-[960px]:pr-[8%] max-[580px]:pt-[62px] max-[580px]:pr-[5%] max-[580px]:pb-[80px] max-[360px]:pr-0 max-[360px]:pb-[64px]">
-            <div className="relative w-[270px] rounded-[39px] bg-ink p-[7px] shadow-[0_22px_38px_color-mix(in_srgb,var(--color-navy)_24%,transparent)] max-[1120px]:w-[255px] max-[580px]:w-[clamp(202px,70%,255px)] max-[580px]:[&_a]:px-0 max-[580px]:[&_h3]:text-[clamp(15px,4.2vw,20px)]">
+          <div className="relative flex justify-end pt-[38px] pr-[9%] pb-[94px] pl-0 max-[1120px]:pr-[5%] max-[960px]:m-auto max-[960px]:w-[min(100%,500px)] max-[960px]:pr-[8%] max-[580px]:max-w-[360px] max-[580px]:flex-col max-[580px]:items-center max-[580px]:p-0">
+            <div className="relative w-[270px] rounded-[39px] bg-ink p-[7px] shadow-[0_22px_38px_color-mix(in_srgb,var(--color-navy)_24%,transparent)] max-[1120px]:w-[255px] max-[580px]:w-full max-[580px]:max-w-[270px] max-[580px]:p-[6px] max-[580px]:[&_a]:px-0 max-[580px]:[&_h3]:text-[clamp(15px,4.2vw,20px)]">
               <span className="absolute top-4 left-1/2 h-3 w-16 -translate-x-1/2 rounded-full bg-ink" />
               <OfficialCard />
             </div>
-            <figure className="absolute top-0 left-[7%] w-[min(35%,180px)] rounded-[20px] bg-white px-[6px] pt-[6px] pb-0 shadow-[0_12px_28px_color-mix(in_srgb,var(--color-navy)_18%,transparent)] max-[580px]:left-0 max-[580px]:w-[clamp(108px,36%,158px)] max-[580px]:overflow-hidden max-[580px]:rounded-[14px] max-[580px]:p-0 max-[360px]:-left-[3%]">
+            <figure className="absolute top-0 left-[7%] w-[min(35%,180px)] rounded-[20px] bg-white px-[6px] pt-[6px] pb-0 shadow-[0_12px_28px_color-mix(in_srgb,var(--color-navy)_18%,transparent)] max-[580px]:static max-[580px]:z-10 max-[580px]:order-first max-[580px]:-mb-12 max-[580px]:w-[120px] max-[580px]:self-start max-[580px]:overflow-hidden max-[580px]:rounded-[14px] max-[580px]:p-0">
               <div className="aspect-square">
                 {(origin || liveDemo.cardUrl) && (
                   <QRCodeSVG title={contact.name} value={url} size={176} className="size-full" marginSize={4}
@@ -74,7 +74,7 @@ export default function LiveDemo({ content }: LiveDemoProps) {
               </figcaption>
             </figure>
             <div
-              className="pointer-events-none absolute right-0 bottom-0 flex aspect-[1.65] w-[170px] -rotate-8 flex-col justify-between rounded-[14px] p-[14px] text-white shadow-[0_12px_28px_color-mix(in_srgb,var(--color-navy)_18%,transparent)] [background:radial-gradient(circle_at_92%_110%,var(--color-sky)_0_32%,transparent_33%),var(--color-navy)] max-[580px]:w-[clamp(122px,42%,155px)] max-[580px]:p-[10px] max-[580px]:text-[14px]"
+              className="pointer-events-none absolute right-0 bottom-0 flex aspect-[1.65] w-[170px] -rotate-8 flex-col justify-between rounded-[14px] p-[14px] text-white shadow-[0_12px_28px_color-mix(in_srgb,var(--color-navy)_18%,transparent)] [background:radial-gradient(circle_at_92%_110%,var(--color-sky)_0_32%,transparent_33%),var(--color-navy)] max-[580px]:static max-[580px]:-mt-3 max-[580px]:mb-2 max-[580px]:w-[132px] max-[580px]:self-end max-[580px]:p-[10px] max-[580px]:text-[14px]"
               aria-hidden
             >
               <span className="font-bold tracking-tight">{liveDemo.brand}</span>

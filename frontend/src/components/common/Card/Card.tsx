@@ -148,17 +148,17 @@ export function MaterialCard({ product, badge, action, priceLabel, onAdd }: Mate
         </span>
       </span>
       <span className="flex w-full flex-1 flex-col px-[clamp(10px,3vw,18px)] py-4 md:flex-none md:py-5">
-        <span className="flex items-center justify-between gap-1.5">
+        <span className="flex items-center justify-between gap-1.5 max-sm:flex-col max-sm:items-start max-sm:gap-1">
           <span className="font-serif text-[clamp(16px,4vw,22px)] leading-tight font-bold tracking-tight md:text-[clamp(22px,2vw,28px)]">{product.name}</span>
-          <span className="shrink-0 font-bold text-navy">{priceLabel}</span>
+          <span className="shrink-0 font-bold text-navy max-sm:text-sm">{priceLabel}</span>
         </span>
-        <span id={descriptionId} className="mt-2.5 grid grid-rows-[1fr] text-[13px] leading-[1.45] transition-[grid-template-rows,opacity,margin-top] duration-[350ms] ease-[ease] motion-reduce:transition-none md:pointer-fine:mt-0 md:pointer-fine:grid-rows-[0fr] md:pointer-fine:opacity-0 md:pointer-fine:group-hover:mt-2.5 md:pointer-fine:group-hover:grid-rows-[1fr] md:pointer-fine:group-hover:opacity-100 md:pointer-fine:group-focus-within:mt-2.5 md:pointer-fine:group-focus-within:grid-rows-[1fr] md:pointer-fine:group-focus-within:opacity-100">
+        <span id={descriptionId} className="mt-2.5 grid grid-rows-[1fr] max-sm:mb-3.5 text-[13px] leading-[1.45] transition-[grid-template-rows,opacity,margin-top] duration-[350ms] ease-[ease] motion-reduce:transition-none md:pointer-fine:mt-0 md:pointer-fine:grid-rows-[0fr] md:pointer-fine:opacity-0 md:pointer-fine:group-hover:mt-2.5 md:pointer-fine:group-hover:grid-rows-[1fr] md:pointer-fine:group-hover:opacity-100 md:pointer-fine:group-focus-within:mt-2.5 md:pointer-fine:group-focus-within:grid-rows-[1fr] md:pointer-fine:group-focus-within:opacity-100">
           <span className="min-h-0 overflow-hidden">{product.description}</span>
         </span>
         <Button
           size="sm"
           fullWidth
-          className="mt-3.5"
+          className="mt-auto sm:mt-3.5"
           aria-label={`${action}: ${product.name}`}
           aria-describedby={descriptionId}
           onClick={onAdd}

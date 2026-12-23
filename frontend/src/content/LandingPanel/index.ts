@@ -14,7 +14,6 @@ export const headerContent = {
   support: "Support",
   supportLinks: [
     ["Help & FAQs", ROUTES.support],
-    ["Track Order", null],
     ["Contact Us", ROUTES.contact],
   ],
   login: "Log In",
