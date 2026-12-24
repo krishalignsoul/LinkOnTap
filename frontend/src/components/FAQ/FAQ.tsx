@@ -44,7 +44,7 @@ export default function FAQ({ id, heading, questions, action }: FAQProps) {
     <section
       ref={section}
       id={id}
-      className="bg-white pt-[clamp(80px,8vw,140px)] pb-[clamp(56px,6vw,96px)]"
+      className="bg-white mt-32 pb-[clamp(56px,6vw,96px)]"
       aria-labelledby={`${id}-faq-title`}
     >
       <Container>
