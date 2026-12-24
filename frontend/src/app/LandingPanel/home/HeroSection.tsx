@@ -92,7 +92,7 @@ export default function HeroSection() {
     <section className="hero sticky top-[clamp(72px,5.6vw,94px)] flex min-h-[var(--hero-height)] items-center max-[760px]:top-[66px]">
       <Container>
         <div ref={copy} className="copy relative z-[1] w-[min(75%,920px)] pt-[40px] pb-[88px] [@media(min-width:560px)_and_(max-height:640px)_and_(orientation:landscape)]:pb-[48px]! max-[960px]:w-[56%] max-[960px]:portrait:w-full max-[960px]:portrait:pt-[clamp(14px,3.2dvh,40px)] max-[960px]:portrait:pb-[56px] max-[559px]:w-full max-[559px]:pt-[clamp(14px,3.2dvh,40px)] max-[559px]:pb-[56px]">
-          <h1 className="mb-[clamp(8px,1.8dvh,18px)] flex items-center text-sky/50 gap-[0.25em] text-h1 leading-none font-semibold tracking-tight tabular-nums">
+          <h1 className="mb-[clamp(8px,1.8dvh,18px)] flex items-center text-sky/50 gap-[0.25em] text-h2 leading-none font-semibold tracking-tight tabular-nums">
             <span aria-hidden>{String(step + 1).padStart(2, "0")}.</span>
             <span className="text font-semibold whitespace-nowrap text-sky/50">{hero.steps[step].title}</span>
           </h1>

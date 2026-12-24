@@ -156,7 +156,7 @@ export function Header({
               id={navId}
               aria-label={ariaLabel}
               className={cn(
-                "items-center font-[family-name:var(--font-body)] font-bold",
+                "items-center font-[family-name:var(--font-body)] font-semibold",
                 open
                   ? "flex flex-col items-start absolute inset-x-0 top-full max-h-[calc(100dvh-72px)] overflow-y-auto overscroll-contain px-[6%] pt-4 pb-7 shadow-lg"
                   : "hidden min-[961px]:flex",

@@ -20,6 +20,7 @@ export interface FontConfig {
   defaultCaptionSize: FontSize;
   defaultNavbarTextSize: FontSize;
   defaultNavbarBrandSize: FontSize;
+  defaultNavbarButtonSize: FontSize;
 }
 
 const baseFont = '"Montserrat Variable", sans-serif';
@@ -33,7 +34,7 @@ export const fontConfig: FontConfig = {
   defaultBodyFont: baseFont,
   defaultTitleSize: "2xl",
   defaultMobileTitleSize: "xl",
-  defaultHeading1Size: "lg",
+  defaultHeading1Size: "xl",
   defaultHeading2Size: "lg",
   defaultHeading3Size: "md",
   defaultHeading4Size: "sm",
@@ -43,6 +44,7 @@ export const fontConfig: FontConfig = {
   defaultCaptionSize: "xs",
   defaultNavbarTextSize: "sm",
   defaultNavbarBrandSize: "lg",
+  defaultNavbarButtonSize: "sm",
 };
 
 export const fontCssVars = {
@@ -64,4 +66,5 @@ export const fontCssVars = {
   "--font-size-caption": `var(--text-${fontConfig.defaultCaptionSize})`,
   "--font-size-navbar-text": `var(--text-${fontConfig.defaultNavbarTextSize})`,
   "--font-size-navbar-brand": `var(--text-${fontConfig.defaultNavbarBrandSize})`,
+  "--font-size-navbar-button": `var(--text-${fontConfig.defaultNavbarButtonSize})`,
 } as CSSProperties;

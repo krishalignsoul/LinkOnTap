@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { Bookmark, CreditCard, Plus, ScanLine, Share2 } from "lucide-react";
+import { Bookmark, CreditCard, Plus, ScanLine, Share2, UserPlus } from "lucide-react";
 import DeleteConfirmationDialog from "@/components/DeleteConfirmationDialog/DeleteConfirmationDialog";
 import ViewDataDialog from "@/components/ViewDataDialog/ViewDataDialog";
 import TableActionMenu from "@/components/Table/TableActionMenu";
@@ -27,6 +27,7 @@ const initialIcons = {
   bookmark: { name: "Bookmark", Icon: Bookmark },
   cards: { name: "CreditCard", Icon: CreditCard },
   share: { name: "Share2", Icon: Share2 },
+  save: { name: "UserPlus", Icon: UserPlus },
 };
 
 type Row = Benefit & { id: string };

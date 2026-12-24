@@ -98,6 +98,7 @@
   --text-caption: var(--font-size-caption);
   --text-navbar-text: var(--font-size-navbar-text);
   --text-navbar-brand: var(--font-size-navbar-brand);
+  --text-navbar-button: var(--font-size-navbar-button);
 }
 
 /* ==============================================

@@ -38,13 +38,6 @@ export interface HighlightedTextHeroProps {
   className?: string;
 }
 
-const cornerHandlePositions = [
-  "-top-1 -left-1",
-  "-top-1 -right-1",
-  "-bottom-1 -left-1",
-  "-bottom-1 -right-1",
-] as const;
-
 export function HighlightedTextHero({
   badge,
   accessibleHeadline,
@@ -123,37 +116,12 @@ export function HighlightedTextHero({
           </motion.span>
         ))}
 
-        {/* Highlighted Bounding Box Row */}
-        <div className="relative mx-1 my-1.5 max-w-[calc(100%-8px)] px-3 py-1">
-          <motion.div
-            initial={{ scaleX: 0 }}
-            animate={{ scaleX: 1 }}
-            transition={{
-              duration: 1.0,
-              ease: [0.16, 1, 0.3, 1],
-              delay: 0.35,
-            }}
-            className="absolute inset-0 bg-[var(--color-sky)]/30 origin-left border border-[var(--color-navy)] shadow-xs"
-          />
-
-          {/* 4 Figma-style Corner Handles */}
-          {cornerHandlePositions.map((pos, i) => (
-            <motion.span
-              key={pos}
-              initial={{ scale: 0 }}
-              animate={{ scale: 1 }}
-              transition={{
-                duration: 0.4,
-                delay: 0.7 + i * 0.08,
-                ease: [0.16, 1, 0.3, 1],
-              }}
-              className={`absolute ${pos} w-2 h-2 bg-[var(--color-card)] border border-[var(--color-navy)] z-20`}
-            />
-          ))}
-          <span className="relative z-10 text-[var(--color-navy)]">
+        {/* Middle Line */}
+        {highlightedText ? (
+          <span className="text-[var(--color-navy)]">
             {highlightedText}
           </span>
-        </div>
+        ) : null}
 
         {bottomLines.map((line, idx) => (
           <motion.span

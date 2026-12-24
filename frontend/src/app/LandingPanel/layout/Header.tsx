@@ -3,11 +3,21 @@
 import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { ChevronDown, CircleUserRound } from "lucide-react";
-import { ButtonLink } from "@/components/Button/Button";
+import { ButtonLink, type ButtonSize } from "@/components/Button/Button";
 import CommonHeader from "@/components/Header/Header";
+import { fontConfig, type FontSize } from "@/config/landingpanel/fonts";
 import { headerCtaConfig, navigationConfig } from "@/config/landingpanel/navigation.config";
 import { headerContent } from "@/content/LandingPanel";
 import Brand from "./Brand";
+
+const navbarButtonSizeMap: Record<FontSize, ButtonSize> = {
+  xs: "sm",
+  sm: "sm",
+  md: "md",
+  lg: "lg",
+  xl: "xl",
+  "2xl": "xl",
+};
 
 function HeaderMenu({ profile = false }) {
   const [open, setOpen] = useState(false);
@@ -87,7 +97,7 @@ function HeaderMenu({ profile = false }) {
 
 export default function Header({ signedIn = false }: { signedIn?: boolean }) {
   const account = signedIn ? <HeaderMenu profile /> : (
-    <button type="button" disabled className="text-navbar-text font-bold text-paper/80">
+    <button type="button" disabled className="text-navbar-button font-bold text-paper/80">
       {headerContent.login}
     </button>
   );
@@ -110,8 +120,8 @@ export default function Header({ signedIn = false }: { signedIn?: boolean }) {
           <ButtonLink
             href={headerCtaConfig.href}
             variant={headerCtaConfig.variant}
-            size={headerCtaConfig.size}
-            className="bg-white text-navy hover:bg-sky hover:text-ink max-[1100px]:w-auto max-[760px]:h-10 max-[420px]:px-2 max-[420px]:text-caption"
+            size={navbarButtonSizeMap[fontConfig.defaultNavbarButtonSize]}
+            className="bg-white text-navy ![font-size:var(--font-size-navbar-button)] hover:bg-sky hover:text-ink max-[1100px]:w-auto max-[760px]:h-10 max-[420px]:px-2 max-[420px]:text-caption"
           >
             {headerCtaConfig.label}
           </ButtonLink>

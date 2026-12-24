@@ -21,10 +21,13 @@ interface ProductHeroProps {
 
 export default function ProductHero({ content }: ProductHeroProps) {
   return (
-    <section className="bg-white py-10 sm:py-16" aria-label={content.badge}>
+    <section
+      className="flex min-h-[calc(100svh-clamp(72px,5.6vw,94px))] flex-col justify-center bg-white py-10 sm:py-12 max-[760px]:min-h-[calc(100svh-66px)]"
+      aria-label={content.badge}
+    >
       <Container>
         <HighlightedTextHero
-          badge={content.badge}
+          //badge={content.badge}
           accessibleHeadline={content.accessibleHeadline}
           topLines={content.topLines}
           highlightedText={content.highlightedText}
@@ -43,7 +46,7 @@ export default function ProductHero({ content }: ProductHeroProps) {
               </div>
             </div>
           }
-          className="max-w-none py-14 sm:py-20"
+          className="max-w-none py-6 sm:py-8"
         />
       </Container>
     </section>

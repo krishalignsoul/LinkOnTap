@@ -42,7 +42,7 @@ const variantStyles: Record<ButtonVariant, string> = {
     "bg-transparent text-navy border-2 border-navy hover:bg-ink hover:text-white hover:border-ink",
 
   secondary:
-    "bg-white text-navy border-2 border-navy/15 hover:bg-sky hover:text-ink hover:border-sky",
+    "bg-white text-navy border-1 border-navy/15 hover:bg-sky hover:text-ink hover:border-sky",
 
   underline:
     "bg-transparent text-navy border-0 border-b border-current !h-auto !px-0 pb-0.5 rounded-none hover:opacity-70 inline-flex",

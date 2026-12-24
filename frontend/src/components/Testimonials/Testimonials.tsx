@@ -58,7 +58,7 @@ export default function Testimonials({ id, headline, reviews }: TestimonialsProp
   return (
     <section
       id={id}
-      className="testimonials grid grid-cols-1 content-start bg-white pt-[clamp(72px,8vw,136px)] pb-[clamp(56px,6vw,96px)]"
+      className="testimonials grid grid-cols-1 content-start bg-white mb-18 mt-10 pb-[clamp(56px,6vw,96px)]"
       data-playing={playing}
       aria-labelledby={titleId}
       aria-roledescription="carousel"
@@ -66,7 +66,7 @@ export default function Testimonials({ id, headline, reviews }: TestimonialsProp
       <Container>
         <h2
           id={titleId}
-          className="mb-[clamp(24px,3.5svh,48px)] max-w-[30ch] text-left text-title text-balance"
+          className="mb-14 max-w-[30ch] text-left text-title text-balance"
         >
           {headline}
         </h2>
